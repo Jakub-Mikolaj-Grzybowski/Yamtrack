@@ -29,14 +29,14 @@ logger = logging.getLogger(__name__)
 IMPORT_MODES = ("new", "overwrite", "sync")
 
 # The imports that can sync both ways, newest change wins
-SYNC_MODE_SOURCES = ("AniList",)
+SYNC_MODE_SOURCES = ("AniList", "Hardcover")
 
 
 def _import_mode(request, source):
     """Return the import mode asked for, falling back to "new".
 
     The sync mode also writes changes made in Yamtrack back to the source, which
-    only the AniList import does for now, so every other source keeps the
+    the AniList and Hardcover imports do, so every other source keeps the
     behaviour of "new" when "sync" is submitted for it.
     """
     mode = request.POST.get("mode", "new")
@@ -47,7 +47,10 @@ def _import_mode(request, source):
     if mode == "sync" and source not in SYNC_MODE_SOURCES:
         messages.warning(
             request,
-            _("Syncing both ways is only available for the AniList import."),
+            _(
+                "Syncing both ways is only available for the AniList and "
+                "Hardcover imports.",
+            ),
         )
         return "new"
 
@@ -520,6 +523,34 @@ def import_goodreads(request):
         request,
         _("The task to import media from GoodReads CSV file has been queued."),
     )
+    return redirect("import_data")
+
+
+@require_POST
+def import_hardcover(request):
+    """View for importing books from Hardcover."""
+    mode = _import_mode(request, "Hardcover")
+    frequency = request.POST["frequency"]
+    import_time = request.POST["time"]
+
+    if frequency == "once":
+        tasks.import_hardcover.delay(
+            user_id=request.user.id,
+            mode=mode,
+        )
+        messages.info(
+            request,
+            _("The task to import books from Hardcover has been queued."),
+        )
+    else:
+        helpers.create_import_schedule(
+            username=request.user.username,
+            request=request,
+            mode=mode,
+            frequency=frequency,
+            import_time=import_time,
+            source="Hardcover",
+        )
     return redirect("import_data")
 
 

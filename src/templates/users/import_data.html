@@ -409,6 +409,26 @@
           </form>
         </div>
 
+        {# Hardcover #}
+        <div class="bg-[#39404b] p-4 rounded-lg">
+          <div class="flex items-center mb-3">{% source_display "hardcover" %}</div>
+          <p class="text-sm text-gray-400 mb-3">
+            {% blocktrans trimmed %}
+              Sync your Hardcover library (needs HARDCOVER_API with read:library and write:library).
+            {% endblocktrans %}
+          </p>
+          <form method="post" action="{% url 'import_hardcover' %}">
+            {% csrf_token %}
+            <input type="hidden" name="frequency" x-model="importFrequency">
+            <input type="hidden" name="time" x-model="importTime">
+            <input type="hidden" name="mode" x-model="importMode">
+            <button type="submit"
+                    class="w-full px-4 py-2 text-sm rounded-md transition-colors cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700">
+              {% trans "Import" %}
+            </button>
+          </form>
+        </div>
+
         {# GoodReads #}
         <div class="bg-[#39404b] p-4 rounded-lg">
           <div class="flex items-center mb-3">{% source_display "goodreads" %}</div>

@@ -84,6 +84,21 @@ Steam import requires a Steam API key and your Steam ID 64.
 - **Steam ID 64**: Instead of your Steam username, you must provide your Steam ID 64. You can find it on your Steam account details page under your username.
 - **Profile Visibility**: Your Steam profile must be public if the API key you are using is not linked to the Steam ID you are requesting.
 
+## Hardcover
+
+Hardcover imports and syncs your book library from your Hardcover account. It uses the API token from the `HARDCOVER_API` environment variable, which also feeds the Hardcover book metadata, so no further configuration is needed beyond giving that token the right scopes.
+
+Create the token in your Hardcover account settings (Hardcover API -> New API Key) with:
+
+- `read:me` and `read:library` to import your library,
+- `write:library` to save changes made in Yamtrack back to Hardcover (the "Sync Both Ways" import mode).
+
+**Statuses:** Want to Read becomes Planning, Currently Reading becomes In progress, Read becomes Completed, Paused stays Paused and Did Not Finish becomes Dropped. Ignored books are skipped. A 0-5 Hardcover rating with halves is scaled onto Yamtrack's 0-10 score (4.5 becomes 9), and reading progress comes from the pages of the latest read.
+
+**Sync Both Ways:** for a book tracked on both sides, the later change wins. A book changed in Hardcover after Yamtrack's own change is taken over (with the change dated to Hardcover's `updated_at`), and a book changed in Yamtrack afterwards is saved to Hardcover with `update_user_book` and the reading progress of its last read. Books Yamtrack tracks that Hardcover does not have are added with `insert_user_book`.
+
+Hardcover allows about 60 requests a minute per token, so writes from a sync are spaced one second apart and stop with a warning when Hardcover answers 429.
+
 ## Yamtrack CSV format
 
 Use this format to bulk-import media into YamTrack. Every row represents a single media instance.
