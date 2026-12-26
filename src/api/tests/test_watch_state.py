@@ -188,10 +188,7 @@ class WatchStatePullTests(WatchStateAddonTestCase):
             [("movie", "tmdb:502")],
         )
         self.assertEqual(
-            [
-                (entry["metaId"], entry["rating"])
-                for entry in payload["ratings"]
-            ],
+            [(entry["metaId"], entry["rating"]) for entry in payload["ratings"]],
             [("tmdb:501", 8.0)],
         )
 

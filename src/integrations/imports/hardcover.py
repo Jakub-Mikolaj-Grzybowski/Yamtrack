@@ -292,9 +292,9 @@ class HardcoverImporter:
         if self.mode not in ("new", "sync"):
             return None
 
-        return self.existing_media[MediaTypes.BOOK.value][
-            Sources.HARDCOVER.value
-        ].get(media_id)
+        return self.existing_media[MediaTypes.BOOK.value][Sources.HARDCOVER.value].get(
+            media_id
+        )
 
     def _sync_existing(self, media, values, updated_at, entry):
         """Sync an existing book and return whether it was left as it is.
@@ -438,13 +438,17 @@ class HardcoverImporter:
 
     def _push_missing_books(self, seen_books):
         """Add the books Yamtrack tracks that Hardcover does not have."""
-        local = apps.get_model(
-            app_label="app",
-            model_name=MediaTypes.BOOK.value,
-        ).objects.filter(
-            user=self.user,
-            item__source=Sources.HARDCOVER.value,
-        ).select_related("item")
+        local = (
+            apps.get_model(
+                app_label="app",
+                model_name=MediaTypes.BOOK.value,
+            )
+            .objects.filter(
+                user=self.user,
+                item__source=Sources.HARDCOVER.value,
+            )
+            .select_related("item")
+        )
 
         for media in local:
             media_id = str(media.item.media_id)

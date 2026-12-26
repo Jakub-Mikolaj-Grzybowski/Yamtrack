@@ -602,7 +602,7 @@ class ImportTraktDroppedShows(TraktImportNewModeTestCase):
         self,
         history=(),
         dropped=(),
-        token="refresh_token",
+        token="refresh_token",  # noqa: S107
         mode="new",
     ):
         """Run a Trakt import, OAuth when a token is given."""
@@ -640,8 +640,14 @@ class ImportTraktDroppedShows(TraktImportNewModeTestCase):
             dropped=[self.dropped_entry()],
         )
 
-        self.assertEqual(TV.objects.get(user=self.user).status, Status.DROPPED.value)
-        self.assertEqual(Season.objects.get(user=self.user).status, Status.DROPPED.value)
+        self.assertEqual(
+            TV.objects.get(user=self.user).status,
+            Status.DROPPED.value,
+        )
+        self.assertEqual(
+            Season.objects.get(user=self.user).status,
+            Status.DROPPED.value,
+        )
         self.assertEqual(
             Episode.objects.filter(related_season__user=self.user).count(),
             1,
@@ -672,8 +678,14 @@ class ImportTraktDroppedShows(TraktImportNewModeTestCase):
 
         self.run_import(history=history, dropped=[self.dropped_entry()])
 
-        self.assertEqual(TV.objects.get(user=self.user).status, Status.DROPPED.value)
-        self.assertEqual(Season.objects.get(user=self.user).status, Status.DROPPED.value)
+        self.assertEqual(
+            TV.objects.get(user=self.user).status,
+            Status.DROPPED.value,
+        )
+        self.assertEqual(
+            Season.objects.get(user=self.user).status,
+            Status.DROPPED.value,
+        )
 
     def test_dropped_show_keeps_paused_status(self):
         """A show paused in Yamtrack stays paused when Trakt lists it dropped."""
@@ -698,20 +710,20 @@ class ImportTraktDroppedShows(TraktImportNewModeTestCase):
 
     def test_public_import_reads_no_dropped_list(self):
         """A public import has no OAuth token, so it never asks for the list."""
-        with patch.object(
-            TraktImporter,
-            "_get_paginated_data",
-            side_effect=[[self.episode_watch(1, "2023-01-01T10:00:00.000Z")], []],
-        ) as mock_get_paginated:
-            with (
-                patch.object(TraktImporter, "_make_api_request", return_value=[]),
-                patch.object(
-                    TraktImporter,
-                    "_get_metadata",
-                    side_effect=self.get_metadata,
-                ),
-            ):
-                importer(None, self.user, "new", "public_user")
+        with (
+            patch.object(
+                TraktImporter,
+                "_get_paginated_data",
+                side_effect=[[self.episode_watch(1, "2023-01-01T10:00:00.000Z")], []],
+            ) as mock_get_paginated,
+            patch.object(TraktImporter, "_make_api_request", return_value=[]),
+            patch.object(
+                TraktImporter,
+                "_get_metadata",
+                side_effect=self.get_metadata,
+            ),
+        ):
+            importer(None, self.user, "new", "public_user")
 
         urls = [call.args[0] for call in mock_get_paginated.call_args_list]
         self.assertEqual(len(urls), 2)

@@ -175,17 +175,14 @@ def _watched(user):
     )
 
     shows = {}
-    rows = (
-        Episode.objects.filter(
-            related_season__related_tv__user=user,
-            end_date__isnull=False,
-        )
-        .values_list(
-            "related_season__related_tv__item__media_id",
-            "related_season__item__season_number",
-            "item__episode_number",
-            "end_date",
-        )
+    rows = Episode.objects.filter(
+        related_season__related_tv__user=user,
+        end_date__isnull=False,
+    ).values_list(
+        "related_season__related_tv__item__media_id",
+        "related_season__item__season_number",
+        "item__episode_number",
+        "end_date",
     )
     for media_id, season_number, episode_number, end_date in rows:
         if season_number is None or episode_number is None:
@@ -732,27 +729,39 @@ def _handle_rated(user, media_type, item_id, payload, event):
     scope = payload.get("scope") or media_type
 
     if scope == "movie":
-        target = Movie.objects.filter(
-            user=user,
-            item__media_id=tmdb_id,
-            item__source=Sources.TMDB.value,
-        ).order_by("-created_at").first()
+        target = (
+            Movie.objects.filter(
+                user=user,
+                item__media_id=tmdb_id,
+                item__source=Sources.TMDB.value,
+            )
+            .order_by("-created_at")
+            .first()
+        )
     elif scope == "series":
-        target = TV.objects.filter(
-            user=user,
-            item__media_id=tmdb_id,
-            item__source=Sources.TMDB.value,
-        ).order_by("-created_at").first()
+        target = (
+            TV.objects.filter(
+                user=user,
+                item__media_id=tmdb_id,
+                item__source=Sources.TMDB.value,
+            )
+            .order_by("-created_at")
+            .first()
+        )
     elif scope == "season":
         season_number = payload.get("season")
         if season_number is None:
             return
-        target = Season.objects.filter(
-            user=user,
-            item__media_id=tmdb_id,
-            item__source=Sources.TMDB.value,
-            item__season_number=season_number,
-        ).order_by("-created_at").first()
+        target = (
+            Season.objects.filter(
+                user=user,
+                item__media_id=tmdb_id,
+                item__source=Sources.TMDB.value,
+                item__season_number=season_number,
+            )
+            .order_by("-created_at")
+            .first()
+        )
     else:
         # Yamtrack keeps no rating of an episode
         return

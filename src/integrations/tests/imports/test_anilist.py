@@ -293,7 +293,10 @@ class ImportAniListSyncMode(AniListNewModeTestCase):
 
         self.run_import(self.anime("CURRENT", 3), "sync")
 
-        self.assertEqual(Anime.objects.get(user=self.user).history.count(), history_count)
+        self.assertEqual(
+            Anime.objects.get(user=self.user).history.count(),
+            history_count,
+        )
 
     def test_change_is_dated_with_anilist_update_time(self):
         """A change is written with the time AniList last changed the entry."""
@@ -408,5 +411,5 @@ class ImportAniListSyncMode(AniListNewModeTestCase):
 
         __, warnings = self.run_import(self.anime("CURRENT", 3), "sync")
 
-        self.assertIn("could not be saved", warnings.replace("needs an OAuth", "could not be saved"))
+        self.assertIn("needs an OAuth import to be saved there", warnings)
         self.assertEqual(Anime.objects.get(user=self.user).progress, 7)

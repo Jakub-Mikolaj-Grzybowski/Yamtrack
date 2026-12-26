@@ -203,9 +203,7 @@ class SyncHardcoverTests(HardcoverImporterTestCase):
         self.assertIn("update_user_book(", queries)
         self.assertIn("update_user_book_read(", queries)
         update = next(
-            variables
-            for query, variables in mutations
-            if "update_user_book(" in query
+            variables for query, variables in mutations if "update_user_book(" in query
         )
         self.assertEqual(update["status_id"], 2)
         self.assertEqual(update["rating"], 4)
@@ -232,9 +230,7 @@ class SyncHardcoverTests(HardcoverImporterTestCase):
 
         mutations = self.mutation_calls(mock_request)
         insert = next(
-            variables
-            for query, variables in mutations
-            if "insert_user_book(" in query
+            variables for query, variables in mutations if "insert_user_book(" in query
         )
         self.assertEqual(insert["object"]["book_id"], 11)
         self.assertEqual(insert["object"]["status_id"], 2)

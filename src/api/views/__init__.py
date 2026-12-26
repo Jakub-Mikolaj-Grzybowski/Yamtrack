@@ -47,14 +47,18 @@ from .seasons import (
 from .statistics import (
     StatisticsView,
 )
-from .watch_state import (
-    manifest as watch_state_manifest,
-    pull as watch_state_pull,
-    push as watch_state_push,
-)
 from .system import (
     HealthView,
     InfoView,
+)
+from .watch_state import (
+    manifest as watch_state_manifest,
+)
+from .watch_state import (
+    pull as watch_state_pull,
+)
+from .watch_state import (
+    push as watch_state_push,
 )
 
 __all__ = [
