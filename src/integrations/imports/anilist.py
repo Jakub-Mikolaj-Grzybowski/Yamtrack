@@ -118,9 +118,9 @@ class AniListImporter:
         self.existing_media = helpers.get_existing_media(user)
 
         # Track every entry of each media to sync the current one and add the
-        # missing repeats in "new" mode
+        # missing repeats in "new" and "update" modes
         self.existing_entries = {}
-        if mode == "new":
+        if mode in ("new", "update"):
             self.existing_entries = helpers.get_existing_entries(
                 user,
                 [MediaTypes.ANIME.value, MediaTypes.MANGA.value],
@@ -323,6 +323,12 @@ class AniListImporter:
         if content["status"] == "REPEATING" and repeats_count == 0:
             repeats_count = 1
 
+        updated_at = (
+            timezone.now()
+            if content["updatedAt"] == 0
+            else timezone.datetime.fromtimestamp(content["updatedAt"], tz=UTC)
+        )
+
         # Existing media only gets the repeats it is missing
         if existing:
             missing = self._sync_existing(
@@ -331,6 +337,7 @@ class AniListImporter:
                 current,
                 max_progress,
                 repeats_count + 1,
+                updated_at,
             )
             if not missing:
                 return
@@ -346,11 +353,6 @@ class AniListImporter:
             },
         )
         model = apps.get_model(app_label="app", model_name=media_type)
-        updated_at = (
-            timezone.now()
-            if content["updatedAt"] == 0
-            else timezone.datetime.fromtimestamp(content["updatedAt"], tz=UTC)
-        )
 
         # Add completed repeats
         for _count in range(repeats_count):
@@ -373,27 +375,45 @@ class AniListImporter:
         self.bulk_media[media_type].append(instance)
 
     def _get_existing(self, media_type, source, media_id):
-        """Get the current entry of media already in Yamtrack, only in "new" mode."""
-        if self.mode != "new":
+        """Get the current entry of media already in Yamtrack, in "new" and "update" modes."""
+        if self.mode not in ("new", "update"):
             return None
 
         entries = self.existing_entries.get((media_type, source, media_id))
         return helpers.get_current_entry(entries) if entries else None
 
-    def _sync_existing(self, media_type, media, current, max_progress, entries):
+    def _sync_existing(
+        self,
+        media_type,
+        media,
+        current,
+        max_progress,
+        entries,
+        updated_at,
+    ):
         """Sync existing media and return how many of its entries are missing."""
+        existing_count = len(
+            self.existing_entries[
+                media_type,
+                media.item.source,
+                media.item.media_id,
+            ],
+        )
+
+        # In "update" mode AniList rules the entry, so a change is written as it
+        # is, dated with the time AniList last changed it
+        if self.mode == "update" and entries <= existing_count:
+            if helpers.replace_media(media, current, updated_at):
+                media._history_date = updated_at
+                self.to_update[media_type][media.pk] = media
+            return 0
+
         changed, missing = helpers.sync_existing_entries(
             media,
             current,
             max_progress,
             entries,
-            len(
-                self.existing_entries[
-                    media_type,
-                    media.item.source,
-                    media.item.media_id,
-                ],
-            ),
+            existing_count,
         )
         if changed:
             self.to_update[media_type][media.pk] = media

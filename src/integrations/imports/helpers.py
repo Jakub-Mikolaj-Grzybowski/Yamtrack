@@ -268,6 +268,49 @@ def sync_existing_media(media, values):
     return changed
 
 
+def replace_media(media, values, updated_at):
+    """Take the values of the source over the existing media, return if changed.
+
+    Unlike sync_existing_media, the source can move the media back as well: a
+    paused or dropped status, a lower progress and a changed score or notes
+    replace what Yamtrack has. Dates come from the source too, though an end
+    date only exists on finished media.
+    """
+    changed = False
+
+    for field in ("status", "notes"):
+        value = values.get(field)
+        if getattr(media, field) != value:
+            setattr(media, field, value)
+            changed = True
+
+    # The source scores as floats, the model keeps a decimal
+    score = values.get("score")
+    if round(float(media.score or 0), 2) != round(float(score or 0), 2):
+        media.score = score
+        changed = True
+
+    progress = values.get("progress") or 0
+    if media.progress != progress:
+        media.progress = progress
+        media.progressed_at = updated_at
+        changed = True
+
+    start_date = values.get("start_date")
+    if start_date is not None and media.start_date != start_date:
+        media.start_date = start_date
+        changed = True
+
+    end_date = (
+        values.get("end_date") if media.status == Status.COMPLETED.value else None
+    )
+    if media.end_date != end_date:
+        media.end_date = end_date
+        changed = True
+
+    return changed
+
+
 def sync_existing_entries(media, current, max_progress, entries, existing_count):
     """Sync the current entry of existing media from a list import.
 

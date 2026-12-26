@@ -54,7 +54,12 @@ def get_next_run_info(periodic_task):
     except json.JSONDecodeError:
         mode = "new"
 
-    mode = _("Only New Items") if mode == "new" else _("Overwrite Existing")
+    mode_labels = {
+        "new": _("Only New Items"),
+        "overwrite": _("Overwrite Existing"),
+        "update": _("Update From Source"),
+    }
+    mode = mode_labels.get(mode, _("Only New Items"))
 
     cron = periodic_task.crontab
     tz = zoneinfo.ZoneInfo(str(cron.timezone))

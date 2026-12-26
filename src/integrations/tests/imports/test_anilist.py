@@ -10,6 +10,7 @@ from django.utils import timezone
 from app.models import (
     Anime,
     Manga,
+    MediaTypes,
     Sources,
     Status,
 )
@@ -105,8 +106,8 @@ class ImportAniList(TestCase):
         )
 
 
-class ImportAniListNewMode(TestCase):
-    """Test that "new" mode only imports what is missing from Yamtrack."""
+class AniListNewModeTestCase(TestCase):
+    """Helpers shared by the AniList import tests in "new" and "update" modes."""
 
     def setUp(self):
         """Create user for the tests."""
@@ -139,8 +140,8 @@ class ImportAniListNewMode(TestCase):
             "notes": None,
         }
 
-    def run_import(self, anime):
-        """Run an AniList import in "new" mode."""
+    def run_import(self, anime, mode="new"):
+        """Run an AniList import of a single anime list entry."""
         response = {
             "data": {
                 "anime": {"lists": [{"isCustomList": False, "entries": [anime]}]},
@@ -148,7 +149,11 @@ class ImportAniListNewMode(TestCase):
             },
         }
         with patch("app.providers.services.api_request", return_value=response):
-            return anilist.importer(None, self.user, "new", "test")
+            return anilist.importer(None, self.user, mode, "test")
+
+
+class ImportAniListNewMode(AniListNewModeTestCase):
+    """Test that "new" mode only imports what is missing from Yamtrack."""
 
     def test_existing_anime_is_synced(self):
         """An existing anime gets its progress, status, score and end date."""
@@ -237,3 +242,85 @@ class ImportAniListNewMode(TestCase):
         anime = Anime.objects.get(user=self.user)
         self.assertEqual(anime.progress, 26)
         self.assertEqual(anime.status, Status.COMPLETED.value)
+
+
+class ImportAniListUpdateMode(AniListNewModeTestCase):
+    """Test that "update" mode takes the AniList values over Yamtrack's."""
+
+    def test_dropped_status_is_taken_over(self):
+        """An anime dropped in AniList becomes dropped in Yamtrack."""
+        self.run_import(self.anime("CURRENT", 3))
+        self.assertEqual(
+            Anime.objects.get(user=self.user).status,
+            Status.IN_PROGRESS.value,
+        )
+
+        self.run_import(self.anime("DROPPED", 3), "update")
+
+        self.assertEqual(Anime.objects.get(user=self.user).status, Status.DROPPED.value)
+
+    def test_lower_progress_is_taken_over(self):
+        """Progress lowered in AniList goes down in Yamtrack too."""
+        self.run_import(self.anime("CURRENT", 10))
+
+        self.run_import(self.anime("CURRENT", 4), "update")
+
+        self.assertEqual(Anime.objects.get(user=self.user).progress, 4)
+
+    def test_score_is_taken_over(self):
+        """A score changed in AniList replaces the one in Yamtrack."""
+        self.run_import(self.anime("CURRENT", 3, score=5))
+        self.assertEqual(float(Anime.objects.get(user=self.user).score), 5)
+
+        self.run_import(self.anime("CURRENT", 3, score=9), "update")
+
+        self.assertEqual(float(Anime.objects.get(user=self.user).score), 9)
+
+    def test_unchanged_entry_writes_no_history(self):
+        """An entry already matching AniList is left alone."""
+        self.run_import(self.anime("CURRENT", 3), "update")
+        anime = Anime.objects.get(user=self.user)
+        history_count = anime.history.count()
+
+        self.run_import(self.anime("CURRENT", 3), "update")
+
+        self.assertEqual(Anime.objects.get(user=self.user).history.count(), history_count)
+
+    def test_change_is_dated_with_anilist_update_time(self):
+        """A change is written with the time AniList last changed the entry."""
+        self.run_import(self.anime("CURRENT", 3))
+
+        changed = self.anime("CURRENT", 4)
+        changed["updatedAt"] = 1704067200
+        self.run_import(changed, "update")
+
+        anime = Anime.objects.get(user=self.user)
+        self.assertEqual(anime.progress, 4)
+        self.assertEqual(
+            anime.history.first().history_date,
+            datetime(2024, 1, 1, 0, 0, tzinfo=UTC),
+        )
+
+    def test_missing_entry_is_created(self):
+        """An entry only AniList has is created in update mode too."""
+        imported_counts, _ = self.run_import(self.anime("CURRENT", 3), "update")
+
+        self.assertEqual(imported_counts[MediaTypes.ANIME.value], 1)
+        self.assertEqual(Anime.objects.filter(user=self.user).count(), 1)
+
+    def test_completed_entry_gets_end_date_and_lost_drops_it(self):
+        """Finishing an entry sets the end date, going back to current clears it."""
+        self.run_import(self.anime("CURRENT", 21))
+
+        self.run_import(self.anime("COMPLETED", 26), "update")
+        self.assertEqual(
+            timezone.localdate(Anime.objects.get(user=self.user).end_date),
+            date(2023, 2, 1),
+        )
+
+        self.run_import(self.anime("PAUSED", 24), "update")
+
+        anime = Anime.objects.get(user=self.user)
+        self.assertEqual(anime.status, Status.PAUSED.value)
+        self.assertEqual(anime.progress, 24)
+        self.assertIsNone(anime.end_date)
