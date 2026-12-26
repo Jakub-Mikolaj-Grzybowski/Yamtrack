@@ -18,6 +18,45 @@ from integrations.imports.helpers import MediaImportError, MediaImportUnexpected
 
 logger = logging.getLogger(__name__)
 
+# Yamtrack status to the status of an AniList list entry
+ANILIST_STATUSES = {
+    Status.PLANNING.value: "PLANNING",
+    Status.IN_PROGRESS.value: "CURRENT",
+    Status.COMPLETED.value: "COMPLETED",
+    Status.PAUSED.value: "PAUSED",
+    Status.DROPPED.value: "DROPPED",
+}
+
+SAVE_ENTRY_MUTATION = """
+mutation (
+    $id: Int
+    $mediaId: Int
+    $status: MediaListStatus
+    $progress: Int
+    $score: Float
+    $startedAt: FuzzyDateInput
+    $completedAt: FuzzyDateInput
+    $notes: String
+) {
+    SaveMediaListEntry(
+        id: $id
+        mediaId: $mediaId
+        status: $status
+        progress: $progress
+        score: $score
+        startedAt: $startedAt
+        completedAt: $completedAt
+        notes: $notes
+    ) {
+        id
+        status
+        progress
+    }
+}
+"""
+
+ANILIST_GRAPHQL_URL = "https://graphql.anilist.co"
+
 
 def get_token(request):
     """View for getting the AniList OAuth2 token."""
@@ -118,9 +157,9 @@ class AniListImporter:
         self.existing_media = helpers.get_existing_media(user)
 
         # Track every entry of each media to sync the current one and add the
-        # missing repeats in "new" and "update" modes
+        # missing repeats in "new" and "sync" modes
         self.existing_entries = {}
-        if mode in ("new", "update"):
+        if mode in ("new", "sync"):
             self.existing_entries = helpers.get_existing_entries(
                 user,
                 [MediaTypes.ANIME.value, MediaTypes.MANGA.value],
@@ -149,6 +188,7 @@ class AniListImporter:
                 lists {
                     isCustomList
                     entries {
+                        id
                         media{
                             title {
                                 userPreferred
@@ -184,6 +224,7 @@ class AniListImporter:
                 lists {
                     isCustomList
                     entries {
+                        id
                         media{
                             title {
                                 userPreferred
@@ -338,6 +379,7 @@ class AniListImporter:
                 max_progress,
                 repeats_count + 1,
                 updated_at,
+                content,
             )
             if not missing:
                 return
@@ -375,8 +417,8 @@ class AniListImporter:
         self.bulk_media[media_type].append(instance)
 
     def _get_existing(self, media_type, source, media_id):
-        """Get the current entry of media already in Yamtrack, in "new" and "update" modes."""
-        if self.mode not in ("new", "update"):
+        """Get the media entry already in Yamtrack, in "new" and "sync" modes."""
+        if self.mode not in ("new", "sync"):
             return None
 
         entries = self.existing_entries.get((media_type, source, media_id))
@@ -390,6 +432,7 @@ class AniListImporter:
         max_progress,
         entries,
         updated_at,
+        content,
     ):
         """Sync existing media and return how many of its entries are missing."""
         existing_count = len(
@@ -400,9 +443,12 @@ class AniListImporter:
             ],
         )
 
-        # In "update" mode AniList rules the entry, so a change is written as it
-        # is, dated with the time AniList last changed it
-        if self.mode == "update" and entries <= existing_count:
+        # In "sync" mode the later change wins: an entry changed in Yamtrack
+        # after AniList's own change goes back to AniList, otherwise AniList's
+        # values are taken over, dated with the time AniList changed them
+        if self.mode == "sync" and entries <= existing_count:
+            if self._push_newer_change(media, current, updated_at, content):
+                return 0
             if helpers.replace_media(media, current, updated_at):
                 media._history_date = updated_at
                 self.to_update[media_type][media.pk] = media
@@ -419,6 +465,76 @@ class AniListImporter:
             self.to_update[media_type][media.pk] = media
 
         return missing
+
+    def _push_newer_change(self, media, current, updated_at, content):
+        """Save the entry to AniList when Yamtrack changed it after AniList.
+
+        Returns whether the entry was left to Yamtrack, so the values of AniList
+        are not taken over.
+        """
+        changed_at = (
+            media.history.order_by("-history_date")
+            .values_list("history_date", flat=True)
+            .first()
+        )
+
+        if changed_at is None or changed_at <= updated_at:
+            return False
+
+        if helpers.entry_differs(media, current):
+            self._push_entry(media, content)
+
+        return True
+
+    def _push_entry(self, media, content):
+        """Save the values of the media in Yamtrack to the AniList list."""
+        if not self.token:
+            self.warnings.append(
+                _("%(title)s: changed in Yamtrack but AniList needs an OAuth "
+                  "import to be saved there.") % {"title": content["media"]["title"]["userPreferred"]},
+            )
+            return
+
+        variables = {
+            "id": content.get("id"),
+            "mediaId": content["media"]["id"],
+            "status": ANILIST_STATUSES.get(media.status),
+            "progress": media.progress,
+            "score": float(media.score) if media.score is not None else 0,
+            "startedAt": self._get_anilist_date(media.start_date),
+            "completedAt": self._get_anilist_date(media.end_date),
+            "notes": media.notes or None,
+        }
+
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": f"Bearer {self.token}",
+        }
+
+        try:
+            app.providers.services.api_request(
+                Sources.ANILIST.value,
+                "POST",
+                ANILIST_GRAPHQL_URL,
+                params={"query": SAVE_ENTRY_MUTATION, "variables": variables},
+                headers=headers,
+            )
+        except (services.ProviderAPIError, requests.exceptions.HTTPError) as error:
+            self.warnings.append(
+                _("%(title)s: could not be saved to AniList.")
+                % {"title": content["media"]["title"]["userPreferred"]},
+            )
+            logger.warning("AniList entry of %s was not saved: %s", media, error)
+
+    @staticmethod
+    def _get_anilist_date(value):
+        """Return a FuzzyDateInput from a datetime in Yamtrack."""
+        if value is None:
+            return None
+        if timezone.is_aware(value):
+            value = timezone.localtime(value)
+        return {"year": value.year, "month": value.month, "day": value.day}
 
     def _get_date(self, date_dict):
         """Return date object from date dict."""

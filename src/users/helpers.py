@@ -57,7 +57,7 @@ def get_next_run_info(periodic_task):
     mode_labels = {
         "new": _("Only New Items"),
         "overwrite": _("Overwrite Existing"),
-        "update": _("Update From Source"),
+        "sync": _("Sync Both Ways"),
     }
     mode = mode_labels.get(mode, _("Only New Items"))
 

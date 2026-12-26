@@ -268,6 +268,29 @@ def sync_existing_media(media, values):
     return changed
 
 
+def entry_differs(media, values):
+    """Return whether the media in Yamtrack differs from the values of a source."""
+    if media.status != values.get("status") or media.notes != values.get("notes"):
+        return True
+
+    # Sources score as floats, the model keeps a decimal
+    score = values.get("score")
+    if round(float(media.score or 0), 2) != round(float(score or 0), 2):
+        return True
+
+    if media.progress != (values.get("progress") or 0):
+        return True
+
+    start_date = values.get("start_date")
+    if start_date is not None and media.start_date != start_date:
+        return True
+
+    end_date = (
+        values.get("end_date") if media.status == Status.COMPLETED.value else None
+    )
+    return media.end_date != end_date
+
+
 def replace_media(media, values, updated_at):
     """Take the values of the source over the existing media, return if changed.
 
@@ -276,39 +299,24 @@ def replace_media(media, values, updated_at):
     replace what Yamtrack has. Dates come from the source too, though an end
     date only exists on finished media.
     """
-    changed = False
+    if not entry_differs(media, values):
+        return False
 
-    for field in ("status", "notes"):
-        value = values.get(field)
-        if getattr(media, field) != value:
-            setattr(media, field, value)
-            changed = True
-
-    # The source scores as floats, the model keeps a decimal
-    score = values.get("score")
-    if round(float(media.score or 0), 2) != round(float(score or 0), 2):
-        media.score = score
-        changed = True
-
-    progress = values.get("progress") or 0
-    if media.progress != progress:
-        media.progress = progress
-        media.progressed_at = updated_at
-        changed = True
+    media.status = values.get("status")
+    media.notes = values.get("notes")
+    media.score = values.get("score")
+    media.progress = values.get("progress") or 0
+    media.progressed_at = updated_at
 
     start_date = values.get("start_date")
-    if start_date is not None and media.start_date != start_date:
+    if start_date is not None:
         media.start_date = start_date
-        changed = True
 
-    end_date = (
+    media.end_date = (
         values.get("end_date") if media.status == Status.COMPLETED.value else None
     )
-    if media.end_date != end_date:
-        media.end_date = end_date
-        changed = True
 
-    return changed
+    return True
 
 
 def sync_existing_entries(media, current, max_progress, entries, existing_count):

@@ -26,28 +26,28 @@ from integrations.webhooks import emby, jellyfin, plex
 logger = logging.getLogger(__name__)
 
 
-IMPORT_MODES = ("new", "overwrite", "update")
+IMPORT_MODES = ("new", "overwrite", "sync")
 
-# The only import that can take its values over the ones in Yamtrack
-UPDATE_MODE_SOURCES = ("AniList",)
+# The imports that can sync both ways, newest change wins
+SYNC_MODE_SOURCES = ("AniList",)
 
 
 def _import_mode(request, source):
     """Return the import mode asked for, falling back to "new".
 
-    The update mode replaces what Yamtrack has with the values of the source,
-    and only the AniList import does that, so every other source keeps the
-    behaviour of "new" when "update" is submitted for it.
+    The sync mode also writes changes made in Yamtrack back to the source, which
+    only the AniList import does for now, so every other source keeps the
+    behaviour of "new" when "sync" is submitted for it.
     """
     mode = request.POST.get("mode", "new")
 
     if mode not in IMPORT_MODES:
         return "new"
 
-    if mode == "update" and source not in UPDATE_MODE_SOURCES:
+    if mode == "sync" and source not in SYNC_MODE_SOURCES:
         messages.warning(
             request,
-            _("Update mode is only available for the AniList import."),
+            _("Syncing both ways is only available for the AniList import."),
         )
         return "new"
 
