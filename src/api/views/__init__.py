@@ -47,6 +47,11 @@ from .seasons import (
 from .statistics import (
     StatisticsView,
 )
+from .watch_state import (
+    manifest as watch_state_manifest,
+    pull as watch_state_pull,
+    push as watch_state_push,
+)
 from .system import (
     HealthView,
     InfoView,
@@ -90,4 +95,7 @@ __all__ = [
     "MediaTypeListView",
     "SearchProviderView",
     "StatisticsView",
+    "watch_state_manifest",
+    "watch_state_pull",
+    "watch_state_push",
 ]
