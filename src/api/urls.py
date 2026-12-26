@@ -169,6 +169,21 @@ urlpatterns = [
         name="api_search_provider",
     ),
     re_path(r"^statistics/?$", views.StatisticsView.as_view(), name="api_statistics"),
+    re_path(
+        r"^aiostreams/(?P<token>[^/]+)/manifest\.json$",
+        views.watch_state_manifest,
+        name="api_aiostreams_manifest",
+    ),
+    re_path(
+        r"^aiostreams/(?P<token>[^/]+)/watch_state/pull\.json$",
+        views.watch_state_pull,
+        name="api_aiostreams_watch_state_pull",
+    ),
+    re_path(
+        r"^aiostreams/(?P<token>[^/]+)/watch_state/push/(?P<media_type>movie|series)/(?P<item_id>[^/]+?)\.json$",
+        views.watch_state_push,
+        name="api_aiostreams_watch_state_push",
+    ),
 ]
 
 if settings.SPECTACULAR_ENABLE_SERVE:

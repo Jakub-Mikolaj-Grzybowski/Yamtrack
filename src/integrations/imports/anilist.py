@@ -378,8 +378,8 @@ class AniListImporter:
                 current,
                 max_progress,
                 repeats_count + 1,
-                updated_at,
-                content,
+                updated_at=updated_at,
+                content=content,
             )
             if not missing:
                 return
@@ -431,6 +431,7 @@ class AniListImporter:
         current,
         max_progress,
         entries,
+        *,
         updated_at,
         content,
     ):
@@ -489,9 +490,13 @@ class AniListImporter:
     def _push_entry(self, media, content):
         """Save the values of the media in Yamtrack to the AniList list."""
         if not self.token:
+            title = content["media"]["title"]["userPreferred"]
             self.warnings.append(
-                _("%(title)s: changed in Yamtrack but AniList needs an OAuth "
-                  "import to be saved there.") % {"title": content["media"]["title"]["userPreferred"]},
+                _(
+                    "%(title)s: changed in Yamtrack but AniList needs an OAuth "
+                    "import to be saved there.",
+                )
+                % {"title": title},
             )
             return
 

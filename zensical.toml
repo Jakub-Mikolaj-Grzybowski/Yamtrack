@@ -16,6 +16,7 @@ nav = [
   { "Localization" = "localization.md" },
   { "Environment Variables" = "env-variables.md" },
   { "Media Imports" = "media-imports.md" },
+  { "AIOStreams" = "aiostreams.md" },
   { "Social Auth" = "social-auth.md" },
   { "Administration" = "administration.md" },
   { "API" = [

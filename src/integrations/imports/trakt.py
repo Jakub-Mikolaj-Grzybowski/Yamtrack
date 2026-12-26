@@ -398,13 +398,22 @@ class TraktImporter:
         if not self.dropped_shows:
             return
 
+        # Media created by this import is not saved yet
+        self._drop_pending_media()
+
+        # Existing media only changes in "new" mode, where the import keeps
+        # what is already tracked in Yamtrack
+        if self.mode == "new":
+            self._drop_existing_media()
+
+    def _drop_pending_media(self):
+        """Drop the shows and seasons this import added to the bulk lists."""
         replaced = {
             Status.PLANNING.value,
             Status.IN_PROGRESS.value,
             Status.COMPLETED.value,
         }
 
-        # Media created by this import is not saved yet
         for tmdb_id in self.dropped_shows:
             for tv_obj in self.media_instances[MediaTypes.TV.value].get(tmdb_id, []):
                 if tv_obj.status in replaced:
@@ -418,10 +427,13 @@ class TraktImporter:
                 if season_obj.status == Status.IN_PROGRESS.value:
                     season_obj.status = Status.DROPPED.value
 
-        # Existing media only changes in "new" mode, where the import keeps
-        # what is already tracked in Yamtrack
-        if self.mode != "new":
-            return
+    def _drop_existing_media(self):
+        """Drop the shows from Trakt that Yamtrack already tracks."""
+        replaced = {
+            Status.PLANNING.value,
+            Status.IN_PROGRESS.value,
+            Status.COMPLETED.value,
+        }
 
         existing_tv = app.models.TV.objects.filter(
             user=self.user,

@@ -14,6 +14,8 @@
   {% absolute_app_url plex_webhook_path as plex_webhook_url %}
   {% url 'emby_webhook' request.user.token as emby_webhook_path %}
   {% absolute_app_url emby_webhook_path as emby_webhook_url %}
+  {% url 'api_aiostreams_manifest' token=request.user.token as aiostreams_manifest_path %}
+  {% absolute_app_url aiostreams_manifest_path as aiostreams_manifest_url %}
   <div class="space-y-6">
     <div class="bg-[#2a2f35] rounded-lg p-6">
       <div class="flex items-center mb-4">
@@ -394,6 +396,35 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="bg-[#2a2f35] rounded-lg p-6">
+      <div class="flex items-center mb-4">
+        {% include "app/icons/database.svg" with classes="w-6 h-6 text-indigo-400 mr-3" %}
+        <h2 class="text-xl font-semibold">{% trans "AIOStreams" %}</h2>
+      </div>
+      <p class="text-gray-400 mb-5 text-sm">
+        {% blocktrans trimmed %}
+          Add this addon URL in AIOStreams to read your library there and to report what you play, rate, favourite and drop back to Yamtrack.
+        {% endblocktrans %}
+      </p>
+      <div class="bg-[#39404b] p-2 rounded-md mb-4">
+        <div class="flex items-center gap-2">
+          <input readonly=""
+                 id="aiostreams-addon-url"
+                 class="flex-1 py-2 pr-2 pl-3 bg-[#39404b] rounded-md text-gray-300 text-sm border-0 focus:ring-0 outline-none font-mono"
+                 type="text"
+                 value="{{ aiostreams_manifest_url }}">
+          <span class="flex items-center cursor-pointer group pr-3"
+                title="{% trans 'Copy' %}"
+                data-copy-target="#aiostreams-addon-url">
+            {% include "app/icons/copy.svg" with classes="w-5 h-5 text-gray-400 group-hover:text-indigo-400 transition-colors" %}
+          </span>
+        </div>
+      </div>
+      <ol class="list-decimal list-inside space-y-2 text-sm text-gray-300">
+        <li>{% trans "In AIOStreams, open Addons, then Installed, and click Add by URL." %}</li>
+        <li>{% trans "Paste this addon URL and keep Watch State ticked in its Resources option." %}</li>
+      </ol>
     </div>
   </div>
 {% endblock settings_content %}
