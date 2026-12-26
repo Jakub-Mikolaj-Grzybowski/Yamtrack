@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from app.models import (
+    TV,
     Anime,
     Episode,
     Item,
@@ -100,6 +101,18 @@ class HomeViewTests(TestCase):
 
         self.mock_get_media_metadata.side_effect = mock_get_media_metadata
 
+        tv_item = Item.objects.create(
+            media_id="1668",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="Test TV Show",
+            image="http://example.com/image.jpg",
+        )
+        tv = TV.objects.create(
+            item=tv_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
         season_item = Item.objects.create(
             media_id="1668",
             source=Sources.TMDB.value,
@@ -111,6 +124,7 @@ class HomeViewTests(TestCase):
         season = Season.objects.create(
             item=season_item,
             user=self.user,
+            related_tv=tv,
             status=Status.IN_PROGRESS.value,
         )
 
@@ -191,7 +205,8 @@ class HomeViewTests(TestCase):
         in_progress_section = sections_by_key[Status.IN_PROGRESS.value]
         planning_section = sections_by_key[Status.PLANNING.value]
 
-        self.assertIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
+        self.assertIn(MediaTypes.TV.value, in_progress_section["media_types"])
+        self.assertNotIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
         self.assertIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
         self.assertIn(MediaTypes.MOVIE.value, planning_section["media_types"])
 
@@ -200,9 +215,9 @@ class HomeViewTests(TestCase):
         self.assertEqual(in_progress_section["count"], 2)
         self.assertEqual(planning_section["count"], 1)
 
-        season = in_progress_section["media_types"][MediaTypes.SEASON.value]
-        self.assertEqual(len(season["items"]), 1)
-        self.assertEqual(season["items"][0].progress, 5)
+        show = in_progress_section["media_types"][MediaTypes.TV.value]
+        self.assertEqual(len(show["items"]), 1)
+        self.assertEqual(show["items"][0].progress, 5)
 
         planning_movies = planning_section["media_types"][MediaTypes.MOVIE.value]
         self.assertEqual(len(planning_movies["items"]), 1)
@@ -233,8 +248,9 @@ class HomeViewTests(TestCase):
         in_progress_section = sections_by_key[Status.IN_PROGRESS.value]
         planning_section = sections_by_key[Status.PLANNING.value]
 
-        self.assertEqual(in_progress_section["count"], 1)
+        self.assertEqual(in_progress_section["count"], 2)
         self.assertIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
+        self.assertIn(MediaTypes.TV.value, in_progress_section["media_types"])
         self.assertNotIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
         self.assertEqual(planning_section["count"], 1)
 

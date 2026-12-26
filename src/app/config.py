@@ -86,6 +86,12 @@ MEDIA_TYPE_CONFIG = {
             "present": pgettext_lazy("tv tracking verb present", "watch"),
             "past": pgettext_lazy("tv tracking verb past", "watched"),
         },
+        "unit": {
+            # Translators: Short label for the episode progress unit.
+            "short": pgettext_lazy("tv progress unit short", "E"),
+            "singular": pgettext_lazy("tv progress unit singular", "Episode"),
+            "plural": pgettext_lazy("tv progress unit plural", "Episodes"),
+        },
         "activity": "watch",
         "text_color": COLORS["emerald"]["text"],
         "stats_color": COLORS["emerald"]["hex"],

@@ -341,13 +341,14 @@ def get_sidebar_media_types(user):
     """Return available media types for sidebar navigation based on user preferences."""
     enabled_types = user.get_enabled_media_types()
 
-    # Format the types for sidebar
+    # Seasons are tracked under their show, so they get no page of their own
     return [
         {
             "media_type": media_type,
             "display_name": media_type_readable_plural(media_type),
         }
         for media_type in enabled_types
+        if media_type != MediaTypes.SEASON.value
     ]
 
 

@@ -159,6 +159,19 @@ def progress_edit(request, media_type, instance_id):
 
 @login_not_required
 @require_GET
+def media_list_entry(request, username, media_type):
+    """Lead the old season page to the shows, which hold their seasons."""
+    if media_type == MediaTypes.SEASON.value:
+        return redirect(
+            "medialist",
+            username=username,
+            media_type=MediaTypes.TV.value,
+        )
+    return media_list(request, username, media_type)
+
+
+@login_not_required
+@require_GET
 def media_list(request, username, media_type):
     """Return the media list page."""
     target_user = get_object_or_404(User, username=username)

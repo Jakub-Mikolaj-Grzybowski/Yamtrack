@@ -558,7 +558,8 @@ class MediaManagerTests(TestCase):
 
         media_types = manager._get_media_types_to_process(self.user, None)
 
-        self.assertNotIn(MediaTypes.TV.value, media_types)
+        self.assertIn(MediaTypes.TV.value, media_types)
+        self.assertNotIn(MediaTypes.SEASON.value, media_types)
         self.assertIn(MediaTypes.ANIME.value, media_types)
         self.assertIn(MediaTypes.MOVIE.value, media_types)
         self.assertIn(MediaTypes.GAME.value, media_types)
@@ -606,11 +607,11 @@ class MediaManagerTests(TestCase):
             items_limit=14,
         )
 
-        self.assertNotIn(MediaTypes.TV.value, home_status)
+        self.assertNotIn(MediaTypes.SEASON.value, home_status)
         self.assertCountEqual(
             home_status.keys(),
             [
-                MediaTypes.SEASON.value,
+                MediaTypes.TV.value,
                 MediaTypes.MOVIE.value,
                 MediaTypes.ANIME.value,
                 MediaTypes.MANGA.value,

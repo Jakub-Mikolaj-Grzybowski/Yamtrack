@@ -467,11 +467,11 @@ class MediaManager(models.Manager):
         if specific_media_type:
             return [specific_media_type]
 
-        # Get active types excluding TV
+        # Seasons are shown under their show, so the home lists shows instead
         return [
             media_type
             for media_type in user.get_active_media_types()
-            if media_type != MediaTypes.TV.value
+            if media_type != MediaTypes.SEASON.value
         ]
 
     def _annotate_next_event(self, media_list):
