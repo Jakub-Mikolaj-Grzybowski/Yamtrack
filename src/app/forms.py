@@ -3,11 +3,12 @@ import math
 from django import forms
 from django.conf import settings
 from django.forms.models import model_to_dict
+from django.utils import timezone
 from django.utils.text import format_lazy
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
-from app import config
+from app import config, helpers
 from app.models import (
     TV,
     Anime,
@@ -23,6 +24,7 @@ from app.models import (
     Season,
     Sources,
 )
+from app.providers import services
 
 
 def get_form_class(media_type):
@@ -412,6 +414,14 @@ class SeasonForm(MediaForm):
     """Form for seasons."""
 
     season_number = forms.IntegerField(widget=forms.HiddenInput(), required=False)
+    progress = forms.IntegerField(
+        required=False,
+        min_value=0,
+        label=_("Watched episodes"),
+        widget=forms.NumberInput(
+            attrs={"min": 0, "placeholder": _("Watched episodes")},
+        ),
+    )
 
     class Meta(MediaForm.Meta):
         """Bind form to model."""
@@ -422,6 +432,68 @@ class SeasonForm(MediaForm):
             "status",
             "notes",
         ]
+
+    def __init__(self, *args, **kwargs):
+        """Start the watched episodes field at the progress of the season."""
+        super().__init__(*args, **kwargs)
+        if self.instance.pk and "progress" not in self.initial:
+            self.initial["progress"] = self.instance.progress
+
+    def clean_progress(self):
+        """Refuse to count more episodes as watched than have aired."""
+        target = self.cleaned_data.get("progress")
+        if target is None:
+            return target
+
+        episodes = self._season_episodes()
+        released = [
+            episode
+            for episode in episodes
+            if helpers.is_released_date(episode.get("air_date"))
+        ]
+        if target > len(released):
+            msg = _(
+                "Only %(count)d episodes have been released.",
+            ) % {"count": len(released)}
+            raise forms.ValidationError(msg)
+        return target
+
+    def save(self, commit=True):  # noqa: FBT002
+        """Save the season and watch or unwatch episodes to match progress."""
+        season = super().save(commit=commit)
+        if commit:
+            self._apply_progress(season)
+        return season
+
+    def _apply_progress(self, season):
+        """Watch or unwatch episodes until the season has the asked progress."""
+        target = self.cleaned_data.get("progress")
+        if target is None:
+            return
+
+        now = timezone.now().replace(second=0, microsecond=0)
+        for episode in self._season_episodes():
+            number = episode["episode_number"]
+            if number > target:
+                break
+            if number > season.progress:
+                season.watch(number, now)
+
+        while season.progress > target:
+            season.unwatch(season.progress)
+
+    def _season_episodes(self):
+        """Return the episodes of the season from its provider metadata."""
+        metadata = services.get_media_metadata(
+            MediaTypes.SEASON.value,
+            self.cleaned_data.get("media_id"),
+            self.cleaned_data.get("source"),
+            [
+                self.cleaned_data.get("season_number")
+                or self.instance.item.season_number
+            ],
+        )
+        return metadata["episodes"]
 
 
 class EpisodeForm(forms.ModelForm):

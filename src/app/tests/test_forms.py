@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -157,6 +159,131 @@ class BasicMediaForm(TestCase):
         }
         form = EpisodeForm(data=form_data)
         self.assertTrue(form.is_valid())
+
+
+class SeasonProgressForm(TestCase):
+    """Test changing the watched episodes from the season form."""
+
+    released_episodes = 3
+
+    def setUp(self):
+        """Create a tracked season of a show."""
+        self.addCleanup(patch.stopall)
+        self.episodes = [
+            {
+                "episode_number": number,
+                "air_date": "2024-01-01"
+                if number <= self.released_episodes
+                else "2099-01-01",
+                "still_path": None,
+            }
+            for number in range(1, 5)
+        ]
+        metadata = {
+            "title": "Test Show",
+            "media_id": "10",
+            "source": Sources.TMDB.value,
+            "media_type": MediaTypes.SEASON.value,
+            "season_number": 1,
+            "image": "http://example.com/image.jpg",
+            "max_progress": 4,
+            "related": {"seasons": [{"season_number": 1}]},
+            "episodes": self.episodes,
+            "season/1": {
+                "title": "Test Show",
+                "season_title": "Season 1",
+                "season_number": 1,
+                "image": "http://example.com/image.jpg",
+                "max_progress": 4,
+                "episodes": self.episodes,
+            },
+        }
+        patch(
+            "app.providers.services.get_media_metadata",
+            return_value=metadata,
+        ).start()
+        self.user = get_user_model().objects.create_user(
+            username="season-user",
+            password="12345",  # noqa: S106
+        )
+        tv_item = Item.objects.create(
+            media_id="10",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="Test Show",
+            image="http://example.com/image.jpg",
+        )
+        self.tv = TV.objects.create(
+            item=tv_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
+        season_item = Item.objects.create(
+            media_id="10",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Test Show",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        self.season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            related_tv=self.tv,
+            status=Status.IN_PROGRESS.value,
+        )
+
+    def data(self, progress):
+        """Return the form data of the season with the asked progress."""
+        return {
+            "media_id": "10",
+            "source": Sources.TMDB.value,
+            "media_type": MediaTypes.SEASON.value,
+            "season_number": 1,
+            "instance_id": self.season.id,
+            "score": "",
+            "status": Status.IN_PROGRESS.value,
+            "notes": "",
+            "progress": progress,
+        }
+
+    def watched(self):
+        """Return the episode numbers watched in the season."""
+        return sorted(
+            self.season.episodes.values_list("item__episode_number", flat=True),
+        )
+
+    def test_form_starts_at_the_season_progress(self):
+        """The watched episodes field opens on what is watched."""
+        form = SeasonForm(instance=self.season)
+        self.assertEqual(form.initial["progress"], 0)
+
+    def test_progress_watches_episodes(self):
+        """Raising the progress watches the episodes up to it."""
+        form = SeasonForm(self.data(2), instance=self.season)
+        self.assertTrue(form.is_valid())
+        form.save()
+
+        self.assertEqual(self.watched(), [1, 2])
+
+    def test_progress_unwatches_episodes(self):
+        """Lowering the progress unwatches the episodes above it."""
+        form = SeasonForm(self.data(3), instance=self.season)
+        self.assertTrue(form.is_valid())
+        form.save()
+
+        form = SeasonForm(self.data(1), instance=self.season)
+        self.assertTrue(form.is_valid())
+        form.save()
+
+        self.assertEqual(self.watched(), [1])
+
+    def test_unreleased_episodes_cannot_be_watched(self):
+        """An episode that has not aired is refused."""
+        form = SeasonForm(self.data(4), instance=self.season)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("Only 3 episodes have been released.", form.errors["progress"])
 
 
 class BasicGameForm(TestCase):

@@ -348,5 +348,26 @@
 
     <script src="{% static 'js/mediaStatusDateHandler.js' %}{% get_static_file_mtime 'js/mediaStatusDateHandler.js' %}"></script>
     <script src="{% static 'js/searchShortcut.js' %}{% get_static_file_mtime 'js/searchShortcut.js' %}"></script>
+    <script>
+      // A soft navigation swaps the whole body, which lets the browser anchor
+      // the page to another spot, so the scroll position is put back by hand.
+      // The script runs again after every swap, so it binds only once.
+      (() => {
+        if (window.yamtrackScrollKeeper) return;
+        window.yamtrackScrollKeeper = true;
+        let scrollY = null;
+        document.addEventListener("htmx:beforeSwap", (event) => {
+          if (event.detail.target === document.body) {
+            scrollY = window.scrollY;
+          }
+        });
+        document.addEventListener("htmx:afterSwap", (event) => {
+          if (event.detail.target === document.body && scrollY !== null) {
+            window.scrollTo({ top: scrollY, behavior: "instant" });
+            scrollY = null;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

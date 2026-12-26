@@ -74,6 +74,27 @@ class IntegrationTest(StaticLiveServerTestCase):
         today = timezone.localtime().strftime(datetime_format)
         expect(self.page.get_by_role("main")).to_contain_text(f"Last watched: {today}")
 
+    def test_season_modal_keeps_scroll(self):
+        """Saving the season in its modal keeps the place on the page."""
+        self.page.get_by_placeholder("Search tv shows...").fill("breaking bad")
+        self.page.get_by_role("button").nth(1).click()
+        expect(self.page.locator("h2")).to_contain_text("Search Results")
+        self.page.get_by_title("Breaking Bad", exact=True).click()
+        self.page.get_by_title("Season 1").click()
+        expect(self.page.get_by_role("main")).to_contain_text("Season 1")
+        self.page.get_by_role("button", name="Add to tracker").click()
+        self.page.get_by_role("button", name="Add", exact=True).click()
+        expect(self.page.get_by_role("main")).to_contain_text("Completed")
+
+        self.page.get_by_role("button", name="Completed").first.click()
+        expect(self.page.get_by_text("Watched episodes")).to_be_visible()
+        self.page.evaluate("window.scrollTo(0, 300)")
+        self.page.get_by_label("Watched episodes").fill("2")
+        self.page.get_by_role("button", name="Update", exact=True).click()
+        self.page.wait_for_timeout(1500)
+
+        self.assertEqual(self.page.evaluate("window.scrollY"), 300)
+
     def test_tv_completed(self):
         """Test the completed status of a TV show."""
         self.page.get_by_placeholder("Search tv shows...").click()
