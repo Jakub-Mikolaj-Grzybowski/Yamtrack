@@ -443,6 +443,9 @@ class MediaManager(models.Manager):
             self.annotate_max_progress(media_list, media_type)
             self._annotate_next_event(media_list)
 
+            if media_type == MediaTypes.TV.value:
+                self._annotate_active_season(media_list)
+
             # Sort the media list
             sorted_list = self._sort_home_media(media_list, sort_by)
 
@@ -461,6 +464,17 @@ class MediaManager(models.Manager):
             }
 
         return list_by_type
+
+    def _annotate_active_season(self, media_list):
+        """Annotate each show with the season the card follows."""
+        seasons = []
+        for media in media_list:
+            media.display_season = media.active_season
+            if media.display_season is not None:
+                seasons.append(media.display_season)
+        if seasons:
+            self.annotate_max_progress(seasons, MediaTypes.SEASON.value)
+            self._annotate_next_event(seasons)
 
     def _get_media_types_to_process(self, user, specific_media_type):
         """Determine which media types to process based on user settings."""
@@ -1116,6 +1130,21 @@ class TV(Media):
             for season in self.seasons.all()
             if season.item.season_number != 0
         )
+
+    @property
+    def active_season(self):
+        """Return the season being watched, or the next one to start."""
+        seasons = sorted(
+            (season for season in self.seasons.all() if season.item.season_number != 0),
+            key=lambda season: season.item.season_number,
+        )
+        for season in seasons:
+            if season.status == Status.IN_PROGRESS.value:
+                return season
+        for season in seasons:
+            if season.status == Status.PLANNING.value:
+                return season
+        return seasons[-1] if seasons else None
 
     @property
     def last_watched(self):

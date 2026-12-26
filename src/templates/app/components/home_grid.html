@@ -66,11 +66,15 @@
     <div class="p-3">
       <a href="{{ media.item|media_url }}"
          class="line-clamp-1 text-center text-sm font-semibold text-white transition duration-300 {% if home_status == Status.PLANNING.value %}hover:text-sky-400{% else %}hover:text-indigo-400{% endif %}"
-         title="{{ media }}">{{ media }}</a>
+         title="{{ media }}">{{ media }}{% if media.display_season %} · S{{ media.display_season.item.season_number }}{% endif %}</a>
     </div>
 
     {% if home_status == Status.PLANNING.value %}
       {% if user.progress_bar %}<div class="h-1.25 {{ Status.PLANNING.value|status_background_color }}"></div>{% endif %}
+    {% elif media.display_season %}
+      <div id="progress-{{ media.display_season.item.media_type }}-{{ media.display_season.id }}">
+        {% include "app/components/progress_changer.html" with media=media.display_season user=user csrf_token=csrf_token MediaTypes=MediaTypes home_status=home_status only %}
+      </div>
     {% else %}
       <div id="progress-{{ media.item.media_type }}-{{ media.id }}">
         {% include "app/components/progress_changer.html" with media=media user=user csrf_token=csrf_token MediaTypes=MediaTypes home_status=home_status only %}

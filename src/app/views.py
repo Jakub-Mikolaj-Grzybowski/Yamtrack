@@ -114,6 +114,14 @@ def progress_edit(request, media_type, instance_id):
         request, media_type, instance_id, prefetch=True
     )
 
+    # A show has no progress of its own, its season does
+    if media_type == MediaTypes.TV.value:
+        season = media.active_season
+        if season is None:
+            return HttpResponse(status=400)
+        media = season
+        media_type = MediaTypes.SEASON.value
+
     if operation == "increase":
         media.increase_progress()
     elif operation == "decrease":
