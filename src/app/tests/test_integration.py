@@ -64,11 +64,13 @@ class IntegrationTest(StaticLiveServerTestCase):
             f"Last watched: {fixed_date.strftime(datetime_format)}",
         )
         self.page.get_by_role("link", name="Home").click()
-        expect(self.page.get_by_text("Breaking Bad S1")).to_be_visible()
-        self.page.locator("#media-grid-in-progress-season").get_by_role("button").nth(
+        expect(self.page.get_by_text("Breaking Bad · S1")).to_be_visible()
+        self.page.locator("#media-grid-in-progress-tv").get_by_role("button").nth(
             4,
         ).click()
-        self.page.get_by_title("Breaking Bad S1").click()
+        self.page.get_by_title("Breaking Bad", exact=True).first.click()
+        expect(self.page.get_by_role("main")).to_contain_text("Breaking Bad")
+        self.page.get_by_title("Season 1").click()
 
         today = timezone.localtime().strftime(datetime_format)
         expect(self.page.get_by_role("main")).to_contain_text(f"Last watched: {today}")
@@ -103,10 +105,10 @@ class IntegrationTest(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="Add to tracker").click()
         expect(self.page.locator("#track-season-1396-1")).to_contain_text("Score")
         self.page.get_by_role("button", name="Add", exact=True).click()
-        self.page.get_by_role("link", name="TV Seasons").click()
+        expect(self.page.get_by_role("main")).to_contain_text("Completed")
+        self.page.get_by_role("link", name="TV Shows").click()
         self.page.get_by_role("link", name="Table View").click()
-        expect(self.page.locator("tbody")).to_contain_text("Completed")
-        expect(self.page.locator("tbody")).to_contain_text("7")
+        expect(self.page.locator("tbody")).to_contain_text("Breaking Bad")
 
     def test_tv_manual(self):
         """Test the manual creation of a TV show."""
@@ -163,10 +165,6 @@ class IntegrationTest(StaticLiveServerTestCase):
         self.page.get_by_role("link", name="TV Shows").click()
         self.page.get_by_role("link", name="Grid View").click()
         expect(self.page.get_by_role("main")).to_contain_text("Friends")
-        self.page.get_by_role("link", name="TV Seasons").click()
-        self.page.get_by_role("link", name="Grid View").click()
-        expect(self.page.get_by_role("main")).to_contain_text("Friends S1")
-        self.page.get_by_role("link", name="TV Shows").click()
         self.page.get_by_title("Friends").click()
         expect(self.page.get_by_role("main")).to_contain_text("Friends")
         expect(self.page.get_by_role("main")).to_contain_text("Season 1")
