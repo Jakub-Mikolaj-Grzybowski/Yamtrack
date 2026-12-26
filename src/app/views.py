@@ -254,7 +254,6 @@ def media_list(request, username, media_type):
         media_page.object_list,
         media_type,
     )
-
     context = {
         "media_type": media_type,
         "media_type_plural": app_tags.media_type_readable_plural(media_type).lower(),

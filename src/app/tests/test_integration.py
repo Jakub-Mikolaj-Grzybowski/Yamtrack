@@ -91,7 +91,8 @@ class IntegrationTest(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="Add", exact=True).click()
         self.page.get_by_role("link", name="TV Shows").click()
         self.page.get_by_role("link", name="Table View").click()
-        expect(self.page.locator("tbody")).to_contain_text("62")
+        expect(self.page.locator("tbody")).to_contain_text("Breaking Bad")
+        expect(self.page.locator("tbody")).to_contain_text("Completed")
 
     def test_season_completed(self):
         """Test the completed status of a season."""

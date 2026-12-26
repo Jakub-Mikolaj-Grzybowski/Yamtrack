@@ -71,10 +71,16 @@
 
     {% if home_status == Status.PLANNING.value %}
       {% if user.progress_bar %}<div class="h-1.25 {{ Status.PLANNING.value|status_background_color }}"></div>{% endif %}
-    {% elif media.display_season %}
+    {% elif media.display_season.pk %}
       <div id="progress-{{ media.display_season.item.media_type }}-{{ media.display_season.id }}">
         {% include "app/components/progress_changer.html" with media=media.display_season user=user csrf_token=csrf_token MediaTypes=MediaTypes home_status=home_status only %}
       </div>
+    {% elif media.display_season %}
+      <a href="{{ media.display_season.item|media_url }}"
+         class="block px-2 pb-2 text-center text-xs text-gray-400 transition duration-300 hover:text-indigo-400">
+        {{ media.display_season.formatted_progress }}{% if media.display_season.max_progress %} / {{ media.display_season.max_progress }}{% endif %}
+        {{ media.display_season.item.media_type|unit_for_count:media.display_season.max_progress }}
+      </a>
     {% else %}
       <div id="progress-{{ media.item.media_type }}-{{ media.id }}">
         {% include "app/components/progress_changer.html" with media=media user=user csrf_token=csrf_token MediaTypes=MediaTypes home_status=home_status only %}

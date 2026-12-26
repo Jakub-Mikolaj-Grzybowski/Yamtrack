@@ -557,6 +557,7 @@ class MediaManager(models.Manager):
 
         if media_type == MediaTypes.TV.value:
             self._annotate_tv_released_episodes(media_list, current_datetime)
+            self._annotate_active_season(media_list)
             return
 
         # For other media types, calculate max_progress from events
@@ -1086,6 +1087,36 @@ class BasicMedia(Media):
     objects = MediaManager()
 
 
+class NextSeason:
+    """A season of a show the user has not tracked yet.
+
+    It carries the fields the cards read from a season, so an upcoming
+    season can be shown before it is added to the tracker.
+    """
+
+    def __init__(self, item):
+        """Store the season item of the show."""
+        self.item = item
+        self.pk = None
+        self.id = None
+        self.status = Status.PLANNING.value
+        self.progress = 0
+        self.max_progress = None
+        self.score = None
+        self.start_date = None
+        self.end_date = None
+        self.repeats = 1
+
+    @property
+    def formatted_progress(self):
+        """Return the progress of the season as a string."""
+        return "0"
+
+    def __str__(self):
+        """Return the title of the show and the season number."""
+        return f"{self.item.title} S{self.item.season_number}"
+
+
 class TV(Media):
     """Model for TV shows."""
 
@@ -1133,7 +1164,11 @@ class TV(Media):
 
     @property
     def active_season(self):
-        """Return the season being watched, or the next one to start."""
+        """Return the season being watched, or the next one to start.
+
+        A season the user has not tracked yet comes back unsaved, so its
+        cards show the season without the progress buttons.
+        """
         seasons = sorted(
             (season for season in self.seasons.all() if season.item.season_number != 0),
             key=lambda season: season.item.season_number,
@@ -1144,7 +1179,28 @@ class TV(Media):
         for season in seasons:
             if season.status == Status.PLANNING.value:
                 return season
+
+        untracked = self._next_untracked_season(seasons)
+        if untracked is not None:
+            return untracked
         return seasons[-1] if seasons else None
+
+    def _next_untracked_season(self, seasons):
+        """Return the next season of the show the user has not tracked."""
+        tracked = {season.item.season_number for season in seasons}
+        item = (
+            Item.objects.filter(
+                media_id=self.item.media_id,
+                source=self.item.source,
+                media_type=MediaTypes.SEASON.value,
+                season_number__gt=max(tracked, default=0),
+            )
+            .order_by("season_number")
+            .first()
+        )
+        if item is None:
+            return None
+        return NextSeason(item)
 
     @property
     def last_watched(self):
