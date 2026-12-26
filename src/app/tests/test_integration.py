@@ -69,8 +69,7 @@ class IntegrationTest(StaticLiveServerTestCase):
             4,
         ).click()
         self.page.get_by_title("Breaking Bad", exact=True).first.click()
-        expect(self.page.get_by_role("main")).to_contain_text("Breaking Bad")
-        self.page.get_by_title("Season 1").click()
+        expect(self.page.get_by_role("main")).to_contain_text("Season 1")
 
         today = timezone.localtime().strftime(datetime_format)
         expect(self.page.get_by_role("main")).to_contain_text(f"Last watched: {today}")
