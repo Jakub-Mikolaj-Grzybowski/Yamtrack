@@ -26,6 +26,34 @@ from integrations.webhooks import emby, jellyfin, plex
 logger = logging.getLogger(__name__)
 
 
+IMPORT_MODES = ("new", "overwrite", "sync")
+
+# The imports that can sync both ways, newest change wins
+SYNC_MODE_SOURCES = ("AniList",)
+
+
+def _import_mode(request, source):
+    """Return the import mode asked for, falling back to "new".
+
+    The sync mode also writes changes made in Yamtrack back to the source, which
+    only the AniList import does for now, so every other source keeps the
+    behaviour of "new" when "sync" is submitted for it.
+    """
+    mode = request.POST.get("mode", "new")
+
+    if mode not in IMPORT_MODES:
+        return "new"
+
+    if mode == "sync" and source not in SYNC_MODE_SOURCES:
+        messages.warning(
+            request,
+            _("Syncing both ways is only available for the AniList import."),
+        )
+        return "new"
+
+    return mode
+
+
 @require_POST
 def trakt_oauth(request):
     """View for initiating Trakt OAuth2 authorization flow."""
@@ -35,7 +63,7 @@ def trakt_oauth(request):
     )
     url = "https://trakt.tv/oauth/authorize"
     state = {
-        "mode": request.POST["mode"],
+        "mode": _import_mode(request, "Trakt"),
         "frequency": request.POST["frequency"],
         "time": request.POST["time"],
         "redirect_uri": redirect_uri,
@@ -113,7 +141,7 @@ def import_trakt_public(request):
         messages.error(request, _("Trakt username is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "Trakt")
     frequency = request.POST["frequency"]
     import_time = request.POST["time"]
 
@@ -147,7 +175,7 @@ def import_trakt_export(request):
         messages.error(request, _("Trakt export zip file is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "Trakt")
     tasks.import_trakt.delay(
         user_id=request.user.id,
         mode=mode,
@@ -170,7 +198,7 @@ def simkl_oauth(request):
     url = "https://simkl.com/oauth/authorize"
 
     state = {
-        "mode": request.POST["mode"],
+        "mode": _import_mode(request, "SIMKL"),
         "frequency": request.POST["frequency"],
         "time": request.POST["time"],
     }
@@ -229,7 +257,7 @@ def import_mal(request):
         messages.error(request, _("MyAnimeList username is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "MyAnimeList")
     frequency = request.POST["frequency"]
 
     if frequency == "once":
@@ -260,7 +288,7 @@ def anilist_oauth(request):
     )
     url = "https://anilist.co/api/v2/oauth/authorize"
     state = {
-        "mode": request.POST["mode"],
+        "mode": _import_mode(request, "AniList"),
         "frequency": request.POST["frequency"],
         "time": request.POST["time"],
     }
@@ -327,7 +355,7 @@ def import_anilist_public(request):
         messages.error(request, _("AniList username is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "AniList")
     frequency = request.POST["frequency"]
     import_time = request.POST["time"]
 
@@ -358,7 +386,7 @@ def import_kitsu(request):
         messages.error(request, _("Kitsu user ID is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "Kitsu")
     frequency = request.POST["frequency"]
 
     if frequency == "once":
@@ -388,7 +416,7 @@ def import_yamtrack(request):
         messages.error(request, _("Yamtrack CSV file is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "Yamtrack")
     tasks.import_yamtrack.delay(
         file=request.FILES["yamtrack_csv"],
         user_id=request.user.id,
@@ -410,7 +438,7 @@ def import_hltb(request):
         messages.error(request, _("HowLongToBeat CSV file is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "HowLongToBeat")
     tasks.import_hltb.delay(
         file=request.FILES["hltb_csv"],
         user_id=request.user.id,
@@ -431,7 +459,7 @@ def import_steam(request):
         messages.error(request, _("Steam ID is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "Steam")
     frequency = request.POST["frequency"]
 
     if frequency == "once":
@@ -460,7 +488,7 @@ def import_imdb(request):
         messages.error(request, _("IMDB CSV file is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "IMDB")
     tasks.import_imdb.delay(
         file=request.FILES["imdb_csv"],
         user_id=request.user.id,
@@ -482,7 +510,7 @@ def import_goodreads(request):
         messages.error(request, _("GoodReads CSV file is required."))
         return redirect("import_data")
 
-    mode = request.POST["mode"]
+    mode = _import_mode(request, "GoodReads")
     tasks.import_goodreads.delay(
         file=request.FILES["goodreads_csv"],
         user_id=request.user.id,
