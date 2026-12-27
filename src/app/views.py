@@ -817,10 +817,22 @@ def delete_history_record(request, media_type, history_id):
             model_name=f"historical{media_type.lower()}",
         )
 
-        historical_model.objects.get(
+        record = historical_model.objects.get(
             history_id=history_id,
             history_user=request.user,
-        ).delete()
+        )
+        if record.history_type == "+":
+            # The record that opened a watch takes the watch with it
+            media_model = apps.get_model(
+                app_label="app",
+                model_name=media_type.lower(),
+            )
+            media_model.objects.filter(
+                id=record.id,
+                user=request.user,
+            ).delete()
+        else:
+            record.delete()
 
         logger.info(
             "Deleted history record %s",

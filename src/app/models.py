@@ -242,7 +242,10 @@ class MediaManager(models.Manager):
 
         queryset = queryset.annotate(
             repeats=Window(
-                expression=Count("id"),
+                expression=Count(
+                    "id",
+                    filter=Q(status=Status.COMPLETED.value),
+                ),
                 partition_by=[F("item")],
             ),
             row_number=Window(
