@@ -264,6 +264,7 @@ class ImportTrakt(TestCase):
                 },
             ],
             [],  # Empty comments
+            [],  # Empty dropped shows
         ]
 
         mock_make_request.return_value = []
