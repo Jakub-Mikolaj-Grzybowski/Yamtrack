@@ -835,6 +835,9 @@ def update_media_dates(request):
     media = helpers.get_owned_media_or_404(request, media_type, instance_id)
 
     start_date = _parse_date_field(request.POST.get("start_date", ""))
+    if media_type == MediaTypes.MOVIE.value and "start_date" not in request.POST:
+        # A film is watched on one day, its start date is no longer asked for
+        start_date = media.start_date
     end_date = _parse_date_field(request.POST.get("end_date", ""))
     if start_date and end_date and start_date > end_date:
         messages.error(request, _("End date cannot be before start date."))

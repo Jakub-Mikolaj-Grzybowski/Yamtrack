@@ -267,13 +267,15 @@
                 {% csrf_token %}
                 <input type="hidden" name="media_type" value="{{ media_type }}">
                 <input type="hidden" name="instance_id" value="{{ current_instance.id }}">
-                <div>
-                  <label for="history-start" class="block text-xs text-gray-400 mb-1">{% trans "Started" %}</label>
-                  <input id="history-start" name="start_date"
-                         type="{% if TRACK_TIME %}datetime-local{% else %}date{% endif %}"
-                         value="{% if TRACK_TIME %}{{ current_instance.start_date|date:'Y-m-d\TH:i' }}{% else %}{{ current_instance.start_date|date:'Y-m-d' }}{% endif %}"
-                         class="w-full p-2 bg-[#39404b] rounded-md text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#4a9eff]">
-                </div>
+                {% if media_type != MediaTypes.MOVIE.value %}
+                  <div>
+                    <label for="history-start" class="block text-xs text-gray-400 mb-1">{% trans "Started" %}</label>
+                    <input id="history-start" name="start_date"
+                           type="{% if TRACK_TIME %}datetime-local{% else %}date{% endif %}"
+                           value="{% if TRACK_TIME %}{{ current_instance.start_date|date:'Y-m-d\TH:i' }}{% else %}{{ current_instance.start_date|date:'Y-m-d' }}{% endif %}"
+                           class="w-full p-2 bg-[#39404b] rounded-md text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#4a9eff]">
+                  </div>
+                {% endif %}
                 <div>
                   <label for="history-end" class="block text-xs text-gray-400 mb-1">{% trans "Ended" %}</label>
                   <input id="history-end" name="end_date"
@@ -301,7 +303,7 @@
               </form>
 
               <div x-show="!editDates" class="@container flex flex-col gap-y-1">
-                {% if current_instance.start_date %}
+                {% if current_instance.start_date and media_type != MediaTypes.MOVIE.value %}
                   <div class="flex @max-[210px]:flex-col justify-between text-sm">
                     <span class="text-gray-400">{% trans "Started" %}:</span>
                     <span class="text-gray-200">{{ current_instance.start_date|datetime_format:user }}</span>
