@@ -439,12 +439,10 @@ class MediaManager(models.Manager):
             if not media_list:
                 continue
 
-            # Annotate with max_progress and next_event
-            self.annotate_max_progress(media_list, media_type)
+            # Annotate with next_event and max_progress; a show takes the
+            # next event of its season, which annotate_max_progress sets
             self._annotate_next_event(media_list)
-
-            if media_type == MediaTypes.TV.value:
-                self._annotate_active_season(media_list)
+            self.annotate_max_progress(media_list, media_type)
 
             # Sort the media list
             sorted_list = self._sort_home_media(media_list, sort_by)
@@ -472,9 +470,28 @@ class MediaManager(models.Manager):
             media.display_season = media.active_season
             if media.display_season is not None:
                 seasons.append(media.display_season)
-        if seasons:
-            self.annotate_max_progress(seasons, MediaTypes.SEASON.value)
-            self._annotate_next_event(seasons)
+        if not seasons:
+            return
+
+        self.annotate_max_progress(seasons, MediaTypes.SEASON.value)
+        self._annotate_future_events(seasons)
+        for media in media_list:
+            if media.display_season is not None:
+                media.next_event = media.display_season.next_event
+
+    def _annotate_future_events(self, media_list):
+        """Annotate the next future event of each season from its item."""
+        now = timezone.now()
+        item_ids = [media.item.id for media in media_list]
+        events_data = events.models.Event.objects.filter(
+            item_id__in=item_ids,
+            datetime__gt=now,
+        ).order_by("item_id", "datetime")
+        first_events = {}
+        for event in events_data:
+            first_events.setdefault(event.item_id, event)
+        for media in media_list:
+            media.next_event = first_events.get(media.item.id)
 
     def _get_media_types_to_process(self, user, specific_media_type):
         """Determine which media types to process based on user settings."""

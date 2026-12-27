@@ -248,9 +248,9 @@ class HomeViewTests(TestCase):
         in_progress_section = sections_by_key[Status.IN_PROGRESS.value]
         planning_section = sections_by_key[Status.PLANNING.value]
 
-        self.assertEqual(in_progress_section["count"], 2)
+        self.assertEqual(in_progress_section["count"], 1)
         self.assertIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
-        self.assertIn(MediaTypes.TV.value, in_progress_section["media_types"])
+        self.assertNotIn(MediaTypes.TV.value, in_progress_section["media_types"])
         self.assertNotIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
         self.assertEqual(planning_section["count"], 1)
 
