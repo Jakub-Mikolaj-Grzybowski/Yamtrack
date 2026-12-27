@@ -3229,3 +3229,9 @@ msgstr "Sortuj rosnąco"
 
 msgid "Sort descending"
 msgstr "Sortuj malejąco"
+
+msgid "Edit history"
+msgstr "Edytuj wpis historii"
+
+msgid "Date"
+msgstr "Data"

@@ -1,7 +1,7 @@
 {% load app_tags %}
 {% load i18n %}
 
-<div class="bg-[#2a2f35] p-6 rounded-lg max-h-[70svh] overflow-y-auto">
+<div id="history-modal-body" class="bg-[#2a2f35] p-6 rounded-lg max-h-[70svh] overflow-y-auto">
   <div class="flex items-center justify-between mb-6">
     <h2 class="text-2xl font-bold text-white">{% trans "Activity History" %}</h2>
     <button class="text-gray-400 hover:text-white cursor-pointer"
@@ -17,11 +17,19 @@
           {% endif %}
           <span class="text-sm text-gray-400">{{ entry.date|datetime_format:user }}</span>
 
-          <button class="inline-flex items-center justify-center rounded-md h-8 w-8 text-gray-400 hover:text-red-400 hover:bg-red-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 cursor-pointer"
-                  hx-delete="{% url 'delete_history_record' media_type entry.id %}"
-                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-                  hx-target="#history-{{ entry.id }}"
-                  hx-swap="outerHTML">{% include "app/icons/trashcan.svg" with classes="w-5 h-5" %}</button>
+          <div class="flex items-center gap-1">
+            <button class="inline-flex items-center justify-center rounded-md h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer"
+                    hx-get="{% url 'edit_history_record' media_type entry.id %}"
+                    hx-vals='{"source": "{{ source }}", "media_id": "{{ media_id }}", "return_url": "{{ return_url }}"}'
+                    hx-target="#history-modal-body"
+                    hx-swap="innerHTML"
+                    title="{% trans 'Edit' %}">{% include "app/icons/edit.svg" with classes="w-4 h-4" %}</button>
+            <button class="inline-flex items-center justify-center rounded-md h-8 w-8 text-gray-400 hover:text-red-400 hover:bg-red-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 cursor-pointer"
+                    hx-delete="{% url 'delete_history_record' media_type entry.id %}"
+                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                    hx-target="#history-{{ entry.id }}"
+                    hx-swap="outerHTML">{% include "app/icons/trashcan.svg" with classes="w-5 h-5" %}</button>
+          </div>
         </div>
         {% for change in entry.changes %}<p class="text-white">{{ change.description }}</p>{% endfor %}
       </li>
