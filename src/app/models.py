@@ -1158,7 +1158,11 @@ class TV(Media):
         """Save the media instance."""
         super(Media, self).save(*args, **kwargs)
 
-        if self.tracker.has_changed("status"):
+        status_changed = self.tracker.has_changed("status")
+        missing_seasons = (
+            self.status == Status.COMPLETED.value and not self.seasons.exists()
+        )
+        if status_changed or missing_seasons:
             if self.status == Status.COMPLETED.value:
                 self._completed()
 
@@ -1166,7 +1170,8 @@ class TV(Media):
                 self._mark_in_progress_seasons_as_dropped()
 
             elif (
-                self.status == Status.IN_PROGRESS.value
+                status_changed
+                and self.status == Status.IN_PROGRESS.value
                 and not self.seasons.filter(status=Status.IN_PROGRESS.value).exists()
             ):
                 self._start_next_available_season()

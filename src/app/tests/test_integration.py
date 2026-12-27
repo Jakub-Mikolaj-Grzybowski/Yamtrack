@@ -64,7 +64,7 @@ class IntegrationTest(StaticLiveServerTestCase):
             f"Last watched: {fixed_date.strftime(datetime_format)}",
         )
         self.page.get_by_role("link", name="Home").click()
-        expect(self.page.get_by_text("Breaking Bad · S1")).to_be_visible()
+        expect(self.page.get_by_text("Breaking Bad", exact=True).first).to_be_visible()
         self.page.locator("#media-grid-in-progress-tv").get_by_role("button").nth(
             4,
         ).click()

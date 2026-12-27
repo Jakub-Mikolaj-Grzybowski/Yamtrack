@@ -60,7 +60,6 @@
     {% if media_type != MediaTypes.MOVIE.value %}
       <td class="p-2 text-center">
         {% if media.display_season %}
-          S{{ media.display_season.item.season_number }}
           {{ media.display_season.formatted_progress }}
           {% if media.display_season.max_progress %}/ {{ media.display_season.max_progress }}{% endif %}
         {% else %}
