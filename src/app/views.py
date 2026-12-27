@@ -1,5 +1,4 @@
 import logging
-from datetime import datetime, time
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -13,7 +12,6 @@ from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonRespo
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.dateparse import parse_date, parse_datetime
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
@@ -592,9 +590,10 @@ def track_modal(
             title += f" S{season_number}"
 
     form = get_form_class(media_type)(instance=media, initial=initial_data)
-    # The tracking modal keeps no date inputs, the history holds the dates
-    form.fields.pop("start_date", None)
-    form.fields.pop("end_date", None)
+    # The tracking modal keeps no date inputs unless the history box asks
+    if request.GET.get("dates") != "1":
+        form.fields.pop("start_date", None)
+        form.fields.pop("end_date", None)
 
     return render(
         request,
@@ -818,7 +817,7 @@ def search_parent_season(request):
     )
 
 
-@require_http_methods(["GET", "POST"])
+@require_GET
 def history_modal(
     request,
     source,
@@ -859,69 +858,7 @@ def history_modal(
             "media_id": media_id,
             "timeline": timeline_entries,
             "total_medias": total_medias,
-            "return_url": request.GET.get(
-                "return_url",
-                request.POST.get("return_url", "/"),
-            ),
-        },
-    )
-
-
-@require_http_methods(["GET", "POST"])
-def edit_history_record(request, media_type, history_id):
-    """Edit the date and the values of one history record."""
-    historical_model = apps.get_model(
-        app_label="app",
-        model_name=f"historical{media_type}",
-    )
-    record = get_object_or_404(
-        historical_model,
-        history_id=history_id,
-        history_user=request.user,
-    )
-
-    if request.method == "POST":
-        raw_date = request.POST.get("date", "")
-        new_date = (
-            parse_datetime(raw_date)
-            if "T" in raw_date
-            else parse_date(
-                raw_date,
-            )
-        )
-        if isinstance(new_date, datetime) is False and new_date is not None:
-            new_date = datetime.combine(new_date, time.min)
-        if new_date is not None and timezone.is_naive(new_date):
-            new_date = timezone.make_aware(new_date)
-        if new_date is not None:
-            record.history_date = new_date
-        score = request.POST.get("score")
-        record.score = float(score) if score else None
-        record.progress = int(request.POST.get("progress") or 0)
-        record.status = request.POST.get("status") or record.status
-        record.save()
-        return history_modal(
-            request,
-            request.POST.get("source"),
-            media_type,
-            request.POST.get("media_id"),
-        )
-
-    return render(
-        request,
-        "app/components/fill_history_edit.html",
-        {
-            "record": record,
-            "media_type": media_type,
-            "source": request.GET.get("source"),
-            "media_id": request.GET.get("media_id"),
             "return_url": request.GET.get("return_url", "/"),
-            "status_choices": [
-                choice
-                for choice in MediaStatusChoices.choices
-                if choice[0] != MediaStatusChoices.ALL
-            ],
-            "track_time": settings.TRACK_TIME,
         },
     )
 
