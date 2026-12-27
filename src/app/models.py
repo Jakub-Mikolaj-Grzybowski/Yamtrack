@@ -1094,6 +1094,9 @@ class Media(models.Model):
             if max_progress:
                 self.progress = max_progress
 
+            if self.end_date is None:
+                self.end_date = timezone.now().replace(second=0, microsecond=0)
+
         self.item.fetch_releases(delay=True)
 
     @property
