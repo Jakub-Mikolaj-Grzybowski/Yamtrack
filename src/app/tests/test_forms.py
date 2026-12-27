@@ -286,6 +286,86 @@ class SeasonProgressForm(TestCase):
         self.assertIn("Only 3 episodes have been released.", form.errors["progress"])
 
 
+class MediaDatesForm(TestCase):
+    """Test the dates set by hand on a show or a season."""
+
+    def setUp(self):
+        """Create a tracked show."""
+        self.user = get_user_model().objects.create_user(
+            username="dates-user",
+            password="12345",  # noqa: S106
+        )
+        tv_item = Item.objects.create(
+            media_id="20",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="Dates Show",
+            image="http://example.com/image.jpg",
+        )
+        self.tv = TV.objects.create(
+            item=tv_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
+
+    def data(self, **extra):
+        """Return the form data of the show."""
+        return {
+            "media_id": "20",
+            "source": Sources.TMDB.value,
+            "media_type": MediaTypes.TV.value,
+            "instance_id": self.tv.id,
+            "score": "",
+            "status": Status.IN_PROGRESS.value,
+            "notes": "",
+            **extra,
+        }
+
+    def test_show_takes_the_dates_by_hand(self):
+        """The dates entered for a show are what the show reports."""
+        form = TvForm(
+            self.data(
+                start_date="2024-01-10T20:00",
+                end_date="2024-03-01T21:00",
+            ),
+            instance=self.tv,
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+
+        self.tv.refresh_from_db()
+        self.assertEqual(self.tv.start_date.date().isoformat(), "2024-01-10")
+        self.assertEqual(self.tv.end_date.date().isoformat(), "2024-03-01")
+
+    def test_clearing_dates_falls_back_to_the_episodes(self):
+        """Empty dates on the form drop the dates set by hand."""
+        TvForm(
+            self.data(start_date="2024-01-10T20:00"),
+            instance=self.tv,
+        ).save()
+        self.tv.refresh_from_db()
+        self.assertIsNotNone(self.tv.manual_start_date)
+
+        form = TvForm(self.data(start_date="", end_date=""), instance=self.tv)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+
+        self.tv.refresh_from_db()
+        self.assertIsNone(self.tv.manual_start_date)
+        self.assertIsNone(self.tv.start_date)
+
+    def test_dates_are_shown_when_the_form_opens(self):
+        """The form starts on the dates the show already has."""
+        TvForm(
+            self.data(start_date="2024-01-10T20:00"),
+            instance=self.tv,
+        ).save()
+        self.tv.refresh_from_db()
+
+        form = TvForm(instance=self.tv)
+        self.assertEqual(form.initial["start_date"].date().isoformat(), "2024-01-10")
+
+
 class BasicGameForm(TestCase):
     """Test the game form."""
 

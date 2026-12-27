@@ -1139,6 +1139,9 @@ class TV(Media):
 
     tracker = FieldTracker()
 
+    manual_start_date = models.DateTimeField(null=True, blank=True)
+    manual_end_date = models.DateTimeField(null=True, blank=True)
+
     class Meta:
         """Meta options for the model."""
 
@@ -1256,6 +1259,13 @@ class TV(Media):
 
     @property
     def start_date(self):
+        """Return the date set by hand, or the date of the first episode."""
+        if self.manual_start_date:
+            return self.manual_start_date
+        return self.computed_start_date
+
+    @property
+    def computed_start_date(self):
         """Return the date of the first episode watched."""
         dates = [
             season.start_date
@@ -1266,6 +1276,13 @@ class TV(Media):
 
     @property
     def end_date(self):
+        """Return the date set by hand, or the date of the last episode."""
+        if self.manual_end_date:
+            return self.manual_end_date
+        return self.computed_end_date
+
+    @property
+    def computed_end_date(self):
         """Return the date of the last episode watched."""
         dates = [
             season.end_date
@@ -1564,6 +1581,8 @@ class Season(Media):
         on_delete=models.CASCADE,
         related_name="seasons",
     )
+    manual_start_date = models.DateTimeField(null=True, blank=True)
+    manual_end_date = models.DateTimeField(null=True, blank=True)
 
     tracker = FieldTracker()
 
@@ -1758,6 +1777,13 @@ class Season(Media):
 
     @property
     def start_date(self):
+        """Return the date set by hand, or the date of the first episode."""
+        if self.manual_start_date:
+            return self.manual_start_date
+        return self.computed_start_date
+
+    @property
+    def computed_start_date(self):
         """Return the date of the first episode watched."""
         dates = [
             episode.end_date
@@ -1768,6 +1794,13 @@ class Season(Media):
 
     @property
     def end_date(self):
+        """Return the date set by hand, or the date of the last episode."""
+        if self.manual_end_date:
+            return self.manual_end_date
+        return self.computed_end_date
+
+    @property
+    def computed_end_date(self):
         """Return the date of the last episode watched."""
         dates = [
             episode.end_date

@@ -400,8 +400,44 @@ class BoardgameForm(MediaForm):
         }
 
 
-class TvForm(MediaForm):
+def _manual_date_field():
+    """Return a date field for the dates a show or season can be given by hand."""
+    widget = (
+        forms.DateTimeInput(attrs={"type": "datetime-local"})
+        if settings.TRACK_TIME
+        else forms.DateInput(attrs={"type": "date"})
+    )
+    return forms.DateTimeField(required=False, widget=widget)
+
+
+class ManualDatesMixin:
+    """Keep the start and end date a user sets by hand on a show or season."""
+
+    def set_manual_dates_initial(self):
+        """Show the dates the media has, when it is already saved."""
+        if self.instance.pk:
+            self.initial.setdefault("start_date", self.instance.start_date)
+            self.initial.setdefault("end_date", self.instance.end_date)
+
+    def apply_manual_dates(self, media):
+        """Store dates that differ from the dates the episodes give."""
+        start = self.cleaned_data.get("start_date") or None
+        end = self.cleaned_data.get("end_date") or None
+        manual_start = None if start == media.computed_start_date else start
+        manual_end = None if end == media.computed_end_date else end
+        media.manual_start_date = manual_start
+        media.manual_end_date = manual_end
+        type(media).objects.filter(pk=media.pk).update(
+            manual_start_date=manual_start,
+            manual_end_date=manual_end,
+        )
+
+
+class TvForm(ManualDatesMixin, MediaForm):
     """Form for TV shows."""
+
+    start_date = _manual_date_field()
+    end_date = _manual_date_field()
 
     class Meta(MediaForm.Meta):
         """Bind form to model."""
@@ -409,11 +445,25 @@ class TvForm(MediaForm):
         model = TV
         fields = ["score", "status", "notes"]
 
+    def __init__(self, *args, **kwargs):
+        """Start the dates at the dates of the show."""
+        super().__init__(*args, **kwargs)
+        self.set_manual_dates_initial()
 
-class SeasonForm(MediaForm):
+    def save(self, commit=True):  # noqa: FBT002
+        """Save the show and the dates set by hand."""
+        tv = super().save(commit=commit)
+        if commit:
+            self.apply_manual_dates(tv)
+        return tv
+
+
+class SeasonForm(ManualDatesMixin, MediaForm):
     """Form for seasons."""
 
     season_number = forms.IntegerField(widget=forms.HiddenInput(), required=False)
+    start_date = _manual_date_field()
+    end_date = _manual_date_field()
     progress = forms.IntegerField(
         required=False,
         min_value=0,
@@ -438,6 +488,7 @@ class SeasonForm(MediaForm):
         super().__init__(*args, **kwargs)
         if self.instance.pk and "progress" not in self.initial:
             self.initial["progress"] = self.instance.progress
+        self.set_manual_dates_initial()
 
     def clean_progress(self):
         """Refuse to count more episodes as watched than have aired."""
@@ -463,6 +514,7 @@ class SeasonForm(MediaForm):
         season = super().save(commit=commit)
         if commit:
             self._apply_progress(season)
+            self.apply_manual_dates(season)
         return season
 
     def _apply_progress(self, season):
