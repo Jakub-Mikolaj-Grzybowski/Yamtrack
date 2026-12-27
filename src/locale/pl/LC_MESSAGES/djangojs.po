@@ -47,7 +47,7 @@ msgid "All Time"
 msgstr "Cały okres"
 
 msgid "Score"
-msgstr "Wynik"
+msgstr "Ocena"
 
 msgid "Total"
 msgstr "Razem"

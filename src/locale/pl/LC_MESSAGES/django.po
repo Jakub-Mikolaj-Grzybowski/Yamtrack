@@ -13,7 +13,7 @@ msgstr "oglądaj"
 
 msgctxt "tv tracking verb past"
 msgid "watched"
-msgstr "obejrz."
+msgstr "obejrzano"
 
 msgctxt "season tracking verb present"
 msgid "watch"
@@ -21,7 +21,7 @@ msgstr "oglądaj"
 
 msgctxt "season tracking verb past"
 msgid "watched"
-msgstr "obejrz."
+msgstr "obejrzano"
 
 msgctxt "season progress unit short"
 msgid "E"
@@ -41,7 +41,7 @@ msgstr "oglądaj"
 
 msgctxt "episode tracking verb past"
 msgid "watched"
-msgstr "obejrz."
+msgstr "obejrzano"
 
 msgctxt "movie tracking verb present"
 msgid "watch"
@@ -49,7 +49,7 @@ msgstr "oglądaj"
 
 msgctxt "movie tracking verb past"
 msgid "watched"
-msgstr "obejrz."
+msgstr "obejrzano"
 
 msgctxt "anime tracking verb present"
 msgid "watch"
@@ -57,7 +57,7 @@ msgstr "oglądaj"
 
 msgctxt "anime tracking verb past"
 msgid "watched"
-msgstr "obejrz."
+msgstr "obejrzano"
 
 msgctxt "anime progress unit short"
 msgid "E"
@@ -73,11 +73,11 @@ msgstr "Odcinki"
 
 msgctxt "manga tracking verb present"
 msgid "read"
-msgstr "przeczyt."
+msgstr "przeczytano"
 
 msgctxt "manga tracking verb past"
 msgid "read"
-msgstr "przeczyt."
+msgstr "przeczytano"
 
 msgctxt "manga progress unit short"
 msgid "#"
@@ -101,11 +101,11 @@ msgstr "obejrzane"
 
 msgctxt "book tracking verb present"
 msgid "read"
-msgstr "przeczyt."
+msgstr "przeczytano"
 
 msgctxt "book tracking verb past"
 msgid "read"
-msgstr "przeczyt."
+msgstr "przeczytano"
 
 msgctxt "book progress unit short"
 msgid "P"
@@ -121,11 +121,11 @@ msgstr "Strony"
 
 msgctxt "comic tracking verb present"
 msgid "read"
-msgstr "przeczyt."
+msgstr "przeczytano"
 
 msgctxt "comic tracking verb past"
 msgid "read"
-msgstr "przeczyt."
+msgstr "przeczytano"
 
 msgctxt "comic progress unit short"
 msgid "#"
@@ -133,11 +133,11 @@ msgstr "#"
 
 msgctxt "comic progress unit singular"
 msgid "Issue"
-msgstr "Wydanie"
+msgstr "Zeszyt"
 
 msgctxt "comic progress unit plural"
 msgid "Issues"
-msgstr "Kwestia"
+msgstr "Zeszyty"
 
 msgctxt "board game tracking verb present"
 msgid "play"
@@ -157,7 +157,7 @@ msgstr "Odtwórz"
 
 msgctxt "board game progress unit plural"
 msgid "Plays"
-msgstr "Odtworzenia"
+msgstr "Rozgrywki"
 
 msgid "Invalid time format"
 msgstr "Nieprawidłowy format czasu"
@@ -177,22 +177,22 @@ msgid "Select"
 msgstr "Wybierz"
 
 msgid "Parent TV Show"
-msgstr "Serial telewizyjny nadrzędny"
+msgstr "Serial nadrzędny"
 
 msgid "Parent Season"
-msgstr "Sezon - Rodzic"
+msgstr "Sezon nadrzędny"
 
 msgid "Parent TV show is required for seasons"
-msgstr "W przypadku sezonów wymagany jest program telewizyjny nadrzędny"
+msgstr "Sezony wymagają serialu nadrzędnego"
 
 msgid "Parent season is required for episodes"
-msgstr "W przypadku odcinków wymagany jest sezon nadrzędny"
+msgstr "Odcinki wymagają sezonu nadrzędnego"
 
 msgid "Title is required for this media type"
-msgstr "W przypadku tego typu multimediów wymagany jest tytuł"
+msgstr "Ten typ mediów wymaga tytułu"
 
 msgid "Score"
-msgstr "Wynik"
+msgstr "Ocena"
 
 msgid "Progress"
 msgstr "Postęp"
@@ -201,7 +201,7 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Start date"
-msgstr "Data początkowa"
+msgstr "Data rozpoczęcia"
 
 msgid "End date"
 msgstr "Data zakończenia"
@@ -210,7 +210,7 @@ msgid "Notes"
 msgstr "Notatki"
 
 msgid "Add any notes or comments..."
-msgstr "Dodaj uwagi lub komentarze..."
+msgstr "Dodaj notatki lub komentarze..."
 
 msgid "Progress ({unit})"
 msgstr "Postęp ({unit})"
@@ -244,27 +244,27 @@ msgstr "Oznaczone jako odtworzone"
 
 msgctxt "history"
 msgid "Added to watching list"
-msgstr "Dodano do listy obserwowanych"
+msgstr "Dodano do listy do obejrzenia"
 
 msgctxt "history"
 msgid "Added to reading list"
-msgstr "Dodano do listy lektur"
+msgstr "Dodano do listy do przeczytania"
 
 msgctxt "history"
 msgid "Added to playing list"
-msgstr "Dodano do listy odtwarzania"
+msgstr "Dodano do listy do zagrania"
 
 msgctxt "history"
 msgid "Marked as paused watching"
-msgstr "Oznaczone jako obserwowanie wstrzymane"
+msgstr "Wstrzymano oglądanie"
 
 msgctxt "history"
 msgid "Marked as paused reading"
-msgstr "Oznaczone jako lektura wstrzymana"
+msgstr "Wstrzymano czytanie"
 
 msgctxt "history"
 msgid "Marked as paused playing"
-msgstr "Oznaczone jako wstrzymane odtwarzanie"
+msgstr "Wstrzymano granie"
 
 msgctxt "history"
 msgid "Currently watching"
@@ -272,11 +272,11 @@ msgstr "Aktualnie oglądane"
 
 msgctxt "history"
 msgid "Currently reading"
-msgstr "Właśnie czytasz"
+msgstr "Aktualnie czytane"
 
 msgctxt "history"
 msgid "Currently playing"
-msgstr "Odtwarzane obecnie"
+msgstr "Aktualnie odtwarzane"
 
 msgctxt "history"
 msgid "Finished watching"
@@ -284,11 +284,11 @@ msgstr "Obejrzano"
 
 msgctxt "history"
 msgid "Finished reading"
-msgstr "Zakończono czytanie"
+msgstr "Przeczytano"
 
 msgctxt "history"
 msgid "Finished playing"
-msgstr "Odtwarzanie zakończone"
+msgstr "Ukończono grę"
 
 msgctxt "history"
 msgid "Paused watching"
@@ -304,27 +304,27 @@ msgstr "Odtwarzanie wstrzymane"
 
 msgctxt "history"
 msgid "Resumed watching"
-msgstr "Wznawianie oglądania"
+msgstr "Wznowiono oglądanie"
 
 msgctxt "history"
 msgid "Resumed reading"
-msgstr "Wznawianie odczytu"
+msgstr "Wznowiono czytanie"
 
 msgctxt "history"
 msgid "Resumed playing"
-msgstr "Wznawianie odtwarzania"
+msgstr "Wznowiono odtwarzanie"
 
 msgctxt "history"
 msgid "Stopped watching"
-msgstr "Zrezygnowano z obserwowania"
+msgstr "Przerwano oglądanie"
 
 msgctxt "history"
 msgid "Stopped reading"
-msgstr "Przerwano odczytywanie"
+msgstr "Przerwano czytanie"
 
 msgctxt "history"
 msgid "Stopped playing"
-msgstr "Odtwarzanie zostało zatrzymane"
+msgstr "Przerwano granie"
 
 msgctxt "history"
 msgid "Watched up to %(unit)s %(number)s"
@@ -332,7 +332,7 @@ msgstr "Obejrzano do %(unit)s %(number)s"
 
 msgctxt "history"
 msgid "Read up to %(unit)s %(number)s"
-msgstr "Przeczytaj do %(unit)s %(number)s"
+msgstr "Przeczytano do %(unit)s %(number)s"
 
 msgctxt "history"
 msgid "Played up to %(unit)s %(number)s"
@@ -354,7 +354,7 @@ msgstr "Zakończono %(date)s"
 
 msgctxt "history"
 msgid "Marked as dropped"
-msgstr "Oznaczone jako porzucone"
+msgstr "Oznaczono jako porzucone"
 
 msgctxt "history"
 msgid "Rated %(score)s/10"
@@ -374,11 +374,11 @@ msgstr "Zakończone bez daty"
 
 msgctxt "history"
 msgid "Added notes"
-msgstr "Dodane uwagi"
+msgstr "Dodano notatki"
 
 msgctxt "history"
 msgid "Set %(field)s to %(value)s"
-msgstr "Ustawić %(field)s na %(value)s"
+msgstr "Ustawiono %(field)s na %(value)s"
 
 msgctxt "history"
 msgid "Changed status from %(old)s to %(new)s"
@@ -394,7 +394,7 @@ msgstr "Dodano %(time)s czasu gry"
 
 msgctxt "history"
 msgid "Removed %(time)s of playtime"
-msgstr "Usunięto %(time)s czasu gry"
+msgstr "Usunięto %(time)s czasu gry"
 
 msgctxt "history"
 msgid "Progress set to %(number)s %(unit)s"
@@ -422,21 +422,21 @@ msgstr "Data zakończenia została zmieniona na %(date)s"
 
 msgctxt "history"
 msgid "Removed notes"
-msgstr "Usunięte uwagi"
+msgstr "Usunięto notatki"
 
 msgctxt "history"
 msgid "Updated notes"
-msgstr "Zaktualizowane uwagi"
+msgstr "Zaktualizowano notatki"
 
 msgctxt "history"
 msgid "Updated %(field)s from %(old)s to %(new)s"
 msgstr "Zaktualizowano %(field)s z %(old)s na %(new)s"
 
 msgid "Manual"
-msgstr "Instrukcja obsługi"
+msgstr "Ręczne"
 
 msgid "TV Show"
-msgstr "Seriale"
+msgstr "Serial"
 
 msgid "TV Season"
 msgstr "Sezon serialu"
@@ -510,27 +510,27 @@ msgid ""
 "%(title)s was left in progress because unreleased episodes or seasons "
 "remain."
 msgstr ""
-"%(title)s zostało przerwane, ponieważ pozostały jeszcze niewydane odcinki "
-"lub sezony."
+"%(title)s pozostawiono jako w trakcie, bo zostały niewydane odcinki lub "
+"sezony."
 
 msgid ""
 "%(title)s Season %(season_number)s was marked as in progress automatically."
 msgstr ""
-"Sezon %(title)s %(season_number)s został automatycznie oznaczony jako będący"
-" w toku."
+"Sezon %(season_number)s serialu %(title)s oznaczono automatycznie jako w "
+"trakcie."
 
 msgid ""
 "%(title)s remains in progress because another season is still pending or has"
 " not aired yet."
 msgstr ""
-"%(title)s jest nadal w toku, ponieważ inny sezon jest nadal w oczekiwaniu "
-"lub jeszcze nie został wyemitowany."
+"%(title)s pozostaje w trakcie, bo kolejny sezon jest jeszcze oczekiwany lub "
+"jeszcze nie wyemitowany."
 
 msgid "%(title)s was marked as completed automatically."
 msgstr "%(title)s zostało automatycznie oznaczone jako ukończone."
 
 msgid "%(title)s was left in progress because unreleased episodes remain."
-msgstr "%(title)s zostało przerwane, ponieważ pozostały niewydane odcinki."
+msgstr "%(title)s pozostawiono jako w trakcie, bo zostały niewydane odcinki."
 
 msgid "BGG API requires authorization"
 msgstr "Interfejs API BGG wymaga autoryzacji"
@@ -565,7 +565,7 @@ msgstr ""
 "(HTTP %(status_code)s). Aby uzyskać więcej informacji, sprawdź dzienniki."
 
 msgid "No result found with ID %(media_id)s"
-msgstr "Nie znaleziono wyniku o identyfikatorze %(media_id)s"
+msgstr "Nie znaleziono pozycji o ID %(media_id)s"
 
 msgid ""
 "Season %(season_number)s not found for %(provider)s with ID %(media_id)s"
@@ -581,7 +581,7 @@ msgstr ""
 "%(provider)s o identyfikatorze %(media_id)s"
 
 msgid "Disabled"
-msgstr "Niepełnosprawni"
+msgstr "Wyłączone"
 
 msgctxt "consumption statistic"
 msgid "TV episode watched"
@@ -621,7 +621,7 @@ msgstr[2] "Przeczytane rozdziały mangi"
 msgctxt "consumption statistic"
 msgid "Game hour played"
 msgid_plural "Game hours played"
-msgstr[0] "Liczba godzin gry"
+msgstr[0] "Godzina gry"
 msgstr[1] "Liczba godzin spędzonych na grze"
 msgstr[2] "Liczba godzin spędzonych na grze"
 
@@ -642,7 +642,7 @@ msgstr[2] "Przeczytane wydania komiksów"
 msgctxt "consumption statistic"
 msgid "Boardgame play"
 msgid_plural "Boardgame plays"
-msgstr[0] "Gra planszowa"
+msgstr[0] "Rozgrywka"
 msgstr[1] "Rozgrywki w gry planszowe"
 msgstr[2] "Rozgrywki w gry planszowe"
 
@@ -660,7 +660,7 @@ msgstr "Rozszerzenia"
 
 msgctxt "related section"
 msgid "Other Editions"
-msgstr "Pozostałe Wydania"
+msgstr "Pozostałe wydania"
 
 msgctxt "related section"
 msgid "Parent Game"
@@ -668,7 +668,7 @@ msgstr "Gra nadrzędna"
 
 msgctxt "related section"
 msgid "Recommendations"
-msgstr "Zalecenia"
+msgstr "Rekomendacje"
 
 msgctxt "related section"
 msgid "Related Anime"
@@ -688,7 +688,7 @@ msgstr "Remastery"
 
 msgctxt "related section"
 msgid "Seasons"
-msgstr "Pory roku"
+msgstr "Sezony"
 
 msgctxt "related section"
 msgid "Standalone Expansions"
@@ -704,11 +704,11 @@ msgstr "Autorzy"
 
 msgctxt "media detail"
 msgid "Broadcast"
-msgstr "Audycja/Program"
+msgstr "Emisja"
 
 msgctxt "media detail"
 msgid "Companies"
-msgstr "Spółki"
+msgstr "Firmy"
 
 msgctxt "media detail"
 msgid "Country"
@@ -728,7 +728,7 @@ msgstr "Odcinki"
 
 msgctxt "media detail"
 msgid "First air date"
-msgstr "Pierwsza data wydania"
+msgstr "Data pierwszej emisji"
 
 msgctxt "media detail"
 msgid "Format"
@@ -740,7 +740,7 @@ msgstr "ISBN"
 
 msgctxt "media detail"
 msgid "Issues"
-msgstr "Kwestia"
+msgstr "Zeszyty"
 
 msgctxt "media detail"
 msgid "Languages"
@@ -748,19 +748,19 @@ msgstr "Języki"
 
 msgctxt "media detail"
 msgid "Last air date"
-msgstr "Data ostatniego odcinka"
+msgstr "Data ostatniej emisji"
 
 msgctxt "media detail"
 msgid "Last issue name"
-msgstr "Nazwa problemu"
+msgstr "Nazwa ostatniego zeszytu"
 
 msgctxt "media detail"
 msgid "Last issue number"
-msgstr "Numer wydania"
+msgstr "Numer ostatniego zeszytu"
 
 msgctxt "media detail"
 msgid "Last updated"
-msgstr "Typ składowania"
+msgstr "Ostatnia aktualizacja"
 
 msgctxt "media detail"
 msgid "Latest chapter translated"
@@ -804,7 +804,7 @@ msgstr "Data publikacji"
 
 msgctxt "media detail"
 msgid "Publisher"
-msgstr "Wydawca "
+msgstr "Wydawca"
 
 msgctxt "media detail"
 msgid "Publishers"
@@ -816,7 +816,7 @@ msgstr "Data wydania"
 
 msgctxt "media detail"
 msgid "Runtime"
-msgstr "Czas pracy"
+msgstr "Czas trwania"
 
 msgctxt "media detail"
 msgid "Season"
@@ -824,7 +824,7 @@ msgstr "Sezon"
 
 msgctxt "media detail"
 msgid "Seasons"
-msgstr "Pory roku"
+msgstr "Sezony"
 
 msgctxt "media detail"
 msgid "Source"
@@ -832,7 +832,7 @@ msgstr "Źródło"
 
 msgctxt "media detail"
 msgid "Start date"
-msgstr "Data początkowa"
+msgstr "Data rozpoczęcia"
 
 msgctxt "media detail"
 msgid "Status"
@@ -840,11 +840,11 @@ msgstr "Status"
 
 msgctxt "media detail"
 msgid "Status in country of origin"
-msgstr "Status w kraju pochodzenia"
+msgstr "Status w kraju pochodzenia"
 
 msgctxt "media detail"
 msgid "Studios"
-msgstr "Studia filmowe"
+msgstr "Studia"
 
 msgctxt "media detail"
 msgid "Themes"
@@ -852,7 +852,7 @@ msgstr "Motywy"
 
 msgctxt "media detail"
 msgid "Total runtime"
-msgstr "Całkowity czas pracy"
+msgstr "Łączny czas trwania"
 
 msgctxt "media detail"
 msgid "Year"
@@ -864,7 +864,7 @@ msgstr "Seriale"
 
 msgctxt "media type plural label"
 msgid "TV Seasons"
-msgstr "Sezony seriali telewizyjnych"
+msgstr "Sezony seriali"
 
 msgctxt "media type plural label"
 msgid "Episodes"
@@ -896,7 +896,7 @@ msgstr "Komiksy"
 
 msgctxt "media type plural label"
 msgid "Boardgames"
-msgstr "Gra planszowa"
+msgstr "Gry planszowe"
 
 msgctxt "natural day"
 msgid "Today %(time)s"
@@ -907,7 +907,7 @@ msgid "Tomorrow %(time)s"
 msgstr "Jutro %(time)s"
 
 msgid "No %(media_type_label)s Tracked Yet"
-msgstr "Brak dotychczas śledzonych przesyłek %(media_type_label)s"
+msgstr "Nie śledzisz jeszcze: %(media_type_label)s"
 
 msgid ""
 "Start tracking your %(media_type_plural)s to keep a record of what you've "
@@ -928,7 +928,7 @@ msgstr ""
 "%(source)s."
 
 msgid "Invalid form data"
-msgstr "Nieprawidłowy formularz"
+msgstr "Nieprawidłowe dane formularza"
 
 msgid "Season %(season_number)s"
 msgstr "Sezon %(season_number)s"
@@ -943,7 +943,7 @@ msgid "%(item)s added successfully."
 msgstr "%(item)s dodano pomyślnie."
 
 msgid "Record not found"
-msgstr "Rejestr nie znaleziony"
+msgstr "Nie znaleziono rekordu"
 
 msgid "Manual sources are not processed"
 msgstr "Źródła ręczne nie są przetwarzane"
@@ -961,7 +961,7 @@ msgid "📆 YamTrack: Today's Releases 📆"
 msgstr "📆 YamTrack: dzisiejsze premiery 📆"
 
 msgid "Enjoy your media!"
-msgstr "Ciesz się swoimi multimediami!"
+msgstr "Miłego oglądania!"
 
 msgid "The task to refresh upcoming releases has been queued."
 msgstr "Zadanie odświeżenia nadchodzących premier zostało dodane do kolejki."
@@ -988,9 +988,7 @@ msgid "Error processing entry: %(row)s"
 msgstr "Błąd podczas przetwarzania wpisu: %(row)s"
 
 msgid "%(title)s: Couldn't find this book via Title or ISBN13 in %(source)s"
-msgstr ""
-"%(title)s: Nie udało się znaleźć tej książki po tytule lub numerze ISBN13 "
-"w %(source)s"
+msgstr "%(title)s: nie znaleziono książki po tytule ani ISBN13 w %(source)s"
 
 msgid "Invalid import time."
 msgstr "Nieprawidłowa godzina importu."
@@ -2983,3 +2981,232 @@ msgid_plural "Successfully cleared %(count)d search entries"
 msgstr[0] "Usunięto %(count)d wpis wyszukiwania"
 msgstr[1] "Usunięto %(count)d wpisów wyszukiwania"
 msgstr[2] "Usunięto %(count)d wpisów wyszukiwania"
+
+msgid "Watched episodes"
+msgstr "Obejrzane odcinki"
+
+msgid "Only %(count)d episodes have been released."
+msgstr "Ukazało się tylko %(count)d odcinków."
+
+msgid "Sync Both Ways"
+msgstr "Synchronizacja dwukierunkowa"
+
+msgid "Sync Both Ways (Newest Change Wins)"
+msgstr "Synchronizacja dwukierunkowa (wygrywa nowsza zmiana)"
+
+msgid ""
+"Sync your Hardcover library (needs HARDCOVER_API with read:library and "
+"write:library)."
+msgstr ""
+"Synchronizuj bibliotekę Hardcover (wymaga HARDCOVER_API z uprawnieniami "
+"read:library i write:library)."
+
+msgid "The task to import books from Hardcover has been queued."
+msgstr "Zadanie importu książek z Hardcover zostało zakolejkowane."
+
+msgid "Invalid Hardcover API token."
+msgstr "Nieprawidłowy token API Hardcover."
+
+msgid ""
+"Hardcover needs an API token in HARDCOVER_API. Create one in the Hardcover "
+"account settings with read:library and write:library scopes."
+msgstr ""
+"Hardcover wymaga tokenu API w HARDCOVER_API. Utwórz go w ustawieniach konta "
+"Hardcover z uprawnieniami read:library i write:library."
+
+msgid ""
+"Hardcover rate limit reached, the rest of the library was not saved to "
+"Hardcover."
+msgstr ""
+"Osiągnięto limit zapytań Hardcover, reszta biblioteki nie została zapisana."
+
+msgid "%(title)s: could not be saved to Hardcover."
+msgstr "%(title)s: nie udało się zapisać do Hardcover."
+
+msgid "%(title)s: could not be saved to Hardcover (%(error)s)."
+msgstr "%(title)s: nie udało się zapisać do Hardcover (%(error)s)."
+
+msgid ""
+"Syncing both ways is only available for the AniList and Hardcover imports."
+msgstr ""
+"Synchronizacja dwukierunkowa jest dostępna tylko dla importów AniList i "
+"Hardcover."
+
+msgid "AIOStreams"
+msgstr "AIOStreams"
+
+msgid "In AIOStreams, open Addons, then Installed, and click Add by URL."
+msgstr "W AIOStreams otwórz Addons, potem Installed i kliknij Add by URL."
+
+msgid ""
+"Paste this addon URL and keep Watch State ticked in its Resources option."
+msgstr ""
+"Wklej ten adres addonu i zostaw zaznaczony Watch State w opcji Resources."
+
+msgid ""
+"Add this addon URL in AIOStreams to read your library there and to report "
+"what you play, rate, favourite and drop back to Yamtrack."
+msgstr ""
+"Dodaj ten adres addonu w AIOStreams, aby czytać tam swoją bibliotekę i "
+"przesyłać z powrotem do Yamtracka to, co obejrzysz, ocenisz, polubisz lub "
+"porzucisz."
+
+msgid "%(item)s is already tracked."
+msgstr "%(item)s jest już śledzone."
+
+msgid ""
+"%(title)s: changed in Yamtrack but AniList needs an OAuth import to be saved"
+" there."
+msgstr ""
+"%(title)s: zmieniono w Yamtracku, ale AniList wymaga importu przez OAuth, "
+"aby to zapisać."
+
+msgid "%(title)s: could not be saved to AniList."
+msgstr "%(title)s: nie udało się zapisać do AniList."
+
+msgid "End date cannot be before start date."
+msgstr "Data zakończenia nie może być wcześniejsza niż data rozpoczęcia."
+
+msgid "Metadata synced"
+msgstr "Metadane zsynchronizowane"
+
+msgid "Task queued"
+msgstr "Zadanie zakolejkowane"
+
+msgid "Episode changes history"
+msgstr "Historia zmian odcinka"
+
+msgid "Season changes history"
+msgstr "Historia zmian sezonu"
+
+msgid "Media changes history"
+msgstr "Historia zmian medium"
+
+msgid "Changes history record"
+msgstr "Rekord historii zmian"
+
+msgid "Episode details"
+msgstr "Szczegóły odcinka"
+
+msgid "Season details"
+msgstr "Szczegóły sezonu"
+
+msgid "Media details"
+msgstr "Szczegóły medium"
+
+msgid "Season episodes"
+msgstr "Odcinki sezonu"
+
+msgid "Media list"
+msgstr "Lista mediów"
+
+msgid "Media lists"
+msgstr "Listy mediów"
+
+msgid "Tracked media"
+msgstr "Śledzone media"
+
+msgid "Created list"
+msgstr "Utworzono listę"
+
+msgid "Updated list"
+msgstr "Zaktualizowano listę"
+
+msgid "Added to the list"
+msgstr "Dodano do listy"
+
+msgid "Consumption history"
+msgstr "Historia oglądania"
+
+msgid "For example"
+msgstr "Na przykład"
+
+msgid "Healthy API"
+msgstr "API sprawne"
+
+msgid "Events"
+msgstr "Zdarzenia"
+
+msgid "There was an error contacting the %(provider)s API"
+msgstr "Wystąpił błąd podczas łączenia z API %(provider)s"
+
+msgid "User slug %(username)s not found."
+msgstr "Nie znaleziono użytkownika o identyfikatorze %(username)s."
+
+msgid "Multiple users found for %(username)s, please use your user ID."
+msgstr ""
+"Znaleziono wielu użytkowników %(username)s, użyj swojego identyfikatora "
+"użytkownika."
+
+msgid "Episode %(episode_number)s not found in season %(season_number)s"
+msgstr "Nie znaleziono odcinka %(episode_number)s w sezonie %(season_number)s"
+
+msgid "Season %(season_number)s not found for %(provider)s"
+msgstr "Nie znaleziono sezonu %(season_number)s u %(provider)s"
+
+msgid "Error processing entry with ID %(media_id)s"
+msgstr "Błąd przetwarzania wpisu o ID %(media_id)s"
+
+msgid "The uploaded archive does not contain any Trakt export data."
+msgstr "Przesłane archiwum nie zawiera danych eksportu z Trakt."
+
+msgid "This is a test notification from YamTrack."
+msgstr "To jest testowe powiadomienie z YamTrack."
+
+msgid "Could not import unknown item - missing media data from Kitsu."
+msgstr ""
+"Nie udało się zaimportować nieznanej pozycji - brak metadanych z Kitsu."
+
+msgid "id"
+msgstr "ID"
+
+msgid "media_type"
+msgstr "Typ mediów"
+
+msgid "season_number"
+msgstr "Numer sezonu"
+
+msgid "episode_number"
+msgstr "Numer odcinka"
+
+msgid "source"
+msgstr "Źródło"
+
+msgid "progress"
+msgstr "Postęp"
+
+msgid "start_date"
+msgstr "Data rozpoczęcia"
+
+msgid "end_date"
+msgstr "Data zakończenia"
+
+msgid "progressed_at"
+msgstr "Data postępu"
+
+msgid "history_id"
+msgstr "ID historii"
+
+msgid "consumption_id"
+msgstr "ID oglądania"
+
+msgid "created_at"
+msgstr "Data utworzenia"
+
+msgid "Type of media item."
+msgstr "Typ pozycji multimedialnej."
+
+msgid "Season number for the specified media item."
+msgstr "Numer sezonu dla wskazanej pozycji multimedialnej."
+
+msgid "Episode number for the specified media item."
+msgstr "Numer odcinka dla wskazanej pozycji multimedialnej."
+
+msgid "Source of the media item data."
+msgstr "Źródło danych pozycji multimedialnej."
+
+msgid "ID of the media item."
+msgstr "ID pozycji multimedialnej."
+
+msgid "The ID of the list."
+msgstr "ID listy."
