@@ -250,10 +250,7 @@ def media_list(request, username, media_type):
     paginator = Paginator(media_queryset, items_per_page)
     media_page = paginator.get_page(page)
 
-    BasicMedia.objects.annotate_max_progress(
-        media_page.object_list,
-        media_type,
-    )
+    BasicMedia.objects.annotate_media_list(media_page.object_list, media_type)
     context = {
         "media_type": media_type,
         "media_type_plural": app_tags.media_type_readable_plural(media_type).lower(),

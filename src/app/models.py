@@ -443,6 +443,10 @@ class MediaManager(models.Manager):
             # next event of its season, which annotate_max_progress sets
             self._annotate_next_event(media_list)
             self.annotate_max_progress(media_list, media_type)
+            if media_type == MediaTypes.TV.value:
+                repaired = self.fill_in_completed_shows(media_list)
+                if repaired:
+                    self.annotate_max_progress(repaired, media_type)
 
             # Sort the media list
             sorted_list = self._sort_home_media(media_list, sort_by)
@@ -462,6 +466,29 @@ class MediaManager(models.Manager):
             }
 
         return list_by_type
+
+    def annotate_media_list(self, media_list, media_type):
+        """Annotate a media list and fill in the seasons of finished shows."""
+        self.annotate_max_progress(media_list, media_type)
+        if media_type == MediaTypes.TV.value:
+            repaired = self.fill_in_completed_shows(media_list)
+            if repaired:
+                self.annotate_max_progress(repaired, media_type)
+
+    def fill_in_completed_shows(self, tv_list):
+        """Fill in the seasons of the shows marked completed without them."""
+        repaired = []
+        for tv in tv_list:
+            if tv.status != Status.COMPLETED.value or tv.seasons.exists():
+                continue
+            try:
+                tv._completed()
+            except Exception:  # noqa: BLE001
+                logger.warning("Could not fill in the seasons of %s", tv)
+                continue
+            tv.refresh_from_db()
+            repaired.append(tv)
+        return repaired
 
     def _annotate_active_season(self, media_list):
         """Annotate each show with the season the card follows."""

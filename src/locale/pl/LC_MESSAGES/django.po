@@ -1606,7 +1606,7 @@ msgid "Home"
 msgstr "Główna"
 
 msgid "Hide unreleased"
-msgstr "Ukryj nieopublikowane"
+msgstr "Ukryj niewyemitowane"
 
 msgid "Journal"
 msgstr "Dziennik"
@@ -2869,7 +2869,7 @@ msgid "Toggle profile visibility to anonymous users"
 msgstr "Przełącz widoczność profilu dla anonimowych użytkowników"
 
 msgid "Hide unreleased media from the home page"
-msgstr "Ukryj niewydane media na stronie głównej"
+msgstr "Ukryj niewyemitowane media na stronie głównej"
 
 msgid "Hide hover overlay on touch devices"
 msgstr "Ukryj nakładkę po najechaniu na urządzeniach dotykowych"
