@@ -336,32 +336,35 @@ class MediaManager(models.Manager):
         """Sort TV media list based on the sort criteria."""
         direction = self._sort_direction(sort_filter, order)
         if sort_filter == "start_date":
-            # Annotate with the minimum start_date from related seasons/episodes
+            # The date set by hand wins over the date of the first episode
             queryset = queryset.annotate(
                 calculated_start_date=models.Min(
                     "seasons__episodes__end_date",
                     filter=models.Q(seasons__item__season_number__gt=0),
                 ),
+            ).annotate(
+                ordered_date=Coalesce(
+                    "manual_start_date",
+                    "calculated_start_date",
+                ),
             )
             return queryset.order_by(
-                getattr(models.F("calculated_start_date"), direction)(
-                    nulls_last=True,
-                ),
+                getattr(models.F("ordered_date"), direction)(nulls_last=True),
                 models.functions.Lower("item__title"),
             )
 
         if sort_filter == "end_date":
-            # Annotate with the maximum end_date from related seasons/episodes
+            # The date set by hand wins over the date of the last episode
             queryset = queryset.annotate(
                 calculated_end_date=models.Max(
                     "seasons__episodes__end_date",
                     filter=models.Q(seasons__item__season_number__gt=0),
                 ),
+            ).annotate(
+                ordered_date=Coalesce("manual_end_date", "calculated_end_date"),
             )
             return queryset.order_by(
-                getattr(models.F("calculated_end_date"), direction)(
-                    nulls_last=True,
-                ),
+                getattr(models.F("ordered_date"), direction)(nulls_last=True),
                 models.functions.Lower("item__title"),
             )
 
@@ -370,8 +373,9 @@ class MediaManager(models.Manager):
             queryset = queryset.annotate(
                 # Count episodes in regular seasons (season_number > 0)
                 calculated_progress=models.Count(
-                    "seasons__episodes",
+                    "seasons__episodes__item",
                     filter=models.Q(seasons__item__season_number__gt=0),
+                    distinct=True,
                 ),
             )
             return queryset.order_by(
@@ -388,26 +392,29 @@ class MediaManager(models.Manager):
         """Sort Season media list based on the sort criteria."""
         direction = self._sort_direction(sort_filter, order)
         if sort_filter == "start_date":
-            # Annotate with the minimum end_date from related episodes
+            # The date set by hand wins over the date of the first episode
             queryset = queryset.annotate(
                 calculated_start_date=models.Min("episodes__end_date"),
+            ).annotate(
+                ordered_date=Coalesce(
+                    "manual_start_date",
+                    "calculated_start_date",
+                ),
             )
             return queryset.order_by(
-                getattr(models.F("calculated_start_date"), direction)(
-                    nulls_last=True,
-                ),
+                getattr(models.F("ordered_date"), direction)(nulls_last=True),
                 models.functions.Lower("item__title"),
             )
 
         if sort_filter == "end_date":
-            # Annotate with the maximum end_date from related episodes
+            # The date set by hand wins over the date of the last episode
             queryset = queryset.annotate(
                 calculated_end_date=models.Max("episodes__end_date"),
+            ).annotate(
+                ordered_date=Coalesce("manual_end_date", "calculated_end_date"),
             )
             return queryset.order_by(
-                getattr(models.F("calculated_end_date"), direction)(
-                    nulls_last=True,
-                ),
+                getattr(models.F("ordered_date"), direction)(nulls_last=True),
                 models.functions.Lower("item__title"),
             )
 
@@ -1210,6 +1217,9 @@ class TV(Media):
 
     tracker = FieldTracker()
 
+    manual_start_date = models.DateTimeField(null=True, blank=True)
+    manual_end_date = models.DateTimeField(null=True, blank=True)
+
     class Meta:
         """Meta options for the model."""
 
@@ -1335,7 +1345,9 @@ class TV(Media):
 
     @property
     def start_date(self):
-        """Return the date of the first episode watched."""
+        """Return the date set by hand, or the date of the first episode."""
+        if self.manual_start_date:
+            return self.manual_start_date
         dates = [
             season.start_date
             for season in self.seasons.all()
@@ -1345,7 +1357,9 @@ class TV(Media):
 
     @property
     def end_date(self):
-        """Return the date of the last episode watched."""
+        """Return the date set by hand, or the date of the last episode."""
+        if self.manual_end_date:
+            return self.manual_end_date
         dates = [
             season.end_date
             for season in self.seasons.all()
@@ -1646,6 +1660,9 @@ class Season(Media):
 
     tracker = FieldTracker()
 
+    manual_start_date = models.DateTimeField(null=True, blank=True)
+    manual_end_date = models.DateTimeField(null=True, blank=True)
+
     class Meta:
         """Limit the uniqueness of seasons.
 
@@ -1837,7 +1854,9 @@ class Season(Media):
 
     @property
     def start_date(self):
-        """Return the date of the first episode watched."""
+        """Return the date set by hand, or the date of the first episode."""
+        if self.manual_start_date:
+            return self.manual_start_date
         dates = [
             episode.end_date
             for episode in self.episodes.all()
@@ -1847,7 +1866,9 @@ class Season(Media):
 
     @property
     def end_date(self):
-        """Return the date of the last episode watched."""
+        """Return the date set by hand, or the date of the last episode."""
+        if self.manual_end_date:
+            return self.manual_end_date
         dates = [
             episode.end_date
             for episode in self.episodes.all()

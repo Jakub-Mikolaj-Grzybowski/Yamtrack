@@ -56,6 +56,7 @@ urlpatterns = [
     ),
     path("media_save", views.media_save, name="media_save"),
     path("media_delete", views.media_delete, name="media_delete"),
+    path("media_dates", views.update_media_dates, name="update_media_dates"),
     path(
         "user_messages/mark_shown",
         views.mark_user_messages_shown,

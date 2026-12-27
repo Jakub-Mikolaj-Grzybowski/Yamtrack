@@ -1,7 +1,10 @@
 import logging
+from collections import defaultdict
+from datetime import datetime, time, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 
+from django import forms
 from django.apps import apps
 from django.conf import settings
 from django.contrib import messages
@@ -12,6 +15,7 @@ from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonRespo
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.dateparse import parse_date, parse_datetime
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
@@ -590,10 +594,9 @@ def track_modal(
             title += f" S{season_number}"
 
     form = get_form_class(media_type)(instance=media, initial=initial_data)
-    # The tracking modal keeps no date inputs unless the history box asks
-    if request.GET.get("dates") != "1":
-        form.fields.pop("start_date", None)
-        form.fields.pop("end_date", None)
+    # The tracking modal keeps no date inputs, the history box edits the dates
+    form.fields.pop("start_date", None)
+    form.fields.pop("end_date", None)
 
     return render(
         request,
@@ -664,6 +667,191 @@ def media_save(request):
     else:
         logger.error(form.errors.as_json())
         helpers.form_error_messages(form, request)
+
+    return helpers.redirect_back(request)
+
+
+def _set_season_progress(season, target):
+    """Watch or unwatch the episodes of a season to reach the asked progress."""
+    metadata = services.get_media_metadata(
+        MediaTypes.SEASON.value,
+        season.item.media_id,
+        season.item.source,
+        [season.item.season_number],
+    )
+    episodes = [
+        episode
+        for episode in metadata.get("episodes", [])
+        if helpers.is_released_date(episode.get("air_date"))
+    ]
+    target = min(target, len(episodes))
+    now = timezone.now().replace(second=0, microsecond=0)
+    for episode in episodes:
+        number = episode["episode_number"]
+        if number > target:
+            break
+        if number > season.progress:
+            season.watch(number, now)
+    while season.progress > target:
+        season.unwatch(season.progress)
+
+
+def _set_tv_progress(tv, target):
+    """Watch or unwatch the episodes of a show to reach the asked progress."""
+    remaining = target
+    now = timezone.now().replace(second=0, microsecond=0)
+    seasons = tv.seasons.select_related("item").order_by("item__season_number")
+    for season in seasons:
+        metadata = services.get_media_metadata(
+            MediaTypes.SEASON.value,
+            season.item.media_id,
+            season.item.source,
+            [season.item.season_number],
+        )
+        episodes = [
+            episode
+            for episode in metadata.get("episodes", [])
+            if helpers.is_released_date(episode.get("air_date"))
+        ]
+        take = min(len(episodes), remaining)
+        remaining -= take
+        for episode in episodes:
+            number = episode["episode_number"]
+            if number <= take and number > season.progress:
+                season.watch(number, now)
+        while season.progress > take:
+            season.unwatch(season.progress)
+
+
+def _clean_progress(media_type, raw):
+    """Parse the progress from the box, the game one is written as hh:mm."""
+    field = get_form_class(media_type).base_fields.get("progress")
+    if field is None:
+        return None
+    try:
+        return field.clean(raw)
+    except (forms.ValidationError, ValueError):
+        return None
+
+
+def _parse_date_field(raw):
+    """Parse the date of the history box into an aware datetime."""
+    parsed = parse_datetime(raw) if "T" in raw else parse_date(raw)
+    if parsed is not None and not isinstance(parsed, datetime):
+        parsed = datetime.combine(parsed, time.min)
+    if parsed is not None and timezone.is_naive(parsed):
+        parsed = timezone.make_aware(parsed)
+    return parsed
+
+
+def _season_air_dates(seasons):
+    """Return the air date of every episode of the given seasons."""
+    air_dates = {}
+    for season in seasons:
+        metadata = services.get_media_metadata(
+            MediaTypes.SEASON.value,
+            season.item.media_id,
+            season.item.source,
+            [season.item.season_number],
+        )
+        for episode in metadata.get("episodes", []):
+            raw = episode.get("air_date")
+            air_dates[(season.id, episode["episode_number"])] = (
+                parse_date(raw) if raw else None
+            )
+    return air_dates
+
+
+def _spread_episode_dates(media, media_type, start_date, end_date):
+    """Spread the watched episodes over the dates set by hand on a show."""
+    if start_date is None or end_date is None or end_date < start_date:
+        return
+    episodes = Episode.objects.filter(
+        end_date__isnull=False,
+    ).select_related("related_season__item", "item")
+    if media_type == MediaTypes.TV.value:
+        episodes = episodes.filter(related_season__related_tv=media)
+        media.seasons.update(manual_start_date=None, manual_end_date=None)
+    else:
+        episodes = episodes.filter(related_season=media)
+
+    episodes = list(episodes)
+    if not episodes:
+        return
+
+    air_dates = _season_air_dates({episode.related_season for episode in episodes})
+    groups = defaultdict(list)
+    for episode in episodes:
+        key = (
+            episode.related_season.item.season_number,
+            episode.item.episode_number,
+        )
+        groups[key].append(episode)
+
+    keys = sorted(groups)
+    total = len(keys)
+    start_day = timezone.localtime(start_date).date()
+    end_day = timezone.localtime(end_date).date()
+    clock = timezone.localtime(start_date).timetz().replace(tzinfo=None)
+    days = (end_day - start_day).days
+    for index, key in enumerate(keys):
+        if total == 1:
+            day = end_day
+        else:
+            day = start_day + timedelta(days=round(days * index / (total - 1)))
+        when = timezone.make_aware(datetime.combine(day, clock))
+        air = air_dates.get((groups[key][0].related_season_id, key[1]))
+        if air is not None:
+            air_dt = timezone.make_aware(datetime.combine(air, time.min))
+            when = max(when, air_dt)
+        when = min(when, end_date)
+        for episode in groups[key]:
+            if episode.end_date != when:
+                episode.end_date = when
+                episode.save(update_fields=["end_date"])
+
+
+def _apply_progress(media, media_type, raw):
+    """Apply the progress posted from the history box."""
+    if raw is None or media_type == MediaTypes.MOVIE.value:
+        return
+    target = _clean_progress(media_type, raw)
+    if target is None:
+        return
+    if media_type == MediaTypes.TV.value:
+        _set_tv_progress(media, target)
+    elif media_type == MediaTypes.SEASON.value:
+        _set_season_progress(media, target)
+    else:
+        media.progress = max(0, target)
+        media.save()
+
+
+@require_POST
+def update_media_dates(request):
+    """Update the dates and the progress of a media entry."""
+    media_type = request.POST["media_type"]
+    instance_id = request.POST["instance_id"]
+    media = helpers.get_owned_media_or_404(request, media_type, instance_id)
+
+    start_date = _parse_date_field(request.POST.get("start_date", ""))
+    end_date = _parse_date_field(request.POST.get("end_date", ""))
+    if start_date and end_date and start_date > end_date:
+        messages.error(request, _("End date cannot be before start date."))
+    else:
+        if media_type in (MediaTypes.TV.value, MediaTypes.SEASON.value):
+            # A show and a season keep the dates set by hand apart from the
+            # dates of their episodes
+            media.manual_start_date = start_date
+            media.manual_end_date = end_date
+        else:
+            media.start_date = start_date
+            media.end_date = end_date
+        media.save()
+        _apply_progress(media, media_type, request.POST.get("progress"))
+        if media_type in (MediaTypes.TV.value, MediaTypes.SEASON.value):
+            _spread_episode_dates(media, media_type, start_date, end_date)
+        logger.info("Dates of %s updated successfully.", media)
 
     return helpers.redirect_back(request)
 

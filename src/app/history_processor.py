@@ -571,6 +571,12 @@ def format_description(field_name, old_value, new_value, media_type=None, user=N
     Provides natural language descriptions for various types of changes,
     taking into account the media type and status transitions.
     """
+    # Dates set by hand on a show or a season read like plain dates
+    field_name = {
+        "manual_start_date": "start_date",
+        "manual_end_date": "end_date",
+    }.get(field_name, field_name)
+
     if field_name in {"start_date", "end_date"}:
         new_value = app_tags.datetime_format(new_value, user)
         old_value = app_tags.datetime_format(old_value, user)
