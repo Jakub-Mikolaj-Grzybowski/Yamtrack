@@ -343,6 +343,7 @@ LANGUAGE_CODE = "en"
 LANGUAGES = [
     ("en", "English"),
     ("it-it", "Italiano"),
+    ("pl", "Polski"),
 ]
 
 LOCALE_PATHS = [

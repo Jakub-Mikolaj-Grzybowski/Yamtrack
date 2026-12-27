@@ -74,6 +74,26 @@ class IntegrationTest(StaticLiveServerTestCase):
         today = timezone.localtime().strftime(datetime_format)
         expect(self.page.get_by_role("main")).to_contain_text(f"Last watched: {today}")
 
+    def test_home_card_opens_season_modal(self):
+        """The track button of a show card opens the modal of its season."""
+        self.page.get_by_placeholder("Search tv shows...").fill("breaking bad")
+        self.page.get_by_role("button").nth(1).click()
+        expect(self.page.locator("h2")).to_contain_text("Search Results")
+        self.page.get_by_title("Breaking Bad", exact=True).click()
+        expect(self.page.get_by_role("main")).to_contain_text("Breaking Bad")
+        self.page.get_by_title("Season 1").click()
+        expect(self.page.get_by_role("main")).to_contain_text("Season 1")
+        self.page.get_by_role("button", name="Add to tracker").click()
+        self.page.get_by_role("button", name="Add", exact=True).click()
+        expect(self.page.get_by_role("main")).to_contain_text("Completed")
+
+        self.page.get_by_role("link", name="Home").click()
+        expect(self.page.get_by_text("Breaking Bad · S2")).to_be_visible()
+        self.page.locator("#media-grid-in-progress-tv").get_by_title(
+            "Add to tracker",
+        ).first.click()
+        expect(self.page.get_by_text("Watched episodes")).to_be_visible()
+
     def test_season_modal_keeps_scroll(self):
         """Saving the season in its modal keeps the place on the page."""
         self.page.get_by_placeholder("Search tv shows...").fill("breaking bad")

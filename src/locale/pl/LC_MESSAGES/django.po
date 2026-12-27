@@ -1,0 +1,2985 @@
+#
+msgid ""
+msgstr ""
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgctxt "tv tracking verb present"
+msgid "watch"
+msgstr "oglądaj"
+
+msgctxt "tv tracking verb past"
+msgid "watched"
+msgstr "obejrz."
+
+msgctxt "season tracking verb present"
+msgid "watch"
+msgstr "oglądaj"
+
+msgctxt "season tracking verb past"
+msgid "watched"
+msgstr "obejrz."
+
+msgctxt "season progress unit short"
+msgid "E"
+msgstr "E"
+
+msgctxt "season progress unit singular"
+msgid "Episode"
+msgstr "Odcinek"
+
+msgctxt "season progress unit plural"
+msgid "Episodes"
+msgstr "Odcinki"
+
+msgctxt "episode tracking verb present"
+msgid "watch"
+msgstr "oglądaj"
+
+msgctxt "episode tracking verb past"
+msgid "watched"
+msgstr "obejrz."
+
+msgctxt "movie tracking verb present"
+msgid "watch"
+msgstr "oglądaj"
+
+msgctxt "movie tracking verb past"
+msgid "watched"
+msgstr "obejrz."
+
+msgctxt "anime tracking verb present"
+msgid "watch"
+msgstr "oglądaj"
+
+msgctxt "anime tracking verb past"
+msgid "watched"
+msgstr "obejrz."
+
+msgctxt "anime progress unit short"
+msgid "E"
+msgstr "E"
+
+msgctxt "anime progress unit singular"
+msgid "Episode"
+msgstr "Odcinek"
+
+msgctxt "anime progress unit plural"
+msgid "Episodes"
+msgstr "Odcinki"
+
+msgctxt "manga tracking verb present"
+msgid "read"
+msgstr "przeczyt."
+
+msgctxt "manga tracking verb past"
+msgid "read"
+msgstr "przeczyt."
+
+msgctxt "manga progress unit short"
+msgid "#"
+msgstr "#"
+
+msgctxt "manga progress unit singular"
+msgid "Chapter"
+msgstr "Rozdział"
+
+msgctxt "manga progress unit plural"
+msgid "Chapters"
+msgstr "Rozdziały"
+
+msgctxt "game tracking verb present"
+msgid "play"
+msgstr "Odtwórz"
+
+msgctxt "game tracking verb past"
+msgid "played"
+msgstr "obejrzane"
+
+msgctxt "book tracking verb present"
+msgid "read"
+msgstr "przeczyt."
+
+msgctxt "book tracking verb past"
+msgid "read"
+msgstr "przeczyt."
+
+msgctxt "book progress unit short"
+msgid "P"
+msgstr "P"
+
+msgctxt "book progress unit singular"
+msgid "Page"
+msgstr "Strona"
+
+msgctxt "book progress unit plural"
+msgid "Pages"
+msgstr "Strony"
+
+msgctxt "comic tracking verb present"
+msgid "read"
+msgstr "przeczyt."
+
+msgctxt "comic tracking verb past"
+msgid "read"
+msgstr "przeczyt."
+
+msgctxt "comic progress unit short"
+msgid "#"
+msgstr "#"
+
+msgctxt "comic progress unit singular"
+msgid "Issue"
+msgstr "Wydanie"
+
+msgctxt "comic progress unit plural"
+msgid "Issues"
+msgstr "Kwestia"
+
+msgctxt "board game tracking verb present"
+msgid "play"
+msgstr "Odtwórz"
+
+msgctxt "board game tracking verb past"
+msgid "played"
+msgstr "obejrzane"
+
+msgctxt "board game progress unit short"
+msgid "#"
+msgstr "#"
+
+msgctxt "board game progress unit singular"
+msgid "Play"
+msgstr "Odtwórz"
+
+msgctxt "board game progress unit plural"
+msgid "Plays"
+msgstr "Odtworzenia"
+
+msgid "Invalid time format"
+msgstr "Nieprawidłowy format czasu"
+
+msgid "Minutes must be between 0 and %(max_min)s."
+msgstr "Liczba minut musi wynosić od 0 do %(max_min)s."
+
+msgid ""
+"Invalid time format. Provide duration in hours (e.g., '5', '1.5'), hours and"
+" minutes (e.g., '5:30', '5h 30min'), or just minutes (e.g., '30min')."
+msgstr ""
+"Nieprawidłowy format czasu. Podaj czas trwania w godzinach (np. „5”, „1,5”),"
+" godzinach i minutach (np. „5:30”, „5 godz. 30 min”) lub tylko w minutach "
+"(np. „30 min”)."
+
+msgid "Select"
+msgstr "Wybierz"
+
+msgid "Parent TV Show"
+msgstr "Serial telewizyjny nadrzędny"
+
+msgid "Parent Season"
+msgstr "Sezon - Rodzic"
+
+msgid "Parent TV show is required for seasons"
+msgstr "W przypadku sezonów wymagany jest program telewizyjny nadrzędny"
+
+msgid "Parent season is required for episodes"
+msgstr "W przypadku odcinków wymagany jest sezon nadrzędny"
+
+msgid "Title is required for this media type"
+msgstr "W przypadku tego typu multimediów wymagany jest tytuł"
+
+msgid "Score"
+msgstr "Wynik"
+
+msgid "Progress"
+msgstr "Postęp"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Start date"
+msgstr "Data początkowa"
+
+msgid "End date"
+msgstr "Data zakończenia"
+
+msgid "Notes"
+msgstr "Notatki"
+
+msgid "Add any notes or comments..."
+msgstr "Dodaj uwagi lub komentarze..."
+
+msgid "Progress ({unit})"
+msgstr "Postęp ({unit})"
+
+msgid "Progress (Time Played)"
+msgstr "Postęp (czas gry)"
+
+msgctxt "history"
+msgid "Marked as currently watching"
+msgstr "Oznaczone jako obecnie oglądane"
+
+msgctxt "history"
+msgid "Marked as currently reading"
+msgstr "Oznaczone jako aktualnie czytane"
+
+msgctxt "history"
+msgid "Marked as currently playing"
+msgstr "Oznaczone jako aktualnie odtwarzane"
+
+msgctxt "history"
+msgid "Marked as finished watching"
+msgstr "Oznaczone jako obejrzane"
+
+msgctxt "history"
+msgid "Marked as finished reading"
+msgstr "Oznaczone jako przeczytane"
+
+msgctxt "history"
+msgid "Marked as finished playing"
+msgstr "Oznaczone jako odtworzone"
+
+msgctxt "history"
+msgid "Added to watching list"
+msgstr "Dodano do listy obserwowanych"
+
+msgctxt "history"
+msgid "Added to reading list"
+msgstr "Dodano do listy lektur"
+
+msgctxt "history"
+msgid "Added to playing list"
+msgstr "Dodano do listy odtwarzania"
+
+msgctxt "history"
+msgid "Marked as paused watching"
+msgstr "Oznaczone jako obserwowanie wstrzymane"
+
+msgctxt "history"
+msgid "Marked as paused reading"
+msgstr "Oznaczone jako lektura wstrzymana"
+
+msgctxt "history"
+msgid "Marked as paused playing"
+msgstr "Oznaczone jako wstrzymane odtwarzanie"
+
+msgctxt "history"
+msgid "Currently watching"
+msgstr "Aktualnie oglądane"
+
+msgctxt "history"
+msgid "Currently reading"
+msgstr "Właśnie czytasz"
+
+msgctxt "history"
+msgid "Currently playing"
+msgstr "Odtwarzane obecnie"
+
+msgctxt "history"
+msgid "Finished watching"
+msgstr "Obejrzano"
+
+msgctxt "history"
+msgid "Finished reading"
+msgstr "Zakończono czytanie"
+
+msgctxt "history"
+msgid "Finished playing"
+msgstr "Odtwarzanie zakończone"
+
+msgctxt "history"
+msgid "Paused watching"
+msgstr "Oglądanie wstrzymane"
+
+msgctxt "history"
+msgid "Paused reading"
+msgstr "Czytanie wstrzymane"
+
+msgctxt "history"
+msgid "Paused playing"
+msgstr "Odtwarzanie wstrzymane"
+
+msgctxt "history"
+msgid "Resumed watching"
+msgstr "Wznawianie oglądania"
+
+msgctxt "history"
+msgid "Resumed reading"
+msgstr "Wznawianie odczytu"
+
+msgctxt "history"
+msgid "Resumed playing"
+msgstr "Wznawianie odtwarzania"
+
+msgctxt "history"
+msgid "Stopped watching"
+msgstr "Zrezygnowano z obserwowania"
+
+msgctxt "history"
+msgid "Stopped reading"
+msgstr "Przerwano odczytywanie"
+
+msgctxt "history"
+msgid "Stopped playing"
+msgstr "Odtwarzanie zostało zatrzymane"
+
+msgctxt "history"
+msgid "Watched up to %(unit)s %(number)s"
+msgstr "Obejrzano do %(unit)s %(number)s"
+
+msgctxt "history"
+msgid "Read up to %(unit)s %(number)s"
+msgstr "Przeczytaj do %(unit)s %(number)s"
+
+msgctxt "history"
+msgid "Played up to %(unit)s %(number)s"
+msgstr "Rozegrano do %(unit)s %(number)s"
+
+msgid "Today"
+msgstr "Dzisiaj"
+
+msgid "Yesterday"
+msgstr "Wczoraj"
+
+msgctxt "history"
+msgid "Started on %(date)s"
+msgstr "Rozpoczęto %(date)s"
+
+msgctxt "history"
+msgid "Finished on %(date)s"
+msgstr "Zakończono %(date)s"
+
+msgctxt "history"
+msgid "Marked as dropped"
+msgstr "Oznaczone jako porzucone"
+
+msgctxt "history"
+msgid "Rated %(score)s/10"
+msgstr "Ocena: %(score)s/10"
+
+msgctxt "history"
+msgid "Played for %(time)s"
+msgstr "Zagrano dla %(time)s"
+
+msgctxt "history"
+msgid "Started without date"
+msgstr "Rozpoczęto bez daty"
+
+msgctxt "history"
+msgid "Finished without date"
+msgstr "Zakończone bez daty"
+
+msgctxt "history"
+msgid "Added notes"
+msgstr "Dodane uwagi"
+
+msgctxt "history"
+msgid "Set %(field)s to %(value)s"
+msgstr "Ustawić %(field)s na %(value)s"
+
+msgctxt "history"
+msgid "Changed status from %(old)s to %(new)s"
+msgstr "Zmieniono status z %(old)s na %(new)s"
+
+msgctxt "history"
+msgid "Changed rating from %(old)s to %(new)s"
+msgstr "Zmieniono ocenę z %(old)s na %(new)s"
+
+msgctxt "history"
+msgid "Added %(time)s of playtime"
+msgstr "Dodano %(time)s czasu gry"
+
+msgctxt "history"
+msgid "Removed %(time)s of playtime"
+msgstr "Usunięto %(time)s czasu gry"
+
+msgctxt "history"
+msgid "Progress set to %(number)s %(unit)s"
+msgstr "Postęp ustawiony na %(number)s %(unit)s"
+
+msgctxt "history"
+msgid "Removed start date"
+msgstr "Usunięto datę rozpoczęcia"
+
+msgctxt "history"
+msgid "Start date changed to %(date)s"
+msgstr "Data rozpoczęcia została zmieniona na %(date)s"
+
+msgctxt "history"
+msgid "Removed end date"
+msgstr "Usunięto datę zakończenia"
+
+msgctxt "history"
+msgid "Ended on %(date)s"
+msgstr "Zakończono %(date)s"
+
+msgctxt "history"
+msgid "End date changed to %(date)s"
+msgstr "Data zakończenia została zmieniona na %(date)s"
+
+msgctxt "history"
+msgid "Removed notes"
+msgstr "Usunięte uwagi"
+
+msgctxt "history"
+msgid "Updated notes"
+msgstr "Zaktualizowane uwagi"
+
+msgctxt "history"
+msgid "Updated %(field)s from %(old)s to %(new)s"
+msgstr "Zaktualizowano %(field)s z %(old)s na %(new)s"
+
+msgid "Manual"
+msgstr "Instrukcja obsługi"
+
+msgid "TV Show"
+msgstr "Seriale"
+
+msgid "TV Season"
+msgstr "Sezon serialu"
+
+msgid "Episode"
+msgstr "Odcinek"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Manga"
+msgstr "Manga"
+
+msgid "Game"
+msgstr "Gra"
+
+msgid "Book"
+msgstr "Książka"
+
+msgid "Comic"
+msgstr "Komiks"
+
+msgid "Boardgame"
+msgstr "Gra planszowa"
+
+msgid "Completed"
+msgstr "Ukończone"
+
+msgid "In Progress"
+msgstr "W trakcie"
+
+msgid "Planning"
+msgstr "Planowane"
+
+msgid "Paused"
+msgstr "Wstrzymane"
+
+msgid "Dropped"
+msgstr "Porzucone"
+
+msgid "Success"
+msgstr "Udało się"
+
+msgid "Warning"
+msgstr "Ostrzeżenie"
+
+msgid "Error"
+msgstr "Błąd"
+
+msgid "Info"
+msgstr "Info"
+
+msgid ""
+"%(title)s had %(count)d released episode marked as watched automatically."
+msgid_plural ""
+"%(title)s had %(count)d released episodes marked as watched automatically."
+msgstr[0] ""
+"%(title)s miał(a) %(count)d wyemitowany odcinek automatycznie oznaczony jako"
+" obejrzany."
+msgstr[1] ""
+"%(title)s miał(a) %(count)d wyemitowanych odcinków oznaczonych automatycznie"
+" jako obejrzane."
+msgstr[2] ""
+"%(title)s miał(a) %(count)d wyemitowanych odcinków oznaczonych automatycznie"
+" jako obejrzane."
+
+msgid ""
+"%(title)s was left in progress because unreleased episodes or seasons "
+"remain."
+msgstr ""
+"%(title)s zostało przerwane, ponieważ pozostały jeszcze niewydane odcinki "
+"lub sezony."
+
+msgid ""
+"%(title)s Season %(season_number)s was marked as in progress automatically."
+msgstr ""
+"Sezon %(title)s %(season_number)s został automatycznie oznaczony jako będący"
+" w toku."
+
+msgid ""
+"%(title)s remains in progress because another season is still pending or has"
+" not aired yet."
+msgstr ""
+"%(title)s jest nadal w toku, ponieważ inny sezon jest nadal w oczekiwaniu "
+"lub jeszcze nie został wyemitowany."
+
+msgid "%(title)s was marked as completed automatically."
+msgstr "%(title)s zostało automatycznie oznaczone jako ukończone."
+
+msgid "%(title)s was left in progress because unreleased episodes remain."
+msgstr "%(title)s zostało przerwane, ponieważ pozostały niewydane odcinki."
+
+msgid "BGG API requires authorization"
+msgstr "Interfejs API BGG wymaga autoryzacji"
+
+msgid ""
+"There was an error contacting the %(provider)s API (network error): "
+"%(details)s. Check the logs for more details."
+msgstr ""
+"Wystąpił błąd podczas próby połączenia się z interfejsem API %(provider)s "
+"(błąd sieci): %(details)s. Aby uzyskać więcej informacji, sprawdź dzienniki."
+
+msgid ""
+"There was an error contacting the %(provider)s API (network error). Check "
+"the logs for more details."
+msgstr ""
+"Wystąpił błąd podczas próby połączenia się z interfejsem API %(provider)s "
+"(błąd sieci). Aby uzyskać więcej informacji, sprawdź dzienniki."
+
+msgid ""
+"There was an error contacting the %(provider)s API (HTTP %(status_code)s): "
+"%(details)s. Check the logs for more details."
+msgstr ""
+"Wystąpił błąd podczas próby połączenia się z interfejsem API %(provider)s "
+"(HTTP %(status_code)s): %(details)s. Aby uzyskać więcej szczegółów, sprawdź "
+"dzienniki."
+
+msgid ""
+"There was an error contacting the %(provider)s API (HTTP %(status_code)s). "
+"Check the logs for more details."
+msgstr ""
+"Wystąpił błąd podczas próby połączenia się z interfejsem API %(provider)s "
+"(HTTP %(status_code)s). Aby uzyskać więcej informacji, sprawdź dzienniki."
+
+msgid "No result found with ID %(media_id)s"
+msgstr "Nie znaleziono wyniku o identyfikatorze %(media_id)s"
+
+msgid ""
+"Season %(season_number)s not found for %(provider)s with ID %(media_id)s"
+msgstr ""
+"Nie znaleziono sezonu %(season_number)s dla %(provider)s o identyfikatorze "
+"%(media_id)s"
+
+msgid ""
+"Episode %(episode_number)s not found in season %(season_number)s for "
+"%(provider)s with ID %(media_id)s"
+msgstr ""
+"Nie znaleziono odcinka %(episode_number)s w sezonie %(season_number)s dla "
+"%(provider)s o identyfikatorze %(media_id)s"
+
+msgid "Disabled"
+msgstr "Niepełnosprawni"
+
+msgctxt "consumption statistic"
+msgid "TV episode watched"
+msgid_plural "TV episodes watched"
+msgstr[0] "Obejrzany odcinek serialu"
+msgstr[1] "Obejrzane odcinki seriali"
+msgstr[2] "Obejrzane odcinki seriali"
+
+msgctxt "consumption statistic"
+msgid "Episode watched"
+msgid_plural "Episodes watched"
+msgstr[0] "Obejrzany odcinek"
+msgstr[1] "Obejrzane odcinki"
+msgstr[2] "Obejrzane odcinki"
+
+msgctxt "consumption statistic"
+msgid "Movie watched"
+msgid_plural "Movies watched"
+msgstr[0] "Obejrzany film"
+msgstr[1] "filmy obejrzane "
+msgstr[2] "filmy obejrzane "
+
+msgctxt "consumption statistic"
+msgid "Anime episode watched"
+msgid_plural "Anime episodes watched"
+msgstr[0] "Obejrzany odcinek anime"
+msgstr[1] "Obejrzane odcinki anime"
+msgstr[2] "Obejrzane odcinki anime"
+
+msgctxt "consumption statistic"
+msgid "Manga chapter read"
+msgid_plural "Manga chapters read"
+msgstr[0] "Przeczytany rozdział mangi"
+msgstr[1] "Przeczytane rozdziały mangi"
+msgstr[2] "Przeczytane rozdziały mangi"
+
+msgctxt "consumption statistic"
+msgid "Game hour played"
+msgid_plural "Game hours played"
+msgstr[0] "Liczba godzin gry"
+msgstr[1] "Liczba godzin spędzonych na grze"
+msgstr[2] "Liczba godzin spędzonych na grze"
+
+msgctxt "consumption statistic"
+msgid "Book page read"
+msgid_plural "Book pages read"
+msgstr[0] "Strona książki przeczytana"
+msgstr[1] "Przeczytane strony książki"
+msgstr[2] "Przeczytane strony książki"
+
+msgctxt "consumption statistic"
+msgid "Comic issue read"
+msgid_plural "Comic issues read"
+msgstr[0] "Wydanie komiksu przeczytane"
+msgstr[1] "Przeczytane wydania komiksów"
+msgstr[2] "Przeczytane wydania komiksów"
+
+msgctxt "consumption statistic"
+msgid "Boardgame play"
+msgid_plural "Boardgame plays"
+msgstr[0] "Gra planszowa"
+msgstr[1] "Rozgrywki w gry planszowe"
+msgstr[2] "Rozgrywki w gry planszowe"
+
+msgctxt "related section"
+msgid "DLCs"
+msgstr "DLC"
+
+msgctxt "related section"
+msgid "Expanded Games"
+msgstr "Rozszerzone gry"
+
+msgctxt "related section"
+msgid "Expansions"
+msgstr "Rozszerzenia"
+
+msgctxt "related section"
+msgid "Other Editions"
+msgstr "Pozostałe Wydania"
+
+msgctxt "related section"
+msgid "Parent Game"
+msgstr "Gra nadrzędna"
+
+msgctxt "related section"
+msgid "Recommendations"
+msgstr "Zalecenia"
+
+msgctxt "related section"
+msgid "Related Anime"
+msgstr "Powiązane anime"
+
+msgctxt "related section"
+msgid "Related Manga"
+msgstr "Powiązane mangi"
+
+msgctxt "related section"
+msgid "Remakes"
+msgstr "Remaki"
+
+msgctxt "related section"
+msgid "Remasters"
+msgstr "Remastery"
+
+msgctxt "related section"
+msgid "Seasons"
+msgstr "Pory roku"
+
+msgctxt "related section"
+msgid "Standalone Expansions"
+msgstr "Rozszerzenia samodzielne"
+
+msgctxt "media detail"
+msgid "Author"
+msgstr "Autor"
+
+msgctxt "media detail"
+msgid "Authors"
+msgstr "Autorzy"
+
+msgctxt "media detail"
+msgid "Broadcast"
+msgstr "Audycja/Program"
+
+msgctxt "media detail"
+msgid "Companies"
+msgstr "Spółki"
+
+msgctxt "media detail"
+msgid "Country"
+msgstr "Kraj"
+
+msgctxt "media detail"
+msgid "Designers"
+msgstr "Projektanci"
+
+msgctxt "media detail"
+msgid "End date"
+msgstr "Data zakończenia"
+
+msgctxt "media detail"
+msgid "Episodes"
+msgstr "Odcinki"
+
+msgctxt "media detail"
+msgid "First air date"
+msgstr "Pierwsza data wydania"
+
+msgctxt "media detail"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "media detail"
+msgid "ISBN"
+msgstr "ISBN"
+
+msgctxt "media detail"
+msgid "Issues"
+msgstr "Kwestia"
+
+msgctxt "media detail"
+msgid "Languages"
+msgstr "Języki"
+
+msgctxt "media detail"
+msgid "Last air date"
+msgstr "Data ostatniego odcinka"
+
+msgctxt "media detail"
+msgid "Last issue name"
+msgstr "Nazwa problemu"
+
+msgctxt "media detail"
+msgid "Last issue number"
+msgstr "Numer wydania"
+
+msgctxt "media detail"
+msgid "Last updated"
+msgstr "Typ składowania"
+
+msgctxt "media detail"
+msgid "Latest chapter translated"
+msgstr "Ostatni przetłumaczony rozdział"
+
+msgctxt "media detail"
+msgid "Minimum age"
+msgstr "Minimalny wiek"
+
+msgctxt "media detail"
+msgid "Chapters"
+msgstr "Rozdziały"
+
+msgctxt "media detail"
+msgid "Pages"
+msgstr "Strony"
+
+msgctxt "media detail"
+msgid "People"
+msgstr "Osoby"
+
+msgctxt "media detail"
+msgid "Physical format"
+msgstr "Format fizyczny"
+
+msgctxt "media detail"
+msgid "Platforms"
+msgstr "Platformy"
+
+msgctxt "media detail"
+msgid "Players"
+msgstr "Gracze"
+
+msgctxt "media detail"
+msgid "Playtime"
+msgstr "Czas gry"
+
+msgctxt "media detail"
+msgid "Publish date"
+msgstr "Data publikacji"
+
+msgctxt "media detail"
+msgid "Publisher"
+msgstr "Wydawca "
+
+msgctxt "media detail"
+msgid "Publishers"
+msgstr "Wydawcy"
+
+msgctxt "media detail"
+msgid "Release date"
+msgstr "Data wydania"
+
+msgctxt "media detail"
+msgid "Runtime"
+msgstr "Czas pracy"
+
+msgctxt "media detail"
+msgid "Season"
+msgstr "Sezon"
+
+msgctxt "media detail"
+msgid "Seasons"
+msgstr "Pory roku"
+
+msgctxt "media detail"
+msgid "Source"
+msgstr "Źródło"
+
+msgctxt "media detail"
+msgid "Start date"
+msgstr "Data początkowa"
+
+msgctxt "media detail"
+msgid "Status"
+msgstr "Status"
+
+msgctxt "media detail"
+msgid "Status in country of origin"
+msgstr "Status w kraju pochodzenia"
+
+msgctxt "media detail"
+msgid "Studios"
+msgstr "Studia filmowe"
+
+msgctxt "media detail"
+msgid "Themes"
+msgstr "Motywy"
+
+msgctxt "media detail"
+msgid "Total runtime"
+msgstr "Całkowity czas pracy"
+
+msgctxt "media detail"
+msgid "Year"
+msgstr "Rok"
+
+msgctxt "media type plural label"
+msgid "TV Shows"
+msgstr "Seriale"
+
+msgctxt "media type plural label"
+msgid "TV Seasons"
+msgstr "Sezony seriali telewizyjnych"
+
+msgctxt "media type plural label"
+msgid "Episodes"
+msgstr "Odcinki"
+
+msgctxt "media type plural label"
+msgid "Movies"
+msgstr "Filmy"
+
+msgctxt "media type plural label"
+msgid "Anime"
+msgstr "Anime"
+
+msgctxt "media type plural label"
+msgid "Manga"
+msgstr "Manga"
+
+msgctxt "media type plural label"
+msgid "Games"
+msgstr "Gry"
+
+msgctxt "media type plural label"
+msgid "Books"
+msgstr "Książki"
+
+msgctxt "media type plural label"
+msgid "Comics"
+msgstr "Komiksy"
+
+msgctxt "media type plural label"
+msgid "Boardgames"
+msgstr "Gra planszowa"
+
+msgctxt "natural day"
+msgid "Today %(time)s"
+msgstr "Dzisiaj %(time)s"
+
+msgctxt "natural day"
+msgid "Tomorrow %(time)s"
+msgstr "Jutro %(time)s"
+
+msgid "No %(media_type_label)s Tracked Yet"
+msgstr "Brak dotychczas śledzonych przesyłek %(media_type_label)s"
+
+msgid ""
+"Start tracking your %(media_type_plural)s to keep a record of what you've "
+"%(past_verb)s."
+msgstr ""
+"Zacznij śledzić swój %(media_type_plural)s, aby prowadzić rejestr tego, co "
+"%(past_verb)s."
+
+msgid "Manual items cannot be synced."
+msgstr "Nie można zsynchronizować pozycji dodanych ręcznie."
+
+msgid "The data was recently synced, please wait a few seconds."
+msgstr "Dane zostały niedawno zsynchronizowane. Poczekaj kilka sekund."
+
+msgid "%(title)s was synced to %(source)s successfully."
+msgstr ""
+"Urządzenie %(title)s zostało pomyślnie zsynchronizowane z urządzeniem "
+"%(source)s."
+
+msgid "Invalid form data"
+msgstr "Nieprawidłowy formularz"
+
+msgid "Season %(season_number)s"
+msgstr "Sezon %(season_number)s"
+
+msgid "Episode %(episode_number)s"
+msgstr "Odcinek %(episode_number)s"
+
+msgid "%(media_name)s already exists in the database."
+msgstr "%(media_name)s już istnieje w bazie danych."
+
+msgid "%(item)s added successfully."
+msgstr "%(item)s dodano pomyślnie."
+
+msgid "Record not found"
+msgstr "Rejestr nie znaleziony"
+
+msgid "Manual sources are not processed"
+msgstr "Źródła ręczne nie są przetwarzane"
+
+msgid "No items to process"
+msgstr "Brak pozycji do przetworzenia"
+
+msgid "No users with release notifications enabled"
+msgstr "Brak użytkowników z włączonymi powiadomieniami o wydaniach"
+
+msgid "🔔 YamTrack: New Releases Available! 🔔"
+msgstr "🔔 YamTrack: dostępne nowe wersje! 🔔"
+
+msgid "📆 YamTrack: Today's Releases 📆"
+msgstr "📆 YamTrack: dzisiejsze premiery 📆"
+
+msgid "Enjoy your media!"
+msgstr "Ciesz się swoimi multimediami!"
+
+msgid "The task to refresh upcoming releases has been queued."
+msgstr "Zadanie odświeżenia nadchodzących premier zostało dodane do kolejki."
+
+msgid "Invalid Anilist secret key."
+msgstr "Nieprawidłowy klucz tajny Anilist."
+
+msgid "Invalid AniList access token."
+msgstr "Nieprawidłowy token dostępu do AniList."
+
+msgid "User %(username)s not found."
+msgstr "Nie znaleziono użytkownika %(username)s."
+
+msgid "User %(username)s is private."
+msgstr "Użytkownik %(username)s jest prywatny."
+
+msgid "Invalid file format. Please upload a CSV file."
+msgstr "Nieprawidłowy format pliku. Prześlij plik CSV."
+
+msgid "Error processing entry: %(description)s - %(error)s"
+msgstr "Błąd podczas przetwarzania wpisu: %(description)s – %(error)s"
+
+msgid "Error processing entry: %(row)s"
+msgstr "Błąd podczas przetwarzania wpisu: %(row)s"
+
+msgid "%(title)s: Couldn't find this book via Title or ISBN13 in %(source)s"
+msgstr ""
+"%(title)s: Nie udało się znaleźć tej książki po tytule lub numerze ISBN13 "
+"w %(source)s"
+
+msgid "Invalid import time."
+msgstr "Nieprawidłowa godzina importu."
+
+msgid "The same import task is already scheduled."
+msgstr "To samo zadanie importu jest już zaplanowane."
+
+msgid "%(source)s import task scheduled."
+msgstr "Zaplanowano zadanie importu %(source)s."
+
+msgid "%(title)s: Couldn't find a game with this title in %(source)s"
+msgstr "%(title)s: Nie udało się znaleźć gry o tym tytule w %(source)s"
+
+msgid ""
+"%(title_list)s: They were matched to the same ID %(media_id)s - none "
+"imported"
+msgstr ""
+"%(title_list)s: Zostały dopasowane do tego samego identyfikatora "
+"%(media_id)s – żaden nie został zaimportowany"
+
+msgid "Invalid or missing IMDB ID for title: %(title)s"
+msgstr "Nieprawidłowy lub brakujący identyfikator IMDB tytułu: %(title)s"
+
+msgid "%(title)s: Unsupported title type '%(title_type)s' - skipped"
+msgstr "%(title)s: Nieobsługiwany typ tytułu „%(title_type)s” – pominięto"
+
+msgid "%(title)s: Unknown title type '%(title_type)s' - skipped"
+msgstr "%(title)s: Nieznany typ tytułu „%(title_type)s” – pominięto"
+
+msgid "Couldn't find a match in %(source)s for title: %(title)s"
+msgstr "Nie udało się znaleźć dopasowania w %(source)s dla tytułu: %(title)s"
+
+msgid ""
+"%(title_list)s: They were matched to the same TMDB ID %(media_id)s - none "
+"imported"
+msgstr ""
+"%(title_list)s: Zostały dopasowane do tego samego identyfikatora TMDB "
+"%(media_id)s – żaden nie został zaimportowany"
+
+msgid ""
+"Multiple users found for %(username)s, please use your user ID. User IDs can"
+" be found in the URL when viewing your Kitsu profile."
+msgstr ""
+"Znaleziono wielu użytkowników dla %(username)s. Użyj swojego identyfikatora "
+"użytkownika. Identyfikatory użytkowników można znaleźć w adresie URL podczas"
+" przeglądania profilu Kitsu."
+
+msgid "Error processing entry: %(title)s (%(kitsu_id)s) - %(entry)s"
+msgstr ""
+"Błąd podczas przetwarzania wpisu: %(title)s (%(kitsu_id)s) – %(entry)s"
+
+msgid ""
+"Could not import unknown item - missing media data from Kitsu. Relationship:"
+" %(relationship)s"
+msgstr ""
+"Nie udało się zaimportować nieznanego elementu – brak danych multimedialnych"
+" z Kitsu. Relacja: %(relationship)s"
+
+msgid "%(media_title)s: No valid external ID found."
+msgstr ""
+"%(media_title)s: Nie znaleziono prawidłowego identyfikatora zewnętrznego."
+
+msgid "Error processing entry: %(content)s"
+msgstr "Błąd podczas przetwarzania wpisu: %(content)s"
+
+msgid "Invalid SIMKL secret key."
+msgstr "Nieprawidłowy klucz tajny SIMKL."
+
+msgid "%(title)s: No TMDB ID found"
+msgstr "%(title)s: Nie znaleziono identyfikatora TMDB"
+
+msgid "%(title)s (%(tmdb_id)s) already present in the import list"
+msgstr "%(title)s (%(tmdb_id)s) już znajduje się na liście importu"
+
+msgid "Error processing entry: %(tv)s"
+msgstr "Błąd podczas przetwarzania wpisu: %(tv)s"
+
+msgid "%(title)s: not found in %(source)s with ID %(tmdb_id)s."
+msgstr "%(title)s: nie znaleziono w %(source)s o identyfikatorze %(tmdb_id)s."
+
+msgid "Error processing entry: %(movie)s"
+msgstr "Błąd podczas przetwarzania wpisu: %(movie)s"
+
+msgid "%(title)s: No MyAnimeList ID found"
+msgstr "%(title)s: Nie znaleziono identyfikatora MyAnimeList"
+
+msgid "%(title)s (%(mal_id)s) already present in the import list"
+msgstr "%(title)s (%(mal_id)s) już znajduje się na liście importu"
+
+msgid "%(title)s: not found in %(source)s with ID %(mal_id)s."
+msgstr "%(title)s: nie znaleziono w %(source)s o identyfikatorze %(mal_id)s."
+
+msgid "Steam API key not configured in environment variables"
+msgstr "Klucz API Steam nie został skonfigurowany w zmiennych środowiskowych"
+
+msgid "Invalid response from Steam API"
+msgstr "Nieprawidłowa odpowiedź z interfejsu API Steam"
+
+msgid "Steam API rate limit exceeded. Please try again later."
+msgstr ""
+"Przekroczono limit liczby zapytań do interfejsu API Steam. Spróbuj ponownie "
+"później."
+
+msgid "Steam profile is private or invalid"
+msgstr "Profil Steam jest prywatny lub nieprawidłowy"
+
+msgid "Bad request to Steam API. Please check the Steam ID."
+msgstr ""
+"Nieprawidłowe żądanie do interfejsu API Steam. Sprawdź identyfikator Steam."
+
+msgid "Invalid Steam API key"
+msgstr "Nieprawidłowy klucz API Steam"
+
+msgid "Steam API error: %(status_code)s"
+msgstr "Błąd interfejsu API Steam: %(status_code)s"
+
+msgid "Steam API request failed after all retries"
+msgstr "Żądanie interfejsu API Steam nie powiodło się po wszystkich próbach"
+
+msgid "%(name)s (%(appid)s): Couldn't find a match in %(source)s"
+msgstr "%(name)s (%(appid)s): Nie udało się znaleźć dopasowania w %(source)s"
+
+msgid "Failed to process Steam game %(name)s (%(appid)s): %(error)s"
+msgstr "Nie udało się przetworzyć gry Steam %(name)s (%(appid)s): %(error)s"
+
+msgid "Invalid Trakt secret key."
+msgstr "Nieprawidłowy klucz tajny Trakt."
+
+msgid ""
+"User slug %(username)s not found. User slug can be found in your Trakt "
+"profile URL."
+msgstr ""
+"Nie znaleziono identyfikatora użytkownika %(username)s. Identyfikator "
+"użytkownika można znaleźć w adresie URL Twojego profilu Trakt."
+
+msgid "This account is set to private, use OAuth import instead."
+msgstr ""
+"To konto jest ustawione jako prywatne. Zamiast tego użyj importu OAuth."
+
+msgid "Error processing history entry: %(entry)s"
+msgstr "Błąd podczas przetwarzania wpisu w historii: %(entry)s"
+
+msgid "%(title)s: No %(source)s ID found."
+msgstr "%(title)s: Nie znaleziono identyfikatora %(source)s."
+
+msgid "%(item_identifier)s: not found in %(source)s with ID %(tmdb_id)s."
+msgstr ""
+"%(item_identifier)s: nie znaleziono w %(source)s o identyfikatorze "
+"%(tmdb_id)s."
+
+msgid "Error processing watchlist entry: %(entry)s"
+msgstr "Błąd podczas przetwarzania wpisu na liście obserwowanych: %(entry)s"
+
+msgid "Error processing rating entry: %(entry)s"
+msgstr "Błąd podczas przetwarzania wpisu oceny: %(entry)s"
+
+msgid "Error processing comment entry: %(entry)s"
+msgstr "Błąd podczas przetwarzania wpisu komentarza: %(entry)s"
+
+msgid "The uploaded file is not a valid Trakt export archive."
+msgstr "Przesłany plik nie jest prawidłowym archiwum eksportu Trakt."
+
+msgid "The uncompressed Trakt export archive is too large to import."
+msgstr ""
+"Nieskompresowane archiwum eksportu Trakt jest zbyt duże, aby je "
+"zaimportować."
+
+msgid ""
+"The uploaded archive does not contain any Trakt export data. Upload the ZIP "
+"file downloaded from the Trakt website."
+msgstr ""
+"Przesłane archiwum nie zawiera żadnych danych eksportu z Trakt. Prześlij "
+"plik ZIP pobrany ze strony internetowej Trakt."
+
+msgid ""
+"Error processing entry with ID %(media_id)s (%(media_type)s): %(error)s"
+msgstr ""
+"Błąd podczas przetwarzania wpisu o identyfikatorze %(media_id)s "
+"(%(media_type)s): %(error)s"
+
+msgid "%(title)s (%(media_type)s): %(errors)s"
+msgstr "%(title)s (%(media_type)s): %(errors)s"
+
+msgid "Missing metadata for: %(row)s"
+msgstr "Brak metadanych dla: %(row)s"
+
+msgid "No media was imported."
+msgstr "Nie zaimportowano żadnych multimediów."
+
+msgid "Imported %(media_list)s."
+msgstr "Zaimportowano %(media_list)s."
+
+msgid "Invalid or expired Trakt authorization request."
+msgstr "Nieprawidłowe lub nieważne żądanie autoryzacji Trakt."
+
+msgid "Trakt authorization failed."
+msgstr "Autoryzacja Trakt nie powiodła się."
+
+msgid "The task to import media from Trakt has been queued."
+msgstr "Zadanie importowania multimediów z Trakt zostało dodane do kolejki."
+
+msgid "Trakt username is required."
+msgstr "Wymagana jest nazwa użytkownika Trakt."
+
+msgid "Trakt export zip file is required."
+msgstr "Wymagany jest plik ZIP z eksportem z Trakt."
+
+msgid "The task to import media from Trakt export file has been queued."
+msgstr ""
+"Zadanie importu multimediów z pliku eksportu Trakt zostało dodane do "
+"kolejki."
+
+msgid "The task to import media from Simkl has been queued."
+msgstr ""
+"Zadanie importowania multimediów z serwisu Simkl zostało dodane do kolejki."
+
+msgid "MyAnimeList username is required."
+msgstr "Nazwa użytkownika MyAnimeList jest wymagana."
+
+msgid "The task to import media from MyAnimeList has been queued."
+msgstr ""
+"Zadanie importowania multimediów z MyAnimeList zostało dodane do kolejki."
+
+msgid "AniList username is required."
+msgstr "Nazwa użytkownika AniList jest wymagana."
+
+msgid "AniList import queued."
+msgstr "Importowanie z AniList zostało dodane do kolejki."
+
+msgid "Kitsu user ID is required."
+msgstr "Wymagany jest identyfikator użytkownika Kitsu."
+
+msgid "The task to import media from Kitsu has been queued."
+msgstr "Zadanie importu multimediów z Kitsu zostało dodane do kolejki."
+
+msgid "Yamtrack CSV file is required."
+msgstr "Wymagany jest plik CSV Yamtrack."
+
+msgid "The task to import media from Yamtrack CSV file has been queued."
+msgstr ""
+"Zadanie importowania multimediów z pliku CSV Yamtrack zostało dodane do "
+"kolejki."
+
+msgid "HowLongToBeat CSV file is required."
+msgstr "Wymagany jest plik CSV HowLongToBeat."
+
+msgid "The task to import media from HowLongToBeat CSV file has been queued."
+msgstr ""
+"Zadanie importu multimediów z pliku CSV HowLongToBeat zostało dodane do "
+"kolejki."
+
+msgid "Steam ID is required."
+msgstr "Wymagany jest identyfikator Steam."
+
+msgid "The task to import media from Steam has been queued."
+msgstr "Zadanie importowania multimediów ze Steam zostało dodane do kolejki."
+
+msgid "IMDB CSV file is required."
+msgstr "Wymagany jest plik CSV IMDB."
+
+msgid "The task to import media from IMDB CSV file has been queued."
+msgstr ""
+"Zadanie importu multimediów z pliku CSV IMDB zostało dodane do kolejki."
+
+msgid "GoodReads CSV file is required."
+msgstr "Wymagany jest plik CSV z Goodreads."
+
+msgid "The task to import media from GoodReads CSV file has been queued."
+msgstr ""
+"Zadanie importu multimediów z pliku CSV GoodReads zostało dodane do kolejki."
+
+msgid "Missing payload"
+msgstr "Brak danych użytkowych"
+
+msgid "List not found"
+msgstr " Nie znaleziono"
+
+msgid "You do not have permission to edit this list."
+msgstr "Nie masz uprawnień do edytowania tego użytkownika."
+
+msgid "You do not have permission to delete this list."
+msgstr "Nie masz uprawnień do usunięcia tej oferty"
+
+msgid "Bad Request"
+msgstr "Wystąpił błąd"
+
+msgid ""
+"The server could not understand the request due to invalid syntax or missing"
+" parameters."
+msgstr "Serwer nie mógł zrozumieć żądania z powodu niepoprawnej składni"
+
+msgid "report the issue."
+msgstr "zgłoś problem."
+
+msgid "If you believe this was a bug, please %(issue_link)s"
+msgstr "Jeśli uważasz, że to był błąd, %(issue_link)s"
+
+msgid "Back to Home"
+msgstr "Powrót do strony głównej"
+
+msgid "Forbidden"
+msgstr "Zabronione"
+
+msgid "Access Forbidden"
+msgstr "Odmowa dostępu"
+
+msgid ""
+"You don't have permission to access this resource. Please log in or contact "
+"an administrator."
+msgstr ""
+"Nie masz uprawnień dostępu do tego zasobu. Zaloguj się lub skontaktuj się "
+"z administratorem."
+
+msgid "If you believe this was a bug, please"
+msgstr "Jeśli uważasz, że to był błąd,"
+
+msgid "Log In"
+msgstr "Zaloguj się"
+
+msgid "Using a Reverse Proxy?"
+msgstr "Korzystasz z odwrotnego serwera proxy?"
+
+msgid ""
+"If you're accessing YamTrack through a reverse proxy, you need to set the "
+"%(urls_code)s environment variable to your application URL."
+msgstr ""
+"Jeśli uzyskujesz dostęp do YamTracka przez serwer proxy zwrotny, musisz "
+"ustawić zmienną środowiskową %(urls_code)s na adres URL swojej aplikacji."
+
+msgid "For example "
+msgstr "Na przykład"
+
+msgid "Page not found"
+msgstr "Nie znaleziono strony"
+
+msgid "Page Not Found"
+msgstr "Nie znaleziono strony"
+
+msgid "The page you are looking for doesn't exist or has been moved."
+msgstr "Strona, której szukasz, nie istnieje lub została przeniesiona."
+
+msgid "Server Error"
+msgstr "Błąd serwera"
+
+msgid "Something Went Wrong"
+msgstr "Coś poszło nie tak"
+
+msgid "We're sorry, but there was an error processing your request."
+msgstr ""
+"Przepraszamy, ale podczas przetwarzania Twojego wniosku wystąpił błąd."
+
+msgid "Try Again"
+msgstr "Ponów"
+
+msgid "Login"
+msgstr "Zaloguj się"
+
+msgid "Sign in to your account"
+msgstr "Zaloguj się na swoje konto"
+
+msgid "Sign In"
+msgstr "Zaloguj się"
+
+msgid "Need an account?"
+msgstr "Potrzebujesz konto?"
+
+msgid "Register now"
+msgstr "Zarejestruj się teraz"
+
+msgid "Register"
+msgstr "Zarejestruj się"
+
+msgid "Create your account"
+msgstr "Utwórz konto"
+
+msgid "Create Account"
+msgstr "Utwórz konto"
+
+msgid "Already have an account?"
+msgstr "Masz już konto?"
+
+msgid "Sign in"
+msgstr "Zaloguj się"
+
+msgid "Or continue with"
+msgstr "lub kontynuuj"
+
+msgid "Open TMDB page for %(name)s"
+msgstr "Otwórz stronę TMDB dla %(name)s"
+
+msgid "Activity History"
+msgstr "Historia aktywności"
+
+msgid "Instance"
+msgstr "Wystąpienie"
+
+msgid "You haven't started tracking it yet."
+msgstr "Nie zaczęłaś jeszcze tego śledzić."
+
+msgid "Update"
+msgstr "Zaktualizuj"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Delete"
+msgstr "Usuń"
+
+msgid "Track Episode"
+msgstr "Śledź odcinek"
+
+msgid "Watched once"
+msgstr "Obejrzane raz"
+
+msgid "Watched %(watch_count)s times"
+msgstr "Obejrzano %(watch_count)s razy"
+
+msgid "Not watched yet"
+msgstr "Jeszcze nie obejrzane"
+
+msgid "Previous Watches"
+msgstr "Poprzednie zegarki"
+
+msgid "No date provided"
+msgstr "nie podano daty"
+
+msgid "Watch Date"
+msgstr "Data obserwacji"
+
+msgid "Add watched entry with current settings"
+msgstr "Dodaj obserwowany wpis z aktualnymi ustawieniami"
+
+msgid "Add watch"
+msgstr "Dodaj zakładkę"
+
+msgid "Fills in the current date and time"
+msgstr "Wstawia bieżącą datę i godzinę"
+
+msgid "Fill in current time"
+msgstr "Wpisz aktualną godzinę"
+
+msgid "Fills in the date and time the episode will be finished if started now"
+msgstr ""
+"Wpisuje datę i godzinę zakończenia odcinka, jeśli zostanie on rozpoczęty "
+"teraz"
+
+msgid "Fill in end time"
+msgstr "Wpisz godzinę zakończenia"
+
+msgid "Fills in the air date of the episode, if available"
+msgstr "Wprowadza datę emisji odcinka, jeśli jest dostępna"
+
+msgid "Fill in air date"
+msgstr "Wpisz datę emisji"
+
+msgid "Clears the watch date and time"
+msgstr "Usuwa datę i godzinę zegarka"
+
+msgid "Fill in no date"
+msgstr "Nie wpisuj daty"
+
+msgid "Add to tracker"
+msgstr "Dodaj do śledzenia"
+
+msgid "Add to custom lists"
+msgstr "Dodaj do list niestandardowych"
+
+msgid "View your activity history"
+msgstr "Wyświetl historię aktywności"
+
+msgid "%(item_count)s item"
+msgid_plural "%(item_count)s items"
+msgstr[0] "%(item_count)s element"
+msgstr[1] "%(item_count)s elementy(-ów)"
+msgstr[2] "%(item_count)s elementy(-ów)"
+
+msgid "Load all (%(total)s)"
+msgstr "Załaduj wszystko (%(total)s)"
+
+msgid "Nothing is actively moving right now"
+msgstr "W tej chwili nic się nie porusza"
+
+msgid "Your planning shelf is still empty"
+msgstr "Twoja półka planowania jest nadal pusta"
+
+msgid ""
+"Start a title and mark it as in progress to see quick updates and release "
+"reminders here."
+msgstr ""
+"Rozpocznij tworzenie tytułu i oznacz go jako „W toku”, aby tutaj wyświetlać "
+"szybkie aktualizacje i przypomnienia o publikacji."
+
+msgid "Add a few titles to planning to see them here."
+msgstr "Dodaj kilka tytułów do planowania, aby zobaczyć je tutaj."
+
+msgid "Browse media"
+msgstr "Przeglądaj multimedia"
+
+msgid "Delete activity"
+msgstr "Usuń działanie"
+
+msgid "Delete activity?"
+msgstr "Usuń działanie"
+
+msgid "This removes"
+msgstr "Spowoduje to usunięcie"
+
+msgid "for %(item)s from your history. This can't be undone."
+msgstr "dla %(item)s z Twojej historii. Tego działania nie można cofnąć."
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Overview"
+msgstr "Przegląd"
+
+msgid "Cast"
+msgstr "Obsada"
+
+msgid "Repeats"
+msgstr "Powtórzenia"
+
+msgid "Episodes"
+msgstr "Odcinki"
+
+msgid "Streaming"
+msgstr "Streaming"
+
+msgid "Time to Beat"
+msgstr "Trzeba to pobić."
+
+msgid "Season %(season_number)s of %(title)s"
+msgstr "Sezon %(season_number)s z %(title)s"
+
+msgid "%(title)s - Season %(season_number)s"
+msgstr "%(title)s – Sezon %(season_number)s"
+
+msgid "No seasons found matching"
+msgstr "Nie znaleziono pasujących sezonów"
+
+msgid "Please try a different search term."
+msgstr "&lt;br&gt;Zastosuj inne wyszukiwanie"
+
+msgid "No TV shows found matching"
+msgstr "Nie znaleziono pasujących programów telewizyjnych"
+
+msgid "Create"
+msgstr "Stwórz"
+
+msgid "Progress (Episodes)"
+msgstr "Postęp (odcinki)"
+
+msgid "Progress (Chapters)"
+msgstr "Postępy (rozdziały)"
+
+msgid "Progress (Play Time)"
+msgstr "Postęp (czas gry)"
+
+msgid "Progress (Pages)"
+msgstr "Postęp (strony)"
+
+msgid "Please select a parent TV show from the dropdown"
+msgstr "Wybierz program telewizyjny nadrzędny z listy rozwijanej"
+
+msgid "Please select a parent Season from the dropdown"
+msgstr "Wybierz sezon nadrzędny z listy rozwijanej"
+
+msgid "Create Custom Entry"
+msgstr "Utwórz wpis niestandardowy"
+
+msgid ""
+"Add a custom media entry to your collection if it's not available in the "
+"database."
+msgstr ""
+"Dodaj niestandardowy wpis multimedialny do swojej kolekcji, jeśli nie jest "
+"on dostępny w bazie danych."
+
+msgid "Media Type"
+msgstr "Typ mediów"
+
+msgid "Title"
+msgstr "Tytuł (Pan/Pani)"
+
+msgid "Enter title"
+msgstr "Wpisz tytuł"
+
+msgid "Search for a TV show..."
+msgstr "Wyszukaj program telewizyjny..."
+
+msgid "Season Number"
+msgstr "Sezon"
+
+msgid "Search for a season..."
+msgstr "Wyszukaj sezon..."
+
+msgid "Episode Number"
+msgstr "Numer odcinka"
+
+msgid "Image URL"
+msgstr "URL zdjęcia"
+
+msgid "Enter image URL"
+msgstr "Wprowadź adres URL obrazu"
+
+msgid "Start Date"
+msgstr "Data początkowa"
+
+msgid "End Date"
+msgstr "Data końcowa"
+
+msgid "Create Entry"
+msgstr "Utwórz nowy wpis"
+
+msgid "Home"
+msgstr "Główna"
+
+msgid "Hide unreleased"
+msgstr "Ukryj nieopublikowane"
+
+msgid "Journal"
+msgstr "Dziennik"
+
+msgid "A feed of everything you've done in Yamtrack"
+msgstr "Kanał ze wszystkimi Twoimi działaniami w Yamtracku"
+
+msgid "Predefined Ranges"
+msgstr "Przedział wykresu"
+
+msgid "Custom Range"
+msgstr "Zakres niestandardowy"
+
+msgid "Apply Range"
+msgstr "Zastosuj zakres"
+
+msgid "Tracked Activities"
+msgstr "Monitorowane aktywności"
+
+msgid "Most Active Day"
+msgstr "Najbardziej aktywny"
+
+msgid "%(percentage)s%% of activity"
+msgstr "%(percentage)s%% aktywności"
+
+msgid "Current Streak"
+msgstr "Obecna seria"
+
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dzień"
+msgstr[1] "%(days)s dni"
+msgstr[2] "%(days)s dni"
+
+msgid "Longest: %(days)s day"
+msgid_plural "Longest: %(days)s days"
+msgstr[0] "Najdłuższy: %(days)s dni"
+msgstr[1] "Najdłużej: %(days)s dni"
+msgstr[2] "Najdłużej: %(days)s dni"
+
+msgid "%(count)s activity"
+msgid_plural "%(count)s activities"
+msgstr[0] "%(count)s aktywność"
+msgstr[1] "%(count)s atrakcji"
+msgstr[2] "%(count)s atrakcji"
+
+msgid "Less"
+msgstr "Mniej"
+
+msgid "More"
+msgstr "Więcej"
+
+msgid "No tracking activity in this date range."
+msgstr "Brak aktywności związanej ze śledzeniem w tym przedziale czasowym."
+
+msgid "Unknown"
+msgstr "Nieznany"
+
+msgid "Show less"
+msgstr "Pokaż mniej"
+
+msgid "Read more"
+msgstr "Czytaj więcej"
+
+msgid "More tracking options"
+msgstr "Inne opcje sprawdzania"
+
+msgid "Add new entry"
+msgstr "Dodaj nowy wpis"
+
+msgid "%(count)s Episode"
+msgid_plural "%(count)s Episodes"
+msgstr[0] "%(count)s Odcinek"
+msgstr[1] "%(count)s odcinki"
+msgstr[2] "%(count)s odcinki"
+
+msgid "%(source)s SCORE"
+msgstr "%(source)s WYNIK"
+
+msgid "%(votes)s vote"
+msgid_plural "%(votes)s votes"
+msgstr[0] "%(votes)s głos"
+msgstr[1] "Liczba głosów: %(votes)s"
+msgstr[2] "Liczba głosów: %(votes)s"
+
+msgid "YOUR SCORE"
+msgstr "Twój wynik"
+
+msgid "Click to edit"
+msgstr "Kliknij, by edytować"
+
+msgid "Your History"
+msgstr "Twoja historia"
+
+msgid "Started"
+msgstr "Rozpoczęte"
+
+msgid "Ended"
+msgstr "Zakończone"
+
+msgid "Your notes"
+msgstr "Twoje notatki"
+
+msgid "Actions"
+msgstr "Czynności"
+
+msgid "Add to lists"
+msgstr "Dodaj do list"
+
+msgid "Activity history"
+msgstr "Historia aktywności"
+
+msgid "Sync metadata with provider"
+msgstr "Synchronizuj metadane z dostawcą"
+
+msgid "Sync metadata"
+msgstr "Synchronizuj metadane"
+
+msgid "Details"
+msgstr "Szczegóły"
+
+msgid "Provider"
+msgstr "Dostawca"
+
+msgid "Links"
+msgstr "Łącza"
+
+msgid "No details available"
+msgstr "Brak dostępnych szczegółów"
+
+msgid "View all"
+msgstr "Pokaż wszystko"
+
+msgid "%(count)s cast members"
+msgstr "%(count)s osób w obsadzie"
+
+msgid "Repeats (%(repeats)s)"
+msgstr "Powtórzenia (%(repeats)s)"
+
+msgid "Edit entry"
+msgstr "Edytuj wpis"
+
+msgid "Finished"
+msgstr "Zakończone"
+
+msgid "Unknown air date"
+msgstr "Nieznana data emisji"
+
+msgid "Last watched:"
+msgstr "Ostatnio oglądane:"
+
+msgid "preferences"
+msgstr "Preferencje"
+
+msgid ""
+"Watch provider region is not configured. Set a region or disable this "
+"feature in %(preferences_link)s."
+msgstr ""
+"Region dostawcy usługi Watch nie jest skonfigurowany. Ustaw region lub "
+"wyłącz tę funkcję w %(preferences_link)s."
+
+msgid "Main Story"
+msgstr "OPRACOWANIA GŁÓWNEGO"
+
+msgid "Main + Extra"
+msgstr "Główne + dodatkowe"
+
+msgid "Completionist"
+msgstr "Komplecjonista"
+
+msgid "Search %(media_type_plural)s in %(target_username)s's list..."
+msgstr "Wyszukaj %(media_type_plural)s na liście %(target_username)s..."
+
+msgid "Search %(media_type_plural)s in your list..."
+msgstr "Wyszukaj %(media_type_plural)s na swojej liście..."
+
+msgid "Grid View"
+msgstr "Mriežka"
+
+msgid "Table View"
+msgstr "Widok tabeli"
+
+msgid "Browse %(media_type)s"
+msgstr "Przeglądaj %(media_type)s"
+
+msgid "Last Watched"
+msgstr "Ostatnio oglądane"
+
+msgid "%(username)s's Media:"
+msgstr "Materiały multimedialne użytkownika %(username)s:"
+
+msgid "Search"
+msgstr "Szukaj"
+
+msgid "Search Results"
+msgstr "Wyniki wyszukiwania"
+
+msgid "Source"
+msgstr "Źródło"
+
+msgid "List View"
+msgstr "Widok listy"
+
+msgid "Page %(page)s of %(total_pages)s (%(counter)s result)"
+msgid_plural "Page %(page)s of %(total_pages)s (%(counter)s results)"
+msgstr[0] "Strona %(page)s z %(total_pages)s (%(counter)s wyników)"
+msgstr[1] "Strona %(page)s z %(total_pages)s (%(counter)s wyników)"
+msgstr[2] "Strona %(page)s z %(total_pages)s (%(counter)s wyników)"
+
+msgid "No results found"
+msgstr "Nie znaleziono wyników"
+
+msgid "We couldn't find any matches for"
+msgstr "Nie udało nam się znaleźć żadnych dopasowań dla"
+
+msgid "Try checking your spelling or using different keywords."
+msgstr "Sprawdź pisownię lub użyj innych słów kluczowych."
+
+msgid "Statistics"
+msgstr "Statystyki"
+
+msgid "Track your media consumption habits"
+msgstr "Śledź swoje nawyki związane z korzystaniem z mediów"
+
+msgid "Completed Items"
+msgstr "Zakończone pozycje"
+
+msgid "Average Rating"
+msgstr "Średnia ocena"
+
+msgid "%% Rated"
+msgstr "Ocenione"
+
+msgid "Consumption"
+msgstr "Zużycie"
+
+msgid "Media Type Distribution"
+msgstr "Rozkład typów mediów"
+
+msgid "No media types to display"
+msgstr "Brak typów multimediów do wyświetlenia"
+
+msgid "Add different types of media to see their distribution."
+msgstr "Dodaj różne rodzaje multimediów, aby zobaczyć ich dystrybucję."
+
+msgid "Status Distribution"
+msgstr "Rozkład statusów"
+
+msgid "No status data to display"
+msgstr "Brak danych o statusie do wyświetlenia"
+
+msgid "Track media items with different statuses to see their distribution."
+msgstr ""
+"Śledź elementy multimedialne o różnych statusach, aby zobaczyć ich "
+"dystrybucję."
+
+msgid "Status Distribution by Media Type"
+msgstr "Rozkład statusów według typu medium"
+
+msgid "No data available"
+msgstr "Brak dostępnych danych"
+
+msgid ""
+"Add media items with different statuses to see their distribution by type."
+msgstr ""
+"Dodaj elementy multimedialne o różnych statusach, aby zobaczyć ich rozkład "
+"według typu."
+
+msgid "Score Distribution by Media Type"
+msgstr "Rozkład wyników według rodzaju mediów"
+
+msgid "No ratings yet"
+msgstr "Dotychczas brak ocen"
+
+msgid "Rate your media items to see score distribution statistics."
+msgstr ""
+"Oceń swoje materiały multimedialne, aby zobaczyć statystyki dotyczące "
+"rozkładu ocen."
+
+msgid "Top Rated Media"
+msgstr "Najwyżej oceniane media"
+
+msgid "Create Custom"
+msgstr "Utwórz niestandardowe"
+
+msgid "Lists"
+msgstr "Listy"
+
+msgid "Calendar"
+msgstr "Kalendarz"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Logout"
+msgstr "Wyloguj"
+
+msgid "Track upcoming releases from your list."
+msgstr "Śledź nadchodzące premiery ze swojej listy."
+
+msgid "Fetch New Releases"
+msgstr "Pobierz nowe wersje"
+
+msgid "Export link"
+msgstr "Eksportuj link"
+
+msgid ""
+"This link can be used to integrate your calendar into any of your calendar "
+"applications."
+msgstr ""
+"Tego linku można użyć do zintegrowania kalendarza z dowolną aplikacją "
+"kalendarza."
+
+msgid "%(number)s at %(time)s"
+msgstr "%(number)s w %(time)s"
+
+msgid "You haven't created any lists yet."
+msgstr "Nie utworzyłeś jeszcze żadnych list."
+
+msgid "Edit List"
+msgstr "Edytuj listę"
+
+msgid "Create New List"
+msgstr "utwórz nową listę"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Create List"
+msgstr "Utwórz listę"
+
+msgid "Remove"
+msgstr "Usuń"
+
+msgid "Organize and share your media lists"
+msgstr "Organizuj i udostępniaj swoje listy multimediów"
+
+msgid "New List"
+msgstr "Nowa lista"
+
+msgid "Search lists..."
+msgstr "Przeszukaj listy..."
+
+msgid "Last Item Added"
+msgstr "Dodano element"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Newest First"
+msgstr "Najpierw najnowsze"
+
+msgid "Items Count"
+msgstr "Liczba elementów"
+
+msgid "No Lists Created Yet"
+msgstr "Nie utworzono jeszcze żadnych list"
+
+msgid ""
+"Create custom lists to organize your media collection and share with "
+"friends."
+msgstr ""
+"Twórz własne listy, aby uporządkować swoją kolekcję multimediów "
+"i udostępniać ją znajomym."
+
+msgid "Create Your First List"
+msgstr "Utwórz swoją pierwszą listę"
+
+msgid "Date Added"
+msgstr "Daty dodania"
+
+msgid "%(counter)s collaborator"
+msgid_plural "%(counter)s collaborators"
+msgstr[0] "%(counter)s współpracownik"
+msgstr[1] "Współpracownicy %(counter)s"
+msgstr[2] "Współpracownicy %(counter)s"
+
+msgid "All Types"
+msgstr "Wszystkie typy"
+
+msgid "Search in collection..."
+msgstr "Szukaj w kolekcji..."
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "No items in this list yet"
+msgstr "Na tej liście nie ma jeszcze żadnych pozycji"
+
+msgid "Start adding your favorite media to build your collection"
+msgstr "Zacznij dodawać swoje ulubione multimedia, aby stworzyć kolekcję"
+
+msgid "Browse Media"
+msgstr "Przeglądaj multimedia"
+
+msgid "Account Connections"
+msgstr "Połączenia konta"
+
+msgid ""
+"You can sign in to your account using any of the following third-party "
+"accounts"
+msgstr ""
+"Możesz zalogować się na swoje konto za pomocą dowolnego z poniższych kont "
+"zewnętrznych"
+
+msgid "Remove Selected"
+msgstr "Usuń wybrane"
+
+msgid "You currently have no third-party accounts connected to this account."
+msgstr ""
+"Obecnie nie masz żadnych kont stron trzecich połączonych z tym kontem."
+
+msgid "Add a Third-Party Account"
+msgstr "Powiąż konto osoby trzeciej"
+
+msgid "About"
+msgstr "Informacje o"
+
+msgid "About Yamtrack"
+msgstr "O Yamtrack"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid ""
+"Yamtrack is an open-source media tracker that helps you organize and track "
+"your media."
+msgstr ""
+"Yamtrack to tracker multimediów typu open source, który pomaga organizować "
+"i śledzić multimedia."
+
+msgid "Source Code"
+msgstr "Kod źródłowy"
+
+msgid "Documentation"
+msgstr "Dokumentacja"
+
+msgid "Bug Reports"
+msgstr "Raporty o błędach"
+
+msgid "License"
+msgstr "Licencja"
+
+msgid "Yamtrack is licensed under the"
+msgstr "Yamtrack jest licencjonowany na podstawie"
+
+msgid "Attribution"
+msgstr "Autorstwo"
+
+msgid "Movie and TV streaming providers from"
+msgstr "Dostawcy usług streamingu filmów i programów telewizyjnych z:"
+
+msgid "JustWatch"
+msgstr "JustWatch"
+
+msgid "Version"
+msgstr "Wersja"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Profile Information"
+msgstr "Informacje o profilu"
+
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+msgid "Profile visibility"
+msgstr "Widoczność profilu"
+
+msgid "Private profile"
+msgstr "Profil prywatny"
+
+msgid "Hide your profile and media lists from anonymous visitors."
+msgstr ""
+"Ukryj swój profil i listy multimediów przed anonimowymi odwiedzającymi."
+
+msgid "Save Changes"
+msgstr "Zapisz zmiany"
+
+msgid "Change Password"
+msgstr "Zmiana hasła"
+
+msgid "Current Password"
+msgstr "Bieżące hasło"
+
+msgid "New Password"
+msgstr "Nowe hasło"
+
+msgid "Confirm New Password"
+msgstr "Potwierdź nowe hasło"
+
+msgid "Update Password"
+msgstr "Aktualizujte heslo"
+
+msgid "Third-Party Connections"
+msgstr "Połączenia ze stronami trzecimi"
+
+msgid "Manage your connected third-party accounts for easier sign-in."
+msgstr ""
+"Zarządzaj połączonymi kontami stron trzecich, aby ułatwić sobie logowanie."
+
+msgid "Manage Account Connections"
+msgstr "Zarządzaj połączeniami kont"
+
+msgid "Advanced"
+msgstr "Zaawansowane"
+
+msgid "Clear Search Cache"
+msgstr "Wyczyść pamięć podręczną wyszukiwania"
+
+msgid ""
+"Yamtrack stores your search results in a cache to speed up performance and "
+"reduce API calls."
+msgstr ""
+"Yamtrack przechowuje wyniki wyszukiwania w pamięci podręcznej, aby "
+"przyspieszyć działanie i zmniejszyć liczbę wywołań interfejsu API."
+
+msgid "Normally, these cached results expire automatically after 24 hours."
+msgstr ""
+"Zazwyczaj takie wyniki zapisane w pamięci podręcznej wygasają automatycznie "
+"po 24 godzinach."
+
+msgid ""
+"If your search results appear outdated, you can clear the cache manually."
+msgstr ""
+"Jeśli wyniki wyszukiwania wydają się nieaktualne, możesz ręcznie wyczyścić "
+"pamięć podręczną."
+
+msgid "Your next search may be slightly slower as fresh data is retrieved."
+msgstr ""
+"Twoje następne wyszukiwanie może być nieco wolniejsze, ponieważ pobierane są"
+" nowe dane."
+
+msgid "Configure your account and preferences"
+msgstr "Skonfiguruj swoje konto i preferencje"
+
+msgid "Preferences"
+msgstr "Preferencje"
+
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+msgid "Integrations"
+msgstr "Integracje"
+
+msgid "Import Data"
+msgstr "Importuj dane"
+
+msgid "Export Data"
+msgstr "Eksportowanie danych"
+
+msgid "Currently Excluded"
+msgstr "Obecnie wykluczone"
+
+msgid "No media items excluded yet"
+msgstr "Nie wykluczono jeszcze żadnych elementów multimedialnych"
+
+msgid "Exclude"
+msgstr "Wyklucz"
+
+msgid "No matching items found"
+msgstr "Nie znaleziono pasujących pozycji"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "Back up your data or export it for use with other services."
+msgstr ""
+"Utwórz kopię zapasową swoich danych lub wyeksportuj je, aby móc korzystać "
+"z nich w innych usługach."
+
+msgid "Your export will include all your media items."
+msgstr "Eksport będzie obejmował wszystkie Twoje multimedia."
+
+msgid "Export as CSV"
+msgstr "Eksportuj jako CSV"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Hide failed items"
+msgstr "Nieprawidłowych elementów"
+
+msgid "Show failed items"
+msgstr "Nieprawidłowych elementów"
+
+msgid "Hide traceback"
+msgstr "Ukryj śledzenie stosu"
+
+msgid "Show traceback"
+msgstr "Pokaż śledzenie stosu"
+
+msgid "Import from YamTrack backup"
+msgstr "Importuj z kopii zapasowej YamTrack"
+
+msgid "Import games"
+msgstr "Import gier"
+
+msgid "Import movies and TV shows from your ratings"
+msgstr "Importuj filmy i seriali na podstawie Twoich ocen"
+
+msgid "Import from GoodReads backup"
+msgstr "Importuj z kopii zapasowej GoodReads"
+
+msgid "Import TV shows and movies"
+msgstr "Importuj seriale i filmy"
+
+msgid "File uploads are not available for periodic imports"
+msgstr "Przesyłanie plików nie jest dostępne w przypadku importów okresowych"
+
+msgid "Import Settings"
+msgstr "Ustawienia importu"
+
+msgid "Configure your import preferences."
+msgstr "Skonfiguruj preferencje importowania."
+
+msgid "Import Frequency"
+msgstr "Częstotliwość importu"
+
+msgid "One Time Import"
+msgstr "Import Jednorazowy"
+
+msgid "Every Day"
+msgstr "Codziennie"
+
+msgid "Every 2 Days"
+msgstr "Co 2 dni"
+
+msgid "Import Time"
+msgstr "Czas importu"
+
+msgid "Import Mode"
+msgstr "Tryb importowania"
+
+msgid "Only Sync New Items"
+msgstr "Tylko nowe produkty"
+
+msgid "Sync New Items and Overwrite Existing"
+msgstr "Synchronizuj nowe elementy i zastąp istniejące"
+
+msgid "Import Sources"
+msgstr "Źródła importu EPG"
+
+msgid "import configuration guide"
+msgstr "przewodnik po konfiguracji importu"
+
+msgid ""
+"Some of these require additional configuration, check the "
+"%(import_guide_link)s."
+msgstr ""
+"Niektóre z nich wymagają dodatkowej konfiguracji. Sprawdź "
+"%(import_guide_link)s."
+
+msgid "Import method"
+msgstr "Sposób importowania podatków"
+
+msgid "Public"
+msgstr "Publiczny dostęp"
+
+msgid "Private (requires authentication)"
+msgstr "Prywatne (wymagana autoryzacja)"
+
+msgid "Export (requires ZIP file)"
+msgstr "Eksportuj (wymagany plik ZIP)"
+
+msgid "Public Trakt username"
+msgstr "Publiczna nazwa użytkownika Trakt"
+
+msgid "Connect with Trakt & Import"
+msgstr "Połącz się z Trakt i zaimportuj"
+
+msgid "Select ZIP File"
+msgstr "Wybierz plik ZIP"
+
+msgid "Import TV shows, movies and anime"
+msgstr "Importuj seriale, filmy i anime"
+
+msgid "Connect with Simkl & Import"
+msgstr "Połącz się z Simkl i zaimportuj"
+
+msgid "Import anime and manga"
+msgstr "Importuj anime i mangę"
+
+msgid "MAL username"
+msgstr "Nazwa użytkownika MAL"
+
+msgid "Import private profile (requires authentication)"
+msgstr "Importuj profil prywatny (wymagana autoryzacja)"
+
+msgid "Public AniList username"
+msgstr "Publiczna nazwa użytkownika AniList"
+
+msgid "Connect with AniList & Import"
+msgstr "Połącz się z AniList i zaimportuj"
+
+msgid "Kitsu user ID"
+msgstr "Identyfikator użytkownika Kitsu"
+
+msgid "Find it on your Kitsu profile URL:"
+msgstr "Znajdziesz go w adresie URL swojego profilu Kitsu:"
+
+msgid "View CSV format documentation"
+msgstr "Wyświetl dokumentację w formacie CSV"
+
+msgid "Select CSV File"
+msgstr "Wybierz plik CSV"
+
+msgid "Import games from your Steam library"
+msgstr "Importuj gry z biblioteki Steam"
+
+msgid "Steam 64-bit ID"
+msgstr "64-bitowe ID Steam"
+
+msgid "Find it on your Steam account details page under your username."
+msgstr ""
+"Znajdziesz je na stronie szczegółów konta Steam pod nazwą użytkownika."
+
+msgid ""
+"Your profile must be public if the API key you are using is not linked to "
+"the steamid you are requesting."
+msgstr ""
+"Twój profil musi być publiczny, jeśli klucz API, którego używasz, nie jest "
+"powiązany ze steamid, o który prosisz."
+
+msgid "Active Periodic Imports"
+msgstr "Aktywne importy okresowe"
+
+msgid ""
+"Automated imports that run on a schedule. These will continue to sync your "
+"media until disabled."
+msgstr ""
+"Zautomatyzowane importy uruchamiane według harmonogramu. Synchronizują "
+"media, dopóki ich nie wyłączysz."
+
+msgid "Mode"
+msgstr "Tryb"
+
+msgid "Last Import"
+msgstr "Ostatni import"
+
+msgid "Next Import"
+msgstr "Następny import"
+
+msgid "No periodic imports configured"
+msgstr "Brak skonfigurowanych importów okresowych"
+
+msgid "Set up an import with a daily or 2-day frequency to see it here"
+msgstr ""
+"Ustaw import z częstotliwością codzienną lub co 2 dni, aby zobaczyć go tutaj"
+
+msgid "Import History"
+msgstr "Historia importów"
+
+msgid "Showing import activity from the last 7 days."
+msgstr "Aktywność importów z ostatnich 7 dni."
+
+msgid "Failed"
+msgstr "Niepowodzenie"
+
+msgid "Pending"
+msgstr "Oczekuje"
+
+msgid "No imports in the last 7 days"
+msgstr "Brak importów w ostatnich 7 dniach"
+
+msgid "Import your media from any source to see the history here"
+msgstr "Zaimportuj media z dowolnego źródła, aby zobaczyć tu historię"
+
+msgid "Token"
+msgstr "Token"
+
+msgid ""
+"This token is used to authenticate webhook requests from your media servers."
+msgstr ""
+"Ten token uwierzytelnia żądania webhooków z twoich serwerów multimediów."
+
+msgid "Copy"
+msgstr "Kopiuj"
+
+msgid "Regenerating will invalidate the previous token"
+msgstr "Ponowne wygenerowanie unieważni poprzedni token"
+
+msgid "Regenerate"
+msgstr "Wygeneruj ponownie"
+
+msgid "Media Servers"
+msgstr "Serwery multimediów"
+
+msgid ""
+"Connect your media servers to automatically track your watching progress."
+msgstr ""
+"Połącz serwery multimediów, aby automatycznie śledzić postęp oglądania."
+
+msgid "Integration services"
+msgstr "Usługi integracji"
+
+msgid "Jellyfin"
+msgstr "Jellyfin"
+
+msgid "Plex"
+msgstr "Plex"
+
+msgid "Emby"
+msgstr "Emby"
+
+msgid "Connect Jellyfin to automatically track your watching progress."
+msgstr "Połącz Jellyfin, aby automatycznie śledzić postęp oglądania."
+
+msgid "Webhook Events"
+msgstr "Zdarzenia webhooków"
+
+msgid ""
+"Play and Stop events are always processed. Enable these to sync manual "
+"watched changes from the unofficial Webhooks plugin."
+msgstr ""
+"Zdarzenia Play i Stop są zawsze przetwarzane. Włącz te opcje, aby "
+"synchronizować ręczne oznaczenia obejrzanych z nieoficjalnego pluginu "
+"Webhooks."
+
+msgid "Process MarkPlayed events"
+msgstr "Przetwarzaj zdarzenia MarkPlayed"
+
+msgid "Mark media as watched when it is manually marked played in Jellyfin."
+msgstr ""
+"Oznaczaj media jako obejrzane, gdy zostaną ręcznie oznaczone jako odtworzone"
+" w Jellyfin."
+
+msgid "Process MarkUnplayed events"
+msgstr "Przetwarzaj zdarzenia MarkUnplayed"
+
+msgid ""
+"Remove watched progress when it is manually marked unplayed in Jellyfin. "
+"This event can delete media from Yamtrack."
+msgstr ""
+"Usuwaj postęp oglądania, gdy medium zostanie ręcznie oznaczone jako "
+"nieodtworzone w Jellyfin. To zdarzenie może usunąć media z Yamtracka."
+
+msgid "Official Webhook Plugin"
+msgstr "Oficjalny plugin Webhook"
+
+msgid "You will need to have TMDB and TVDB as metadata providers in Jellyfin."
+msgstr ""
+"W Jellyfin musisz mieć skonfigurowane TMDB i TVDB jako dostawców metadanych."
+
+msgid ""
+"Install the Webhook plugin from the 'Jellyfin Stable' repo via your server's"
+" Plugin Catalog."
+msgstr ""
+"Zainstaluj plugin Webhook z repozytorium 'Jellyfin Stable' przez Katalog "
+"pluginów serwera."
+
+msgid "Restart your server, then configure the plugin:"
+msgstr "Zrestartuj serwer, a następnie skonfiguruj plugin:"
+
+msgid "Click on the \"Add Generic Destination\" button to create a new webhook."
+msgstr "Kliknij przycisk \"Add Generic Destination\", aby utworzyć nowy webhook."
+
+msgid "Name: Yamtrack"
+msgstr "Nazwa: Yamtrack"
+
+msgid "Notification Type: Playback Start and Playback Stop"
+msgstr "Typ powiadomienia: Playback Start and Playback Stop"
+
+msgid "User Filter: Your Jellyfin User"
+msgstr "Filtr użytkownika: twój użytkownik Jellyfin"
+
+msgid "Finally, under the \"Template\" section, paste the following code."
+msgstr "Na koniec w sekcji \"Template\" wklej poniższy kod."
+
+msgid "Unofficial Webhooks Plugin"
+msgstr "Nieoficjalny plugin Webhooks"
+
+msgid "link"
+msgstr "link"
+
+msgid ""
+"Add this repository %(repository_link)s to your \"Plugins Catalog\" in "
+"Jellyfin settings."
+msgstr ""
+"Dodaj to repozytorium %(repository_link)s do \"Plugins Catalog\" w "
+"ustawieniach Jellyfin."
+
+msgid "Unofficial Webhooks plugin"
+msgstr "Nieoficjalny plugin Webhooks"
+
+msgid "From your \"Plugins Catalog\", install the %(plugin_link)s."
+msgstr "W \"Plugins Catalog\" zainstaluj %(plugin_link)s."
+
+msgid "Payload format:"
+msgstr "Format danych:"
+
+msgid "Listen to events only for:"
+msgstr "Nasłuchuj zdarzeń tylko dla:"
+
+msgid "Your Jellyfin User"
+msgstr "twój użytkownik Jellyfin"
+
+msgid "Events:"
+msgstr "Zdarzenia:"
+
+msgid "Connect Plex to automatically track your watching progress."
+msgstr "Połącz Plex, aby automatycznie śledzić postęp oglądania."
+
+msgid "Plex Usernames"
+msgstr "Nazwy użytkowników Plex"
+
+msgid ""
+"This username (or several, comma separated) will be used to filter which "
+"events are sent to your webhook."
+msgstr ""
+"Ta nazwa użytkownika (lub kilka, oddzielone przecinkiem) posłuży do "
+"filtrowania zdarzeń wysyłanych do twojego webhooka."
+
+msgid "Setup Instructions"
+msgstr "Instrukcja konfiguracji"
+
+msgid "You will need to have a PlexPass in order to have webhooks enabled"
+msgstr "Aby korzystać z webhooków, musisz mieć PlexPass"
+
+msgid "Go to Settings > Server > Network and enable Webhooks"
+msgstr "Przejdź do Settings > Server > Network i włącz Webhooks"
+
+msgid "Webhooks"
+msgstr "Webhooki"
+
+msgid "In Plex settings, go to %(plex_webhook_link)s."
+msgstr "W ustawieniach Plex przejdź do %(plex_webhook_link)s."
+
+msgid ""
+"In the Webhooks section, click on \"Add Webhook\" and enter the following "
+"URL:"
+msgstr "W sekcji Webhooks kliknij \"Add Webhook\" i wpisz poniższy adres URL:"
+
+msgid "Connect Emby to automatically track your watching progress."
+msgstr "Połącz Emby, aby automatycznie śledzić postęp oglądania."
+
+msgid "In Emby, go to Settings > Notifications"
+msgstr "W Emby przejdź do Settings > Notifications"
+
+msgid "In the Notifications section, click on \"Add Notification\""
+msgstr "W sekcji Notifications kliknij \"Add Notification\""
+
+msgid "In the Notification settings:"
+msgstr "W ustawieniach powiadomienia:"
+
+msgid "Request content type:"
+msgstr "Typ zawartości żądania:"
+
+msgid "Limit user events to:"
+msgstr "Ogranicz zdarzenia użytkownika do:"
+
+msgid "Your Emby User"
+msgstr "twój użytkownik Emby"
+
+msgid "\"Limit library events to\" and \"Limit devices events to\" are optional"
+msgstr "\"Limit library events to\" i \"Limit devices events to\" są opcjonalne"
+
+msgid "Configure how you want to receive notifications about your media."
+msgstr "Skonfiguruj, jak chcesz otrzymywać powiadomienia o swoich mediach."
+
+msgid "Apprise URLs"
+msgstr "Adresy URL Apprise"
+
+msgid "Apprise"
+msgstr "Apprise"
+
+msgid "many platforms"
+msgstr "wiele platform"
+
+msgid ""
+"%(apprise_link)s is a notification service that supports %(platforms_link)s "
+"including:"
+msgstr ""
+"%(apprise_link)s to usługa powiadomień obsługująca %(platforms_link)s, w "
+"tym:"
+
+msgid "Discord"
+msgstr "Discord"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Slack"
+msgstr "Slack"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Pushover"
+msgstr "Pushover"
+
+msgid "ntfy"
+msgstr "ntfy"
+
+msgid "And many more..."
+msgstr "I wiele innych..."
+
+msgid "Enter one URL per line. Example: %(webhook_example)s"
+msgstr "Wpisz jeden adres URL na linię. Przykład: %(webhook_example)s"
+
+msgid ""
+"Enter each Apprise URL on a separate line to send notifications to multiple "
+"services."
+msgstr ""
+"Wpisz każdy adres Apprise w osobnej linii, aby wysyłać powiadomienia do "
+"wielu usług."
+
+msgid "Notification Settings"
+msgstr "Ustawienia powiadomień"
+
+msgid "Enable Daily Digest"
+msgstr "Włącz dzienny skrót"
+
+msgid ""
+"Receive a single notification each day with all media scheduled to release "
+"that day"
+msgstr ""
+"Otrzymuj codziennie jedno powiadomienie z mediami zaplanowanymi na ten dzień"
+
+msgid "Receive notifications for recently released media"
+msgstr "Otrzymuj powiadomienia o niedawno wydanych mediach"
+
+msgid "Get notified when new episodes, chapters, or other media are released"
+msgstr ""
+"Otrzymuj powiadomienia, gdy pojawią się nowe odcinki, rozdziały lub inne "
+"media"
+
+msgid "Test Notifications"
+msgstr "Testuj powiadomienia"
+
+msgid "Save Settings"
+msgstr "Zapisz ustawienia"
+
+msgid "Excluded Media Items"
+msgstr "Wykluczone media"
+
+msgid "Exclude specific media items from notifications:"
+msgstr "Wyklucz konkretne media z powiadomień:"
+
+msgid "Search for media to exclude..."
+msgstr "Szukaj mediów do wykluczenia..."
+
+msgid "Customize the look and behavior of the application."
+msgstr "Dostosuj wygląd i działanie aplikacji."
+
+msgid "Hide Hover Overlay on Touch Devices"
+msgstr "Ukryj nakładkę po najechaniu na urządzeniach dotykowych"
+
+msgid ""
+"Hide the media card hover overlay with action buttons on touch devices for a"
+" cleaner mobile experience. On desktop, the overlay will still appear when "
+"you hover your mouse over media cards."
+msgstr ""
+"Ukryj nakładkę z przyciskami akcji na kartach mediów na urządzeniach "
+"dotykowych, dla czystszego widoku na telefonie. Na komputerze nakładka nadal"
+" pojawi się po najechaniu myszą."
+
+msgid "Obfuscate Unseen Episodes"
+msgstr "Zasłaniaj nieobejrzane odcinki"
+
+msgid "When enabled, unseen episode images and descriptions will be blurred."
+msgstr "Po włączeniu obrazy i opisy nieobejrzanych odcinków będą rozmyte."
+
+msgid "Bulk Completion Date"
+msgstr "Data zbiorczego ukończenia"
+
+msgid ""
+"When marking a TV show or season as completed, its episodes will be marked "
+"as completed with this date."
+msgstr ""
+"Gdy oznaczysz serial lub sezon jako ukończony, jego odcinki zostaną "
+"oznaczone jako ukończone z tą datą."
+
+msgid "Show progress bar on media items"
+msgstr "Pokazuj pasek postępu na mediach"
+
+msgid ""
+"Display a progress bar on media items. Items which don't have max progress "
+"will be using a dotted line."
+msgstr ""
+"Pokazuj pasek postępu na mediach. Media bez maksymalnego postępu będą miały "
+"kropkowaną linię."
+
+msgid "Hide completed media in recommendations"
+msgstr "Ukryj ukończone media w rekomendacjach"
+
+msgid ""
+"Hide media you've already completed from the recommendations section on "
+"detail pages."
+msgstr ""
+"Ukryj media już ukończone w sekcji rekomendacji na stronach szczegółów."
+
+msgid "Hide zero ratings"
+msgstr "Ukryj zerowe oceny"
+
+msgid "Hide the rating badge from media cards when the rating is zero."
+msgstr "Ukryj plakietkę oceny na kartach mediów, gdy ocena wynosi zero."
+
+msgid "Date Format"
+msgstr "Format daty"
+
+msgid "Choose how dates are displayed throughout the application."
+msgstr "Wybierz, jak daty są wyświetlane w całej aplikacji."
+
+msgid "Time Format"
+msgstr "Format czasu"
+
+msgid "Choose between 12-hour or 24-hour clock display."
+msgstr "Wybierz między 12- a 24-godzinnym formatem czasu."
+
+msgid "Week Start Day"
+msgstr "Pierwszy dzień tygodnia"
+
+msgid "Choose which day the week starts on for calendars and statistics."
+msgstr ""
+"Wybierz, od którego dnia zaczyna się tydzień w kalendarzu i statystykach."
+
+msgid "Watch Provider Region"
+msgstr "Region dostawców oglądania"
+
+msgid ""
+"Choose the region to show watch providers for. Setting this to disabled will"
+" hide the box from the media page."
+msgstr ""
+"Wybierz region, dla którego pokazywać dostawców oglądania. Ustawienie "
+"wyłączone ukryje ten blok na stronie mediów."
+
+msgid "Language"
+msgstr "Język"
+
+msgid "Select your preferred language for the application interface."
+msgstr "Wybierz preferowany język interfejsu aplikacji."
+
+msgid "Show adult titles"
+msgstr "Pokazuj treści dla dorosłych"
+
+msgid ""
+"Show adult titles in searches. Depends on them being enabled by the server."
+msgstr ""
+"Pokazuj treści dla dorosłych w wyszukiwaniu. Zależy od tego, czy serwer je "
+"włączył."
+
+msgid "Media Types"
+msgstr "Typy mediów"
+
+msgid ""
+"Control which media types are visible throughout the app (sidebar, search, "
+"calendar, notifications)."
+msgstr ""
+"Kontroluj, które typy mediów są widoczne w aplikacji (menu boczne, "
+"wyszukiwanie, kalendarz, powiadomienia)."
+
+msgid "Save Preferences"
+msgstr "Zapisz preferencje"
+
+msgid "Enter your username"
+msgstr "Wpisz nazwę użytkownika"
+
+msgid "Enter your password"
+msgstr "Wpisz hasło"
+
+msgid "Confirm Password"
+msgstr "Potwierdź hasło"
+
+msgid "Confirm your password"
+msgstr "Potwierdź hasło"
+
+msgid "Changing the username is not allowed for the demo account."
+msgstr "Zmiana nazwy użytkownika nie jest dozwolona dla konta demo."
+
+msgid "Changing the password is not allowed for the demo account."
+msgstr "Zmiana hasła nie jest dozwolona dla konta demo."
+
+msgid "'%(url)s' is not a valid Apprise URL."
+msgstr "'%(url)s' nie jest poprawnym adresem URL Apprise."
+
+msgid "Unexpected error occurred while processing the task."
+msgstr "Wystąpił nieoczekiwany błąd podczas przetwarzania zadania."
+
+msgid "This task is currently running."
+msgstr "To zadanie jest obecnie uruchomione."
+
+msgid "This task has been queued and is waiting to run."
+msgstr "To zadanie zostało zakolejkowane i czeka na uruchomienie."
+
+msgid "Only New Items"
+msgstr "Tylko nowe pozycje"
+
+msgid "Overwrite Existing"
+msgstr "Nadpisz istniejące"
+
+msgid "Every 2 days"
+msgstr "Co 2 dni"
+
+msgid "Cron: %(expr)s"
+msgstr "Cron: %(expr)s"
+
+msgid "Upcoming"
+msgstr "Nadchodzące"
+
+msgid "Recent"
+msgstr "Ostatnie"
+
+msgid "Completion"
+msgstr "Ukończenie"
+
+msgid "Episodes Left"
+msgstr "Pozostałe odcinki"
+
+msgid "Rating"
+msgstr "Ocena"
+
+msgid "Grid"
+msgstr "Siatka"
+
+msgid "Table"
+msgstr "Tabela"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Current Date"
+msgstr "Bieżąca data"
+
+msgid "Release Date"
+msgstr "Data wydania"
+
+msgid "No Date"
+msgstr "Bez daty"
+
+msgid "2026-01-18 (ISO)"
+msgstr "2026-01-18 (ISO)"
+
+msgid "18/01/2026 (EU)"
+msgstr "18/01/2026 (EU)"
+
+msgid "01/18/2026 (US)"
+msgstr "01/18/2026 (US)"
+
+msgid "Jan 18, 2026"
+msgstr "18 sty 2026"
+
+msgid "18 Jan, 2026"
+msgstr "18 sty 2026"
+
+msgid "14:30 (24-hour)"
+msgstr "14:30 (24-godzinny)"
+
+msgid "2:30 PM (12-hour)"
+msgstr "2:30 PM (12-godzinny)"
+
+msgid "Monday"
+msgstr "Poniedziałek"
+
+msgid "Sunday"
+msgstr "Niedziela"
+
+msgid "Toggle profile visibility to anonymous users"
+msgstr "Przełącz widoczność profilu dla anonimowych użytkowników"
+
+msgid "Hide unreleased media from the home page"
+msgstr "Ukryj niewydane media na stronie głównej"
+
+msgid "Hide hover overlay on touch devices"
+msgstr "Ukryj nakładkę po najechaniu na urządzeniach dotykowych"
+
+msgid "Blur unseen episode images and descriptions"
+msgstr "Rozmyj obrazy i opisy nieobejrzanych odcinków"
+
+msgid "Date to use when bulk-marking media as completed"
+msgstr "Data używana przy zbiorczym oznaczaniu mediów jako ukończone"
+
+msgid "Preferred date display format"
+msgstr "Preferowany format wyświetlania daty"
+
+msgid "Preferred time display format"
+msgstr "Preferowany format wyświetlania czasu"
+
+msgid "First day of the week"
+msgstr "Pierwszy dzień tygodnia"
+
+msgid "Preferred interface language"
+msgstr "Preferowany język interfejsu"
+
+msgid "Show progress bar"
+msgstr "Pokazuj pasek postępu"
+
+msgid "Hide zero ratings from media cards"
+msgstr "Ukryj zerowe oceny na kartach mediów"
+
+msgid "Show adult titles in search results"
+msgstr "Pokazuj treści dla dorosłych w wynikach wyszukiwania"
+
+msgid "Region to show watch providers for"
+msgstr "Region dostawców oglądania"
+
+msgid "Apprise URLs for notifications"
+msgstr "Adresy URL Apprise do powiadomień"
+
+msgid "Items excluded from notifications"
+msgstr "Media wykluczone z powiadomień"
+
+msgid "Receive a daily digest of upcoming releases"
+msgstr "Otrzymuj dzienny skrót nadchodzących premier"
+
+msgid "Token for external integrations"
+msgstr "Token do integracji zewnętrznych"
+
+msgid "Comma-separated list of Plex usernames for webhook matching"
+msgstr ""
+"Rozdzielana przecinkami lista nazw użytkowników Plex do dopasowywania "
+"webhooków"
+
+msgid "Process Jellyfin MarkPlayed webhook events"
+msgstr "Przetwarzaj zdarzenia MarkPlayed z Jellyfin"
+
+msgid "Process Jellyfin MarkUnplayed webhook events"
+msgstr "Przetwarzaj zdarzenia MarkUnplayed z Jellyfin"
+
+msgid "Settings updated."
+msgstr "Ustawienia zaktualizowane."
+
+msgid "Your profile has been updated!"
+msgstr "Twój profil został zaktualizowany!"
+
+msgid "Your password has been updated!"
+msgstr "Twoje hasło zostało zaktualizowane!"
+
+msgid "Notification settings updated successfully!"
+msgstr "Ustawienia powiadomień zaktualizowane!"
+
+msgid "No notification URLs configured."
+msgstr "Brak skonfigurowanych adresów powiadomień."
+
+msgid "YamTrack Test Notification"
+msgstr "Testowe powiadomienie YamTrack"
+
+msgid ""
+"This is a test notification from YamTrack. If you're seeing this, your "
+"notifications are working correctly!"
+msgstr ""
+"To testowe powiadomienie z YamTrack. Jeśli je widzisz, powiadomienia "
+"działają poprawnie!"
+
+msgid "Test notification sent successfully!"
+msgstr "Testowe powiadomienie wysłane!"
+
+msgid "Failed to send test notification."
+msgstr "Nie udało się wysłać testowego powiadomienia."
+
+msgid "This section is view-only for demo accounts."
+msgstr "Ta sekcja jest tylko do podglądu dla kont demo."
+
+msgid "Import schedule deleted."
+msgstr "Harmonogram importu usunięty."
+
+msgid "Import schedule not found."
+msgstr "Nie znaleziono harmonogramu importu."
+
+msgid "Token regenerated successfully."
+msgstr "Token wygenerowany ponownie."
+
+msgid "Plex usernames updated successfully"
+msgstr "Nazwy użytkowników Plex zaktualizowane"
+
+msgid "Jellyfin webhook settings updated successfully"
+msgstr "Ustawienia webhooków Jellyfin zaktualizowane"
+
+msgid "Successfully cleared %(count)d search entry"
+msgid_plural "Successfully cleared %(count)d search entries"
+msgstr[0] "Usunięto %(count)d wpis wyszukiwania"
+msgstr[1] "Usunięto %(count)d wpisów wyszukiwania"
+msgstr[2] "Usunięto %(count)d wpisów wyszukiwania"
