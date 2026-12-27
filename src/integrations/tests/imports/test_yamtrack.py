@@ -185,11 +185,71 @@ class ImportYamtrackPartials(TestCase):
     """Test importing yamtrack media with no ID."""
 
     def setUp(self):
-        """Create user for the tests."""
+        """Create user for the tests and keep the searches offline."""
         self.credentials = {"username": "test", "password": "12345"}
         self.user = get_user_model().objects.create_user(**self.credentials)
+        patcher = patch(
+            "integrations.imports.yamtrack.services.search",
+            side_effect=self._fake_search,
+        )
+        self.addCleanup(patcher.stop)
+        patcher.start()
+        metadata = patch(
+            "integrations.imports.yamtrack.services.get_media_metadata",
+            side_effect=self._fake_metadata,
+        )
+        self.addCleanup(metadata.stop)
+        metadata.start()
         with Path(mock_path / "import_yamtrack_partials.csv").open("rb") as file:
             self.import_results = yamtrack.importer(file, self.user, "new")
+
+    @staticmethod
+    def _fake_metadata(media_type, *_args, **_kwargs):
+        """Return metadata for a row without asking the provider."""
+        title = "Warlock" if media_type == "book" else "Friends"
+        if media_type == "movie":
+            title = "Perfect Blue"
+        return {
+            "title": title,
+            "image": "https://example.com/media.jpg",
+            "episodes": [],
+        }
+
+    @staticmethod
+    def _fake_search(_media_type, query, *_args, **_kwargs):
+        """Return a search result for a row without asking the provider."""
+        if query == "Perfect Blue":
+            return {
+                "results": [
+                    {
+                        "title": "Perfect Blue",
+                        "source": "tmdb",
+                        "media_id": "10494",
+                        "image": "https://example.com/perfect-blue.jpg",
+                    },
+                ],
+            }
+        if query == "Friends":
+            return {
+                "results": [
+                    {
+                        "title": "Friends",
+                        "source": "tmdb",
+                        "media_id": "1668",
+                        "image": "https://example.com/friends.jpg",
+                    },
+                ],
+            }
+        return {
+            "results": [
+                {
+                    "title": "Warlock",
+                    "source": "hardcover",
+                    "media_id": f"hc-{query}",
+                    "image": "https://example.com/warlock.jpg",
+                },
+            ],
+        }
 
     def test_import_counts(self):
         """Test basic counts of imported media."""
