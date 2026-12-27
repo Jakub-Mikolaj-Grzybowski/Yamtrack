@@ -83,7 +83,7 @@
     <div class="p-3">
       <a href="{% if media.display_season %}{{ media.display_season.item|media_url }}{% else %}{{ media.item|media_url }}{% endif %}"
          class="line-clamp-1 text-center text-sm font-semibold text-white transition duration-300 {% if home_status == Status.PLANNING.value %}hover:text-sky-400{% else %}hover:text-indigo-400{% endif %}"
-         title="{{ media }}">{{ media }}</a>
+         title="{{ media }}">{{ media }}{% if media.display_season %} · S{{ media.display_season.item.season_number }}{% endif %}</a>
     </div>
 
     {% if home_status == Status.PLANNING.value %}

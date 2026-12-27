@@ -1208,6 +1208,9 @@ class TV(Media):
         untracked = self._next_untracked_season(seasons)
         if untracked is not None:
             return untracked
+        if seasons and seasons[-1].status == Status.COMPLETED.value:
+            # A finished show reports its own totals, not its last season
+            return None
         return seasons[-1] if seasons else None
 
     def _next_untracked_season(self, seasons):

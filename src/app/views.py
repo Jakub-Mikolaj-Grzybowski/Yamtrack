@@ -346,6 +346,20 @@ def media_details(request, source, media_type, media_id, title):  # noqa: ARG001
     )
     current_instance = user_medias[0] if user_medias else None
 
+    # A show completed before its seasons existed still gets them filled in
+    if (
+        media_type == MediaTypes.TV.value
+        and current_instance is not None
+        and current_instance.status == Status.COMPLETED.value
+        and not current_instance.seasons.exists()
+    ):
+        try:
+            current_instance._completed()
+        except Exception:  # noqa: BLE001
+            logger.warning("Could not fill in the seasons of %s", current_instance)
+        else:
+            current_instance.refresh_from_db()
+
     # Enrich related items with user tracking data
     if media_metadata.get("related"):
         for section_name, related_items in media_metadata["related"].items():
