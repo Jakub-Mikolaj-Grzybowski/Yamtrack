@@ -1570,7 +1570,7 @@ msgid "Media Type"
 msgstr "Typ mediów"
 
 msgid "Title"
-msgstr "Tytuł (Pan/Pani)"
+msgstr "Tytuł"
 
 msgid "Enter title"
 msgstr "Wpisz tytuł"
@@ -1594,10 +1594,10 @@ msgid "Enter image URL"
 msgstr "Wprowadź adres URL obrazu"
 
 msgid "Start Date"
-msgstr "Data początkowa"
+msgstr "Data rozpoczęcia"
 
 msgid "End Date"
-msgstr "Data końcowa"
+msgstr "Data zakończenia"
 
 msgid "Create Entry"
 msgstr "Utwórz nowy wpis"
