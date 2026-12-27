@@ -256,12 +256,16 @@ class MediaForm(forms.ModelForm):
             "score": _("Score"),
             "progress": _("Progress"),
             "status": _("Status"),
+            "start_date": _("Start date"),
+            "end_date": _("End date"),
             "notes": _("Notes"),
         }
         fields = [
             "score",
             "progress",
             "status",
+            "start_date",
+            "end_date",
             "notes",
         ]
         widgets = {
@@ -269,10 +273,28 @@ class MediaForm(forms.ModelForm):
                 attrs={"min": 0, "max": 10, "step": 0.1, "placeholder": "0-10"},
             ),
             "progress": forms.NumberInput(attrs={"min": 0}),
+            "start_date": forms.DateTimeInput(attrs={"type": "datetime-local"})
+            if settings.TRACK_TIME
+            else forms.DateInput(attrs={"type": "date"}),
+            "end_date": forms.DateTimeInput(attrs={"type": "datetime-local"})
+            if settings.TRACK_TIME
+            else forms.DateInput(attrs={"type": "date"}),
             "notes": forms.Textarea(
                 attrs={"placeholder": _("Add any notes or comments..."), "rows": "5"},
             ),
         }
+
+    def clean(self):
+        """Validate that the end date is not before the start date."""
+        cleaned_data = super().clean()
+        start_date = cleaned_data.get("start_date")
+        end_date = cleaned_data.get("end_date")
+        if start_date and end_date and start_date > end_date:
+            self.add_error(
+                "end_date",
+                gettext("End date cannot be before start date."),
+            )
+        return cleaned_data
 
 
 class MangaForm(MediaForm):
@@ -309,6 +331,8 @@ class MovieForm(MediaForm):
         fields = [
             "score",
             "status",
+            "start_date",
+            "end_date",
             "notes",
         ]
 

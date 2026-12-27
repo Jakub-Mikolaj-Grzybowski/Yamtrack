@@ -493,20 +493,6 @@ def bulk_create_media(bulk_media_list, user):
             default_user=user,
         )
 
-        if media_type == MediaTypes.TV.value:
-            _complete_tracked_shows(bulk_media)
-
-
-def _complete_tracked_shows(tv_list):
-    """Fill in the seasons and episodes of completed shows from an import."""
-    for tv in tv_list:
-        if tv.status != Status.COMPLETED.value or tv.seasons.exists():
-            continue
-        try:
-            tv._completed()
-        except Exception:  # noqa: BLE001
-            logger.warning("Could not fill in the seasons of %s", tv)
-
 
 def bulk_update_media(bulk_media_list, fields_by_media_type, user):
     """Bulk update media objects with history tracking."""
@@ -536,9 +522,6 @@ def bulk_update_media(bulk_media_list, fields_by_media_type, user):
             batch_size=500,
             default_user=user,
         )
-
-        if media_type == MediaTypes.TV.value:
-            _complete_tracked_shows(bulk_media)
 
 
 def create_import_schedule(

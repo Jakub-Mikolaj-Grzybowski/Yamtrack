@@ -592,6 +592,9 @@ def track_modal(
             title += f" S{season_number}"
 
     form = get_form_class(media_type)(instance=media, initial=initial_data)
+    # The tracking modal keeps no date inputs, the history holds the dates
+    form.fields.pop("start_date", None)
+    form.fields.pop("end_date", None)
 
     return render(
         request,
@@ -615,13 +618,21 @@ def media_save(request):
     instance_id = request.POST.get("instance_id")
 
     if not instance_id:
+        post = request.POST.copy()
+        # The modal carries no date inputs, a finished watch is dated today
+        if post.get("status") == Status.COMPLETED.value and not post.get(
+            "end_date",
+        ):
+            post["end_date"] = timezone.localtime().strftime(
+                "%Y-%m-%dT%H:%M" if settings.TRACK_TIME else "%Y-%m-%d",
+            )
         try:
             tracking.track_media(
                 request.user,
                 media_type,
                 media_id,
                 source,
-                request.POST,
+                post,
                 season_number,
             )
         except tracking.InvalidFormError as error:
@@ -637,6 +648,18 @@ def media_save(request):
     instance = helpers.get_owned_media_or_404(request, media_type, instance_id)
     form = get_form_class(media_type)(request.POST, instance=instance)
     if form.is_valid():
+        # The modal posts no dates, so the stored ones stay as they are
+        for field in ("start_date", "end_date"):
+            if field not in request.POST:
+                setattr(form.instance, field, getattr(instance, field))
+        if (
+            form.instance.status == Status.COMPLETED.value
+            and form.instance.end_date is None
+        ):
+            form.instance.end_date = timezone.localtime().replace(
+                second=0,
+                microsecond=0,
+            )
         form.save()
         logger.info("%s saved successfully.", form.instance)
     else:
