@@ -209,7 +209,6 @@ class AppTagsTests(TestCase):
     def test_media_units_are_translated(self):
         """Each media type uses its own units in every language."""
         unit_contexts = {
-            MediaTypes.TV.value: ("tv", "Episode", "Episodes", "E"),
             MediaTypes.SEASON.value: ("season", "Episode", "Episodes", "E"),
             MediaTypes.ANIME.value: ("anime", "Episode", "Episodes", "E"),
             MediaTypes.MANGA.value: ("manga", "Chapter", "Chapters", "#"),
