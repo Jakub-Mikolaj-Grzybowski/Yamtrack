@@ -409,10 +409,10 @@
       </p>
       <div class="bg-[#39404b] p-2 rounded-md mb-4">
         <div class="flex items-center gap-2">
-          <input readonly=""
-                 id="aiostreams-addon-url"
+          <input id="aiostreams-addon-url"
                  class="flex-1 py-2 pr-2 pl-3 bg-[#39404b] rounded-md text-gray-300 text-sm border-0 focus:ring-0 outline-none font-mono"
                  type="text"
+                 data-path="{{ aiostreams_manifest_path }}"
                  value="{{ aiostreams_manifest_url }}">
           <span class="flex items-center cursor-pointer group pr-3"
                 title="{% trans 'Copy' %}"
@@ -425,10 +425,21 @@
         <li>{% trans "In AIOStreams, open Addons, then Installed, and click Add by URL." %}</li>
         <li>{% trans "Paste this addon URL and keep Watch State ticked in its Resources option." %}</li>
       </ol>
+      <p class="text-gray-400 mt-4 text-xs">
+        {% trans "The address is taken from this page. If AIOStreams reaches Yamtrack under another address, edit the domain before copying." %}
+      </p>
     </div>
   </div>
 {% endblock settings_content %}
 
 {% block js %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const addonInput = document.getElementById("aiostreams-addon-url");
+      if (addonInput && addonInput.dataset.path) {
+        addonInput.value = window.location.origin + addonInput.dataset.path;
+      }
+    });
+  </script>
   <script src="{% static 'js/copy-item.js' %}{% get_static_file_mtime 'js/copy-item.js' %}"></script>
 {% endblock js %}

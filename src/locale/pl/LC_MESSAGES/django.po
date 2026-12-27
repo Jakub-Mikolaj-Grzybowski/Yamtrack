@@ -3210,3 +3210,10 @@ msgstr "ID pozycji multimedialnej."
 
 msgid "The ID of the list."
 msgstr "ID listy."
+
+msgid ""
+"The address is taken from this page. If AIOStreams reaches Yamtrack under "
+"another address, edit the domain before copying."
+msgstr ""
+"Adres jest brany z tej strony. Jeśli AIOStreams widzi Yamtrack pod innym "
+"adresem, popraw domenę przed skopiowaniem."
