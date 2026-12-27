@@ -45,6 +45,13 @@ class MediaSortChoices(models.TextChoices):
     END_DATE = "end_date", _("End Date")
 
 
+class SortOrderChoices(models.TextChoices):
+    """Choices for the direction a media list is sorted in."""
+
+    DESCENDING = "desc", _("Descending")
+    ASCENDING = "asc", _("Ascending")
+
+
 class MediaStatusChoices(models.TextChoices):
     """Choices for media list status options."""
 
@@ -142,6 +149,11 @@ class User(AbstractUser):
     home_hide_unreleased = models.BooleanField(
         default=False,
         help_text=_("Hide unreleased media from the home page"),
+    )
+    sort_order = models.CharField(
+        max_length=10,
+        default=SortOrderChoices.DESCENDING,
+        choices=SortOrderChoices,
     )
 
     # Media type preferences: TV Shows

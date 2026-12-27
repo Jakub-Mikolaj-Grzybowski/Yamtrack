@@ -1416,7 +1416,7 @@ msgid "No date provided"
 msgstr "nie podano daty"
 
 msgid "Watch Date"
-msgstr "Data obserwacji"
+msgstr "Data obejrzenia"
 
 msgid "Add watched entry with current settings"
 msgstr "Dodaj obserwowany wpis z aktualnymi ustawieniami"
@@ -3217,3 +3217,15 @@ msgid ""
 msgstr ""
 "Adres jest brany z tej strony. Jeśli AIOStreams widzi Yamtrack pod innym "
 "adresem, popraw domenę przed skopiowaniem."
+
+msgid "Ascending"
+msgstr "Rosnąco"
+
+msgid "Descending"
+msgstr "Malejąco"
+
+msgid "Sort ascending"
+msgstr "Sortuj rosnąco"
+
+msgid "Sort descending"
+msgstr "Sortuj malejąco"

@@ -165,6 +165,23 @@ def progress_edit(request, media_type, instance_id):
     )
 
 
+def _media_list_sort_choices(media_type, sort_filter):
+    """Return the sort choices of a media list and a sort it accepts."""
+    if media_type != MediaTypes.MOVIE.value:
+        return MediaSortChoices.choices, sort_filter
+
+    # A film is watched on one day, so it sorts by its watch date
+    choices = [
+        (MediaSortChoices.SCORE.value, _("Rating")),
+        (MediaSortChoices.TITLE.value, _("Title")),
+        (MediaSortChoices.PROGRESS.value, _("Progress")),
+        (MediaSortChoices.END_DATE.value, _("Watch Date")),
+    ]
+    if sort_filter == MediaSortChoices.START_DATE.value:
+        sort_filter = MediaSortChoices.SCORE.value
+    return choices, sort_filter
+
+
 @login_not_required
 @require_GET
 def media_list_entry(request, username, media_type):
@@ -198,6 +215,10 @@ def media_list(request, username, media_type):
             f"{media_type}_status",
             request.GET.get("status"),
         )
+        order = target_user.update_preference(
+            "sort_order",
+            request.GET.get("order"),
+        )
     else:
         # privacy check then media type check
         if target_user.profile_private:
@@ -228,6 +249,10 @@ def media_list(request, username, media_type):
             f"{media_type}_status",
             request.GET.get("status"),
         )
+        order = target_user.get_valid_preference(
+            "sort_order",
+            request.GET.get("order"),
+        )
 
     search_query = request.GET.get("search", "")
     page = request.GET.get("page", 1)
@@ -236,6 +261,8 @@ def media_list(request, username, media_type):
     if not status_filter:
         status_filter = MediaStatusChoices.ALL
 
+    sort_choices, sort_filter = _media_list_sort_choices(media_type, sort_filter)
+
     # Get media list with filters applied
     media_queryset = BasicMedia.objects.get_media_list(
         user=target_user,
@@ -243,6 +270,7 @@ def media_list(request, username, media_type):
         status_filter=status_filter,
         sort_filter=sort_filter,
         search=search_query,
+        order=order,
     )
 
     # Paginate results
@@ -259,7 +287,8 @@ def media_list(request, username, media_type):
         "layout_class": ".media-grid" if layout == "grid" else "tbody",
         "current_sort": sort_filter,
         "current_status": status_filter,
-        "sort_choices": MediaSortChoices.choices,
+        "current_order": order,
+        "sort_choices": sort_choices,
         "status_choices": MediaStatusChoices.choices,
         "target_user": target_user,
     }

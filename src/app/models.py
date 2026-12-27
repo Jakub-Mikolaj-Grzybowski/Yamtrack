@@ -14,12 +14,14 @@ from django.db.models import (
     Count,
     F,
     Max,
+    OuterRef,
     Prefetch,
     Q,
+    Subquery,
     UniqueConstraint,
     Window,
 )
-from django.db.models.functions import RowNumber
+from django.db.models.functions import Coalesce, RowNumber
 from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext_lazy
@@ -226,10 +228,45 @@ class MediaManager(models.Manager):
         """Return list of historical model names."""
         return [f"historical{media_type}" for media_type in MediaTypes.values]
 
-    def get_media_list(self, user, media_type, status_filter, sort_filter, search=None):
+    def get_media_list(
+        self,
+        user,
+        media_type,
+        status_filter,
+        sort_filter,
+        search=None,
+        order=None,
+    ):
         """Get media list based on filters, sorting and search."""
         model = apps.get_model(app_label="app", model_name=media_type)
         queryset = model.objects.filter(user=user.id)
+
+        # One row per title: the newest one, so an old repeat of the title
+        # with another status does not show up in the wrong status list
+        latest_ids = (
+            queryset.annotate(
+                row_number=Window(
+                    expression=RowNumber(),
+                    partition_by=[F("item")],
+                    order_by=F("created_at").desc(),
+                ),
+            )
+            .filter(row_number=1)
+            .values_list("id", flat=True)
+        )
+        completed_counts = (
+            model.objects.filter(
+                user=user.id,
+                item=OuterRef("item"),
+                status=Status.COMPLETED.value,
+            )
+            .values("item")
+            .annotate(total=Count("id"))
+            .values("total")
+        )
+        queryset = model.objects.filter(id__in=latest_ids).annotate(
+            repeats=Coalesce(Subquery(completed_counts), 0),
+        )
 
         if status_filter != users.models.MediaStatusChoices.ALL:
             queryset = queryset.filter(status=status_filter)
@@ -240,26 +277,11 @@ class MediaManager(models.Manager):
                 search_filter |= Q(notes__icontains=search)
             queryset = queryset.filter(search_filter)
 
-        queryset = queryset.annotate(
-            repeats=Window(
-                expression=Count(
-                    "id",
-                    filter=Q(status=Status.COMPLETED.value),
-                ),
-                partition_by=[F("item")],
-            ),
-            row_number=Window(
-                expression=RowNumber(),
-                partition_by=[F("item")],
-                order_by=F("created_at").desc(),
-            ),
-        ).filter(row_number=1)
-
         queryset = queryset.select_related("item")
         queryset = self._apply_prefetch_related(queryset, media_type)
 
         if sort_filter:
-            return self._sort_media_list(queryset, sort_filter, media_type)
+            return self._sort_media_list(queryset, sort_filter, media_type, order)
         return queryset
 
     def _apply_prefetch_related(self, queryset, media_type):
@@ -295,17 +317,24 @@ class MediaManager(models.Manager):
 
         return base_queryset
 
-    def _sort_media_list(self, queryset, sort_filter, media_type=None):
+    def _sort_direction(self, sort_filter, order):
+        """Return the direction to sort in, the usual one when none is asked."""
+        if order in ("asc", "desc"):
+            return order
+        return "asc" if sort_filter in ("title", "start_date") else "desc"
+
+    def _sort_media_list(self, queryset, sort_filter, media_type=None, order=None):
         """Sort media list using SQL sorting with annotations for calculated fields."""
         if media_type == MediaTypes.TV.value:
-            return self._sort_tv_media_list(queryset, sort_filter)
+            return self._sort_tv_media_list(queryset, sort_filter, order)
         if media_type == MediaTypes.SEASON.value:
-            return self._sort_season_media_list(queryset, sort_filter)
+            return self._sort_season_media_list(queryset, sort_filter, order)
 
-        return self._sort_generic_media_list(queryset, sort_filter)
+        return self._sort_generic_media_list(queryset, sort_filter, order)
 
-    def _sort_tv_media_list(self, queryset, sort_filter):
+    def _sort_tv_media_list(self, queryset, sort_filter, order=None):
         """Sort TV media list based on the sort criteria."""
+        direction = self._sort_direction(sort_filter, order)
         if sort_filter == "start_date":
             # Annotate with the minimum start_date from related seasons/episodes
             queryset = queryset.annotate(
@@ -315,7 +344,9 @@ class MediaManager(models.Manager):
                 ),
             )
             return queryset.order_by(
-                models.F("calculated_start_date").asc(nulls_last=True),
+                getattr(models.F("calculated_start_date"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
@@ -328,7 +359,9 @@ class MediaManager(models.Manager):
                 ),
             )
             return queryset.order_by(
-                models.F("calculated_end_date").desc(nulls_last=True),
+                getattr(models.F("calculated_end_date"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
@@ -342,22 +375,27 @@ class MediaManager(models.Manager):
                 ),
             )
             return queryset.order_by(
-                "-calculated_progress",
+                getattr(models.F("calculated_progress"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
         # Default to generic sorting
-        return self._sort_generic_media_list(queryset, sort_filter)
+        return self._sort_generic_media_list(queryset, sort_filter, order)
 
-    def _sort_season_media_list(self, queryset, sort_filter):
+    def _sort_season_media_list(self, queryset, sort_filter, order=None):
         """Sort Season media list based on the sort criteria."""
+        direction = self._sort_direction(sort_filter, order)
         if sort_filter == "start_date":
             # Annotate with the minimum end_date from related episodes
             queryset = queryset.annotate(
                 calculated_start_date=models.Min("episodes__end_date"),
             )
             return queryset.order_by(
-                models.F("calculated_start_date").asc(nulls_last=True),
+                getattr(models.F("calculated_start_date"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
@@ -367,7 +405,9 @@ class MediaManager(models.Manager):
                 calculated_end_date=models.Max("episodes__end_date"),
             )
             return queryset.order_by(
-                models.F("calculated_end_date").desc(nulls_last=True),
+                getattr(models.F("calculated_end_date"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
@@ -377,26 +417,22 @@ class MediaManager(models.Manager):
                 calculated_progress=models.Max("episodes__item__episode_number"),
             )
             return queryset.order_by(
-                "-calculated_progress",
+                getattr(models.F("calculated_progress"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
         # Default to generic sorting
-        return self._sort_generic_media_list(queryset, sort_filter)
+        return self._sort_generic_media_list(queryset, sort_filter, order)
 
-    def _sort_generic_media_list(self, queryset, sort_filter):
+    def _sort_generic_media_list(self, queryset, sort_filter, order=None):
         """Apply generic sorting logic for all media types."""
+        direction = self._sort_direction(sort_filter, order)
         # Handle sorting by date fields with special null handling
         if sort_filter in ("start_date", "end_date"):
-            # For start_date, sort ascending (earliest first)
-            if sort_filter == "start_date":
-                return queryset.order_by(
-                    models.F(sort_filter).asc(nulls_last=True),
-                    models.functions.Lower("item__title"),
-                )
-            # For other date fields, sort descending (latest first)
             return queryset.order_by(
-                models.F(sort_filter).desc(nulls_last=True),
+                getattr(models.F(sort_filter), direction)(nulls_last=True),
                 models.functions.Lower("item__title"),
             )
 
@@ -405,16 +441,21 @@ class MediaManager(models.Manager):
         if sort_filter in item_fields:
             if sort_filter == "title":
                 # Case-insensitive title sorting
-                return queryset.order_by(models.functions.Lower("item__title"))
+                title = models.functions.Lower("item__title")
+                return queryset.order_by(
+                    title.asc() if direction == "asc" else title.desc(),
+                )
             # Default sorting for other Item fields
             return queryset.order_by(
-                f"-item__{sort_filter}",
+                getattr(models.F(f"item__{sort_filter}"), direction)(
+                    nulls_last=True,
+                ),
                 models.functions.Lower("item__title"),
             )
 
         # Default sorting by media field
         return queryset.order_by(
-            models.F(sort_filter).desc(nulls_last=True),
+            getattr(models.F(sort_filter), direction)(nulls_last=True),
             models.functions.Lower("item__title"),
         )
 
