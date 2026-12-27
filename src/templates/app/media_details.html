@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load app_tags %}
+{% load l10n %}
 {% load humanize %}
 {% load i18n %}
 
@@ -187,7 +188,7 @@
 
           {# User score #}
           {% if user_medias %}
-            <div x-data="{ showRatingPopup: false, rating: {{ current_instance.score|default:'null' }}, hoverRating: null, isHovering: false }"
+            <div x-data="{ showRatingPopup: false, rating: {{ current_instance.score|default_if_none:'null'|unlocalize }}, hoverRating: null, isHovering: false }"
                  class="relative">
               <!-- Rating display -->
               <div @click="showRatingPopup = !showRatingPopup"
