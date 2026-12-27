@@ -250,7 +250,7 @@
       {# Sidebar #}
       <div class="w-full md:w-1/4 md:max-w-62.5 mx-auto lg:mx-0">
         {# Your History #}
-        {% if current_instance.start_date or current_instance.end_date or current_instance.notes or current_instance.progress and media.media_type != MediaTypes.MOVIE.value %}
+        {% if current_instance.end_date or current_instance.notes or media_type != MediaTypes.MOVIE.value and current_instance.start_date or media_type != MediaTypes.MOVIE.value and current_instance.progress %}
           <div x-data="{ editDates: false }">
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-xl font-bold">{% trans "Your History" %}</h2>

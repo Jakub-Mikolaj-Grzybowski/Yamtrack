@@ -31,11 +31,27 @@ class ImportGoodreads(TestCase):
     """Test importing media from GoodReads CSV."""
 
     def setUp(self):
-        """Create user for the tests."""
+        """Create user for the tests and keep the book search offline."""
         self.credentials = {"username": "test", "password": "12345"}
         self.user = get_user_model().objects.create_user(**self.credentials)
+        patcher = patch.object(
+            goodreads.GoodReadsImporter,
+            "_search_book",
+            side_effect=self._fake_search_book,
+        )
+        self.addCleanup(patcher.stop)
+        patcher.start()
         with Path(mock_path / "import_goodreads.csv").open("rb") as file:
             self.import_results = goodreads.importer(file, self.user, "new")
+
+    @staticmethod
+    def _fake_search_book(row, _source):
+        """Return a book for a CSV row without asking the provider."""
+        return {
+            "media_id": row["ISBN13"],
+            "title": row["Title"],
+            "image": "https://example.com/book.jpg",
+        }
 
     def test_import_counts(self):
         """Test basic counts of imported books."""

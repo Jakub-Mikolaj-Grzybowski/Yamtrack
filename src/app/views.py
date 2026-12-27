@@ -671,21 +671,24 @@ def media_save(request):
     return helpers.redirect_back(request)
 
 
-def _set_season_progress(season, target):
-    """Watch or unwatch the episodes of a season to reach the asked progress."""
+def _released_episodes(season):
+    """Return the released episodes of a season from its metadata."""
     metadata = services.get_media_metadata(
         MediaTypes.SEASON.value,
         season.item.media_id,
         season.item.source,
         [season.item.season_number],
     )
-    episodes = [
+    return [
         episode
         for episode in metadata.get("episodes", [])
         if helpers.is_released_date(episode.get("air_date"))
     ]
+
+
+def _watch_season_to(season, episodes, target, now):
+    """Watch or unwatch the episodes of a season to reach the target."""
     target = min(target, len(episodes))
-    now = timezone.now().replace(second=0, microsecond=0)
     for episode in episodes:
         number = episode["episode_number"]
         if number > target:
@@ -696,38 +699,42 @@ def _set_season_progress(season, target):
         season.unwatch(season.progress)
 
 
+def _set_season_progress(season, target):
+    """Watch or unwatch the episodes of a season to reach the asked progress."""
+    episodes = _released_episodes(season)
+    _watch_season_to(
+        season,
+        episodes,
+        max(0, target),
+        timezone.now().replace(second=0, microsecond=0),
+    )
+
+
 def _set_tv_progress(tv, target):
     """Watch or unwatch the episodes of a show to reach the asked progress."""
-    remaining = target
+    remaining = max(0, target)
     now = timezone.now().replace(second=0, microsecond=0)
-    seasons = tv.seasons.select_related("item").order_by("item__season_number")
+    seasons = (
+        tv.seasons.select_related("item")
+        .filter(item__season_number__gt=0)
+        .order_by("item__season_number")
+    )
     for season in seasons:
-        metadata = services.get_media_metadata(
-            MediaTypes.SEASON.value,
-            season.item.media_id,
-            season.item.source,
-            [season.item.season_number],
-        )
-        episodes = [
-            episode
-            for episode in metadata.get("episodes", [])
-            if helpers.is_released_date(episode.get("air_date"))
-        ]
+        episodes = _released_episodes(season)
         take = min(len(episodes), remaining)
         remaining -= take
-        for episode in episodes:
-            number = episode["episode_number"]
-            if number <= take and number > season.progress:
-                season.watch(number, now)
-        while season.progress > take:
-            season.unwatch(season.progress)
+        _watch_season_to(season, episodes, take, now)
 
 
 def _clean_progress(media_type, raw):
     """Parse the progress from the box, the game one is written as hh:mm."""
     field = get_form_class(media_type).base_fields.get("progress")
     if field is None:
-        return None
+        # A show has no progress of its own, its box posts the total number
+        try:
+            return int(raw)
+        except ValueError:
+            return None
     try:
         return field.clean(raw)
     except (forms.ValidationError, ValueError):
@@ -834,17 +841,35 @@ def update_media_dates(request):
     instance_id = request.POST["instance_id"]
     media = helpers.get_owned_media_or_404(request, media_type, instance_id)
 
+    is_show = media_type in (MediaTypes.TV.value, MediaTypes.SEASON.value)
+    is_movie = media_type == MediaTypes.MOVIE.value
+    start_posted = "start_date" in request.POST
     start_date = _parse_date_field(request.POST.get("start_date", ""))
-    if media_type == MediaTypes.MOVIE.value and "start_date" not in request.POST:
+    if is_movie and not start_posted:
         # A film is watched on one day, its start date is no longer asked for
         start_date = media.start_date
     end_date = _parse_date_field(request.POST.get("end_date", ""))
-    if start_date and end_date and start_date > end_date:
+    previous_start = media.start_date
+    previous_end = media.end_date
+    invalid_order = (
+        start_posted and bool(start_date and end_date) and start_date > end_date
+    )
+    if invalid_order:
         messages.error(request, _("End date cannot be before start date."))
     else:
-        if media_type in (MediaTypes.TV.value, MediaTypes.SEASON.value):
-            # A show and a season keep the dates set by hand apart from the
-            # dates of their episodes
+        if is_show:
+            # The dates shown when nothing was set by hand come from episodes;
+            # posting them back unchanged keeps them episode-derived
+            start_date = _keep_manual_if_unchanged(
+                media.manual_start_date,
+                media.start_date,
+                start_date,
+            )
+            end_date = _keep_manual_if_unchanged(
+                media.manual_end_date,
+                media.end_date,
+                end_date,
+            )
             media.manual_start_date = start_date
             media.manual_end_date = end_date
         else:
@@ -852,11 +877,38 @@ def update_media_dates(request):
             media.end_date = end_date
         media.save()
         _apply_progress(media, media_type, request.POST.get("progress"))
-        if media_type in (MediaTypes.TV.value, MediaTypes.SEASON.value):
-            _spread_episode_dates(media, media_type, start_date, end_date)
+        dates_changed = (
+            _to_minute(media.start_date),
+            _to_minute(media.end_date),
+        ) != (_to_minute(previous_start), _to_minute(previous_end))
+        if (
+            is_show
+            and dates_changed
+            and (media.manual_start_date or media.manual_end_date)
+            and media.start_date
+            and media.end_date
+        ):
+            _spread_episode_dates(media, media_type, media.start_date, media.end_date)
         logger.info("Dates of %s updated successfully.", media)
 
     return helpers.redirect_back(request)
+
+
+def _to_minute(value):
+    """Drop the seconds of a datetime, the inputs work in minutes."""
+    return value.replace(second=0, microsecond=0) if value else value
+
+
+def _keep_manual_if_unchanged(manual, shown, posted):
+    """Keep no manual date when the posted date is the shown computed one."""
+    if (
+        manual is None
+        and shown is not None
+        and posted is not None
+        and _to_minute(posted) == _to_minute(shown)
+    ):
+        return None
+    return posted
 
 
 @require_POST
@@ -1045,8 +1097,6 @@ def history_modal(
         "app/components/fill_history.html",
         {
             "media_type": media_type,
-            "source": source,
-            "media_id": media_id,
             "timeline": timeline_entries,
             "total_medias": total_medias,
             "return_url": request.GET.get("return_url", "/"),
