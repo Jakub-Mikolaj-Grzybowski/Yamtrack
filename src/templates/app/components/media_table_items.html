@@ -59,9 +59,11 @@
     {# Progress field #}
     {% if media_type != MediaTypes.MOVIE.value %}
       <td class="p-2 text-center">
-        {% if media.display_season %}
-          {{ media.display_season.formatted_progress }}
-          {% if media.display_season.max_progress %}/ {{ media.display_season.max_progress }}{% endif %}
+        {% if media_type == MediaTypes.TV.value %}
+          <span class="text-gray-500">-</span>
+        {% elif media_type == MediaTypes.SEASON.value %}
+          {{ media.formatted_progress }}
+          {% if media.max_progress %}/ {{ media.max_progress }}{% endif %}
         {% else %}
           {{ media.formatted_progress }}
           {% if media.max_progress %}/ {{ media.max_progress }}{% endif %}
